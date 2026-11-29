@@ -1,0 +1,297 @@
+11-29 06:47:25.926   279   279 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+11-29 06:47:25.940   278   278 I netd    : Setting up StrictController hooks: 79521us
+11-29 06:47:25.940   278   278 I ClatdController: 4.9+ kernel and device shipped with Q+ - clat ebpf should work.
+11-29 06:47:25.940   278   278 I netd    : Initializing ClatdController: 92us
+11-29 06:47:25.962   278   278 I netd    : Initializing traffic control: 21918us
+11-29 06:47:25.971   367   367 I ServiceManager: Waiting for service 'media.metrics' on '/dev/binder'...
+11-29 06:47:25.989   279   279 I AndroidRuntime: Using default boot image
+11-29 06:47:25.989   279   279 I AndroidRuntime: Leaving lock profiling enabled
+11-29 06:47:25.993   279   279 I zygote64: option[0]=-Xzygote
+11-29 06:47:25.993   279   279 I zygote64: option[1]=exit
+11-29 06:47:25.993   279   279 I zygote64: option[2]=vfprintf
+11-29 06:47:25.993   279   279 I zygote64: option[3]=sensitiveThread
+11-29 06:47:25.993   279   279 I zygote64: option[4]=-verbose:gc
+11-29 06:47:25.993   279   279 I zygote64: option[5]=-XX:PerfettoHprof=true
+11-29 06:47:25.993   279   279 I zygote64: option[6]=-Xprimaryzygote
+11-29 06:47:25.993   279   279 I zygote64: option[7]=-Xms8m
+11-29 06:47:25.993   279   279 I zygote64: option[8]=-Xmx512m
+11-29 06:47:25.993   279   279 I zygote64: option[9]=-XX:HeapGrowthLimit=192m
+11-29 06:47:25.993   279   279 I zygote64: option[10]=-XX:HeapMinFree=512k
+11-29 06:47:25.993   279   279 I zygote64: option[11]=-XX:HeapMaxFree=8m
+11-29 06:47:25.993   279   279 I zygote64: option[12]=-XX:HeapTargetUtilization=0.75
+11-29 06:47:25.993   279   279 I zygote64: option[13]=-Xusejit:true
+11-29 06:47:25.993   279   279 I zygote64: option[14]=-Xjitsaveprofilinginfo
+11-29 06:47:25.993   279   279 I zygote64: option[15]=-XjdwpOptions:suspend=n,server=y
+11-29 06:47:25.993   279   279 I zygote64: option[16]=-XjdwpProvider:default
+11-29 06:47:25.993   279   279 I zygote64: option[17]=-Xopaque-jni-ids:swapable
+11-29 06:47:25.993   279   279 I zygote64: option[18]=-Xlockprofthreshold:500
+11-29 06:47:25.993   279   279 I zygote64: option[19]=-Xcompiler-option
+11-29 06:47:25.993   279   279 I zygote64: option[20]=--instruction-set-variant=x86_64
+11-29 06:47:25.993   279   279 I zygote64: option[21]=-Xcompiler-option
+11-29 06:47:25.993   279   279 I zygote64: option[22]=--instruction-set-features=default
+11-29 06:47:25.993   279   279 I zygote64: option[23]=-Xcompiler-option
+11-29 06:47:25.993   279   279 I zygote64: option[24]=--generate-mini-debug-info
+--
+11-29 06:47:26.145   280   280 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+11-29 06:47:26.176   367   367 I ServiceManager: Waiting for service 'media.metrics' on '/dev/binder'...
+11-29 06:47:26.183   280   280 I AndroidRuntime: Using default boot image
+11-29 06:47:26.183   280   280 I AndroidRuntime: Leaving lock profiling enabled
+11-29 06:47:26.187   280   280 I zygote  : option[0]=-Xzygote
+11-29 06:47:26.187   280   280 I zygote  : option[1]=exit
+11-29 06:47:26.187   280   280 I zygote  : option[2]=vfprintf
+11-29 06:47:26.187   280   280 I zygote  : option[3]=sensitiveThread
+11-29 06:47:26.187   280   280 I zygote  : option[4]=-verbose:gc
+11-29 06:47:26.187   280   280 I zygote  : option[5]=-XX:PerfettoHprof=true
+11-29 06:47:26.187   280   280 I zygote  : option[6]=-Xms8m
+11-29 06:47:26.187   280   280 I zygote  : option[7]=-Xmx512m
+11-29 06:47:26.187   280   280 I zygote  : option[8]=-XX:HeapGrowthLimit=192m
+11-29 06:47:26.187   280   280 I zygote  : option[9]=-XX:HeapMinFree=512k
+11-29 06:47:26.187   280   280 I zygote  : option[10]=-XX:HeapMaxFree=8m
+11-29 06:47:26.187   280   280 I zygote  : option[11]=-XX:HeapTargetUtilization=0.75
+11-29 06:47:26.187   280   280 I zygote  : option[12]=-Xusejit:true
+11-29 06:47:26.187   280   280 I zygote  : option[13]=-Xjitsaveprofilinginfo
+11-29 06:47:26.187   280   280 I zygote  : option[14]=-XjdwpOptions:suspend=n,server=y
+11-29 06:47:26.187   280   280 I zygote  : option[15]=-XjdwpProvider:default
+11-29 06:47:26.187   280   280 I zygote  : option[16]=-Xopaque-jni-ids:swapable
+11-29 06:47:26.187   280   280 I zygote  : option[17]=-Xlockprofthreshold:500
+11-29 06:47:26.187   280   280 I zygote  : option[18]=-Xcompiler-option
+11-29 06:47:26.187   280   280 I zygote  : option[19]=--instruction-set-variant=x86_64
+11-29 06:47:26.187   280   280 I zygote  : option[20]=-Xcompiler-option
+11-29 06:47:26.187   280   280 I zygote  : option[21]=--instruction-set-features=default
+11-29 06:47:26.187   280   280 I zygote  : option[22]=-Xcompiler-option
+11-29 06:47:26.187   280   280 I zygote  : option[23]=--generate-mini-debug-info
+11-29 06:47:26.187   280   280 I zygote  : option[24]=-Ximage-compiler-option
+--
+11-29 06:47:32.964   832   832 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+11-29 06:47:32.965   429   476 I OMXClient: IOmx service obtained
+11-29 06:47:32.965   440   480 I OMXMaster: makeComponentInstance(OMX.google.h263.decoder) in android.hardwar process
+11-29 06:47:32.967   280   280 D Zygote  : Forked child process 883
+11-29 06:47:32.967   440   480 E OMXNodeInstance: getExtensionIndex(0xec881580:google.h263.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+11-29 06:47:32.967   429   476 D MediaCodecInfo: detail feature-tunneled-playback wasn't present to remove
+11-29 06:47:32.967   440   480 E OMXNodeInstance: getExtensionIndex(0xec881580:google.h263.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+11-29 06:47:32.968   508   572 I chatty  : uid=1000(system) AsyncTask #1 expire 1 line
+11-29 06:47:32.968   508   508 D SystemServerTiming: MakeNetworkStatsServiceReady took to complete: 78ms
+11-29 06:47:32.968   508   508 I SystemServerTiming: MakeConnectivityServiceReady
+11-29 06:47:32.971   280   280 I Zygote  : Process 832 exited cleanly (0)
+11-29 06:47:32.975   508   789 I ActivityManager: Process WebViewLoader-x86 (pid 832) has died: psvc PER 
+11-29 06:47:32.976   508   550 I chatty  : uid=1000(system) ActivityManager expire 2 lines
+11-29 06:47:32.976   429   476 I OMXClient: IOmx service obtained
+11-29 06:47:32.976   440   480 I OMXMaster: makeComponentInstance(OMX.google.hevc.decoder) in android.hardwar process
+11-29 06:47:32.977   508   508 D SystemServerTiming: MakeConnectivityServiceReady took to complete: 9ms
+11-29 06:47:32.977   508   508 I SystemServerTiming: MakeNetworkPolicyServiceReady
+11-29 06:47:32.977   508   508 D SystemServerTiming: MakeNetworkPolicyServiceReady took to complete: 0ms
+11-29 06:47:32.977   508   508 I SystemServerTiming: PhaseThirdPartyAppsCanStart
+11-29 06:47:32.977   508   508 I SystemServiceManager: Starting phase 600
+11-29 06:47:32.977   508   508 I SystemServerTiming: OnBootPhase_600
+11-29 06:47:32.977   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.security.FileIntegrityService
+11-29 06:47:32.977   508   508 D SystemServerTiming: OnBootPhase_600_com.android.server.security.FileIntegrityService took to complete: 0ms
+11-29 06:47:32.977   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.pm.Installer
+11-29 06:47:32.977   508   508 D SystemServerTiming: OnBootPhase_600_com.android.server.pm.Installer took to complete: 0ms
+11-29 06:47:32.977   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.os.DeviceIdentifiersPolicyService
+--
+11-29 06:47:32.982   838   838 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+11-29 06:47:32.984   162   162 I hwservicemanager: getTransport: Cannot find entry android.hardware.gnss@2.1::IGnss/default in either framework or device manifest.
+11-29 06:47:32.984   162   162 I hwservicemanager: Since android.hardware.gnss@2.0::IGnss/default is not registered, trying to start it as a lazy HAL.
+11-29 06:47:32.984   162   162 I hwservicemanager: Since android.hardware.gnss@2.0::IGnss/default is not registered, trying to start it as a lazy HAL.
+11-29 06:47:32.985   440   480 E OMXNodeInstance: getExtensionIndex(0xec881580:google.hevc.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+11-29 06:47:32.985   429   476 D MediaCodecInfo: detail feature-tunneled-playback wasn't present to remove
+11-29 06:47:32.985   440   480 E OMXNodeInstance: getExtensionIndex(0xec881580:google.hevc.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+11-29 06:47:32.985   508   547 I PackageWatchdog: Saving observer state to file
+11-29 06:47:32.986   508   789 I ActivityManager: Process WebViewLoader-x86_64 (pid 838) has died: psvc PER 
+11-29 06:47:32.987   279   279 I Zygote  : Process 838 exited cleanly (0)
+11-29 06:47:32.989   429   476 I OMXClient: IOmx service obtained
+11-29 06:47:32.989   440   480 I OMXMaster: makeComponentInstance(OMX.google.mpeg4.decoder) in android.hardwar process
+11-29 06:47:32.990   440   480 E OMXNodeInstance: getExtensionIndex(0xec881580:google.mpeg4.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+11-29 06:47:32.990   429   476 D MediaCodecInfo: detail feature-tunneled-playback wasn't present to remove
+11-29 06:47:32.990   440   480 E OMXNodeInstance: getExtensionIndex(0xec881580:google.mpeg4.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+11-29 06:47:32.993   429   476 I OMXClient: IOmx service obtained
+11-29 06:47:32.993   440   807 I OMXMaster: makeComponentInstance(OMX.android.goldfish.vp8.decoder) in android.hardwar process
+11-29 06:47:32.993   440   807 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.vp8.decoder'
+11-29 06:47:32.993   440   807 I GoldfishOMXPlugin: Using goldfish codec for 'vpxdec'
+11-29 06:47:33.004   440   807 I goldfish_vpxdec: calling constructor of GoldfishVPX
+11-29 06:47:33.005   440   807 E OMXNodeInstance: getExtensionIndex(0xec881580:android.goldfish.vp8.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+11-29 06:47:33.005   429   476 D MediaCodecInfo: detail feature-tunneled-playback wasn't present to remove
+11-29 06:47:33.005   440   807 W OMXNodeInstance: [0xec881580:android.goldfish.vp8.decoder] component does not support metadata mode; using fallback
+11-29 06:47:33.008   717   717 D NavigationModeController: getCurrentInteractionMode: mode=0 contextUser=0
+11-29 06:47:33.009   508   789 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10118; state: DISABLED
+11-29 06:47:33.009   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10118; state: ENABLED
+--
+11-29 06:47:37.074  1374  1374 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 06:47:37.081  1374  1374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+11-29 06:47:37.081  1374  1374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+11-29 06:47:37.081  1374  1374 I AndroidRuntime: Using default boot image
+11-29 06:47:37.081  1374  1374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+11-29 06:47:37.081  1374  1374 I AndroidRuntime: Leaving lock profiling enabled
+11-29 06:47:37.081  1374  1374 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+11-29 06:47:37.092  1515  1515 I ndroid.keychai: The ClassLoaderContext is a special shared library.
+11-29 06:47:37.095   279   279 D Zygote  : Forked child process 1563
+11-29 06:47:37.113  1537  1537 I d.process.medi: The ClassLoaderContext is a special shared library.
+11-29 06:47:37.117  1374  1374 I app_process: Core platform API reporting enabled, enforcing=false
+11-29 06:47:37.192  1563  1563 W m.android.musi: Unexpected CPU variant for X86 using defaults: x86_64
+11-29 06:47:37.204   377   389 I adbd    : jdwp connection from 1563
+11-29 06:47:37.080  1374  1374 W app_process: type=1400 audit(0.0:16): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8264 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+11-29 06:47:37.281   508   549 W ActivityManager: Slow operation: 230ms so far, now at startProcess: done updating battery stats
+11-29 06:47:37.281   508   549 W ActivityManager: Slow operation: 230ms so far, now at startProcess: building log message
+11-29 06:47:37.281   508   549 I ActivityManager: Start proc 1563:com.android.music/u0a110 for service {com.android.music/com.android.music.MediaPlaybackService}
+11-29 06:47:37.281   508   549 W ActivityManager: Slow operation: 230ms so far, now at startProcess: starting to update pids map
+11-29 06:47:37.284   508   549 W ActivityManager: Slow operation: 233ms so far, now at startProcess: done updating pids map
+11-29 06:47:37.080  1374  1374 I chatty  : uid=2000(shell) app_process identical 1 line
+11-29 06:47:37.080  1374  1374 W app_process: type=1400 audit(0.0:18): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8264 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+11-29 06:47:37.286  1537  1537 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+11-29 06:47:37.286  1537  1537 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+11-29 06:47:37.290   508   536 I chatty  : uid=1000(system) Binder:508_1 expire 6 lines
+11-29 06:47:37.290   508  1555 I chatty  : uid=1000(system) Binder:508_D expire 36 lines
+11-29 06:47:37.292  1438  1503 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.294  1537  1537 I d.process.medi: The ClassLoaderContext is a special shared library.
+11-29 06:47:37.080  1374  1374 W app_process: type=1400 audit(0.0:19): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=8264 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+11-29 06:47:37.300  1563  1563 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+11-29 06:47:37.303  1563  1563 I m.android.musi: The ClassLoaderContext is a special shared library.
+11-29 06:47:37.303  1563  1563 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/Music/lib/x86_64:/product/lib64:/system/product/lib64
+--
+11-29 06:47:37.782  1374  1374 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+11-29 06:47:37.819   717  1078 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.819   699   715 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.819  1022  1597 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.819  1022  1055 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.819  1022  1228 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.819  1022  1508 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.819  1022  1407 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.820  1438  1503 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.820   699  1188 I HeadsetPhoneState: stopListenForPhoneState(), no listener indicates nothing is listening
+11-29 06:47:37.820   699  1188 W HeadsetPhoneState: startListenForPhoneState, no event to listen
+11-29 06:47:37.822  1022  1311 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.823  1022  1599 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.824  1022  1022 D CarrierConfigLoader: Update config for phoneId: 0 simState: LOADED
+11-29 06:47:37.825  1022  1022 D CarrierSvcBindHelper: update binding for phoneId: 0 simState: LOADED
+11-29 06:47:37.826  1375  1454 V MediaStore: Examining volume emulated;0 with name external_primary and state mounted
+11-29 06:47:37.827   508  1383 V BackupManagerConstants: getKeyValueBackupIntervalMilliseconds(...) returns 14400000
+11-29 06:47:37.827   508  1383 V BackupManagerConstants: getKeyValueBackupFuzzMilliseconds(...) returns 600000
+11-29 06:47:37.827   508  1383 V BackupManagerConstants: getKeyValueBackupRequiredNetworkType(...) returns 1
+11-29 06:47:37.827   508  1383 V BackupManagerConstants: getKeyValueBackupRequireCharging(...) returns true
+11-29 06:47:37.827   508  1383 V KeyValueBackupJob: Scheduling k/v pass in 241 minutes
+11-29 06:47:37.828  1022  1022 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+11-29 06:47:37.828   717  1197 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+11-29 06:47:37.829   508   508 W Looper  : Slow dispatch took 122ms main h=android.app.ActivityThread$H c=android.os.storage.-$$Lambda$StorageManager$StorageEventListenerDelegate$pyZP4UQS232-tqmtk5lSCyZx9qU@4bd361f m=0
+11-29 06:47:37.829   508   600 I chatty  : uid=1000(system) InputDispatcher expire 11 lines
+11-29 06:47:37.831  1022  1022 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=-1
+--
+11-29 06:47:38.351  1374  1374 D AndroidRuntime: Shutting down VM
+11-29 06:47:38.351   279   279 I Zygote  : Process 1488 exited due to signal 9 (Killed)
+11-29 06:47:38.351   508   576 W InputManager: Input event injection from pid 1374 failed.
+11-29 06:47:38.358   508   539 I RoleManagerService: Granting default roles...
+11-29 06:47:38.359   699   699 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+11-29 06:47:38.359   699   699 D AvrcpMediaPlayerList: Name of package changed: com.android.sdksetup
+11-29 06:47:38.360   409   409 I perfetto: probes_producer.cc:329  Producer stop (id=1)
+11-29 06:47:38.361   508   981 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10068; state: DISABLED
+11-29 06:47:38.361   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10068; state: ENABLED
+11-29 06:47:38.361   410   410 I perfetto: ng_service_impl.cc:1948 Tracing session 1 ended, total sessions:2
+11-29 06:47:38.375  1644  1644 W PreBootReceiver: Can't get valid overlay info
+11-29 06:47:38.375  1644  1644 D DocumentsApplication: OverlayManager.setEnabled() result: true
+11-29 06:47:38.375   508   576 I PreBootBroadcaster: Pre-boot of {com.android.managedprovisioning/com.android.managedprovisioning.ota.PreBootListener} for user 0
+11-29 06:47:38.377   508   542 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10116; state: DISABLED
+11-29 06:47:38.379   508   601 I chatty  : uid=1000(system) InputReader expire 1 line
+11-29 06:47:38.386   508   508 W AppWidgetServiceImpl: Failed to read state: java.io.FileNotFoundException: /data/system/users/0/appwidgets.xml: open failed: ENOENT (No such file or directory)
+11-29 06:47:38.386   508   508 V AppWidgetServiceImpl: Upgrading widget database from 0 to 1
+11-29 06:47:38.386   508   508 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@ADk
+11-29 06:47:38.387   727   762 I PermissionControllerServiceImpl: Updating user sensitive for uid 10114
+11-29 06:47:38.392   508   550 I chatty  : uid=1000(system) ActivityManager expire 1 line
+11-29 06:47:38.394   279   279 D Zygote  : Forked child process 1714
+11-29 06:47:38.394   508   549 I ActivityManager: Start proc 1714:com.android.externalstorage/u0a68 for content provider {com.android.externalstorage/com.android.externalstorage.ExternalStorageProvider}
+11-29 06:47:38.394   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10116; state: ENABLED
+11-29 06:47:38.396  1022  1022 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+11-29 06:47:38.396  1022  1022 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+11-29 06:47:38.398  1022  1022 I PhoneGlobals: Dismissing depersonal panel
+--
+11-29 06:48:05.851  2359  2359 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 06:48:05.853  2359  2359 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+11-29 06:48:05.853  2359  2359 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+11-29 06:48:05.853  2359  2359 I AndroidRuntime: Using default boot image
+11-29 06:48:05.853  2359  2359 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+11-29 06:48:05.853  2359  2359 I AndroidRuntime: Leaving lock profiling enabled
+11-29 06:48:05.853  2359  2359 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+11-29 06:48:05.854  2359  2359 I app_process: Core platform API reporting enabled, enforcing=false
+11-29 06:48:05.888  2359  2359 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-29 06:48:05.888  2359  2359 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+11-29 06:48:05.891  2359  2359 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+11-29 06:48:05.893  2359  2359 I app_process: The ClassLoaderContext is a special shared library.
+11-29 06:48:05.900  2359  2359 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+11-29 06:48:05.902  2359  2359 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+11-29 06:48:05.905   508   537 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: start instr
+11-29 06:48:05.905   508   537 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+11-29 06:48:05.905   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+11-29 06:48:05.909   279   279 D Zygote  : Forked child process 2371
+11-29 06:48:05.910   508   549 I ActivityManager: Start proc 2371:de.ostlertekker.ultraiptv.debug/u0a130 for added application de.ostlertekker.ultraiptv.debug
+11-29 06:48:05.912  2371  2371 I ultraiptv.debu: Late-enabling -Xcheck:jni
+11-29 06:48:05.919  2371  2371 I ultraiptv.debu: Unquickening 12 vdex files!
+11-29 06:48:05.920  2371  2371 W ultraiptv.debu: Unexpected CPU variant for X86 using defaults: x86_64
+11-29 06:48:05.923   377   389 I adbd    : jdwp connection from 2371
+11-29 06:48:05.935  2371  2371 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[de.ostlertekker.ultraiptv.debug]: x86_64, null instrumentation[de.ostlertekker.ultraiptv.debug.test]: null, null
+11-29 06:48:05.936  2371  2371 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+11-29 06:48:06.170   508   539 I RoleManagerService: Granting default roles...
+11-29 06:48:05.937  2371  2371 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 34 lines
+11-29 06:48:06.994   508   576 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-29 06:48:06.994   508   576 D PackageManager: Clear ephemeral installer activity
+11-29 06:48:07.008  2371  2392 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug expire 10 lines
+11-29 06:48:07.070   423   423 I keystore: del USRPKEY__androidx_security_master_key_ 10130
+11-29 06:48:07.070   423   423 I keystore: del USRSKEY__androidx_security_master_key_ 10130
+11-29 06:48:07.070   423   423 I keystore: del USRCERT__androidx_security_master_key_ 10130
+11-29 06:48:07.071   423   423 I keystore: del CACERT__androidx_security_master_key_ 10130
+11-29 06:48:07.219   508   576 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-29 06:48:07.219   508   576 D PackageManager: Clear ephemeral installer activity
+11-29 06:48:07.336  2371  2417 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug expire 1 line
+11-29 06:48:10.956  2371  2382 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug expire 4 lines
+11-29 06:48:12.632  2371  2432 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug expire 1 line
+--
+11-29 06:55:35.824  4287  4287 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+11-29 06:55:35.826   508  2597 I chatty  : uid=1000(system) RenderThread expire 3 lines
+11-29 06:55:35.839   508   972 I ActivityManager: Process de.ostlertekker.ultraiptv.debug:restart (pid 4287) has died: fg  TOP 
+11-29 06:55:35.839   508   576 I WindowManager: WIN DEATH: Window{6ec4903 u0 de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.core.i18n.RestartActivity}
+11-29 06:55:35.841   279   279 I Zygote  : Process 4287 exited cleanly (0)
+11-29 06:55:35.843   508  3900 W WindowManager: Cannot find window which accessibility connection is added to
+11-29 06:55:35.845   508   972 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (497938)
+11-29 06:55:35.849   508   542 W ActivityManager: setHasOverlayUi called on unknown pid: 4287
+11-29 06:55:35.884  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@88c1eaa in: PRE_ON_CREATE
+11-29 06:55:35.884  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=de.ostlertekker.ultraiptv.debug cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity }, activity=de.ostlertekker.ultraiptv.MainActivity@88c1eaa
+11-29 06:55:35.889  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@88c1eaa in: CREATED
+11-29 06:55:35.889  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=de.ostlertekker.ultraiptv.debug cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity }, activity=de.ostlertekker.ultraiptv.MainActivity@88c1eaa
+11-29 06:55:35.890  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@88c1eaa in: STARTED
+11-29 06:55:35.890  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=de.ostlertekker.ultraiptv.debug cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity }, activity=de.ostlertekker.ultraiptv.MainActivity@88c1eaa
+11-29 06:55:35.890  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@88c1eaa in: RESUMED
+11-29 06:55:35.891  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 pkg=de.ostlertekker.ultraiptv.debug cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity }, activity=de.ostlertekker.ultraiptv.MainActivity@88c1eaa
+11-29 06:55:35.891   508   550 I chatty  : uid=1000(system) ActivityManager expire 1 line
+11-29 06:55:36.015   299  2832 D goldfish-address-space: claimShared: Ask to claim region [0x3fa790000 0x3faf79000]
+11-29 06:55:36.064   299  2832 D goldfish-address-space: claimShared: Ask to claim region [0x3fb3d5000 0x3fbbbe000]
+11-29 06:55:36.094   299   299 D goldfish-address-space: claimShared: Ask to claim region [0x3fc7e9000 0x3fcfd2000]
+11-29 06:55:36.129   508   518 I chatty  : uid=1000(system) HeapTaskDaemon expire 1 line
+11-29 06:55:36.135   508   542 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{724547c u0 de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.core.i18n.RestartActivity t-1 f}}
+11-29 06:55:36.152   299   299 D goldfish-address-space: claimShared: Ask to claim region [0x3feff7000 0x3ff7e0000]
+11-29 06:55:36.408  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@f65dfa9 in: STOPPED
+11-29 06:55:36.409  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@f65dfa9
+11-29 06:55:36.432  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@f65dfa9 in: DESTROYED
+--
+11-29 07:12:36.482  2359  2359 D AndroidRuntime: Shutting down VM
+11-29 07:12:36.520   445  1005 D BufferPoolAccessor2.0: bufferpool2 0x782e6ee05a08 : 0(0 size) total buffers - 0(0 size) used buffers - 8183/8189 (recycle/alloc) - 98/8167 (fetch/transfer)
+11-29 07:12:36.520   445  1005 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x782e6ee05a08 cached: 0/0M, 0/0% in use; allocs: 8189, 100% recycled; transfers: 8167, 99% unfetched
+11-29 07:12:36.737     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+11-29 07:12:36.739     0     0 I binder  : undelivered transaction 602094, process died.
+11-29 07:12:36.530   279   279 I Zygote  : Process 2371 exited due to signal 9 (Killed)
+11-29 07:12:36.532   508  4317 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=19, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: de.ostlertekker.ultraiptv.debug] ], android.os.BinderProxy@11f56fe)
+11-29 07:12:36.532   508   542 W ActivityManager: setHasOverlayUi called on unknown pid: 2371
+11-29 07:12:36.556   508   550 I libprocessgroup: Successfully killed process cgroup uid 10130 pid 2371 in 87ms
+11-29 07:12:37.299   508   548 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=-1: deletePackageX
+11-29 07:12:37.318   508   564 I PackageManager: Removing permission de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.318   508   564 W PackageManager: Removing dangling permission: de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.318   508   564 I PackageManager: Permission ownership changed. Updating all permissions.
+11-29 07:12:37.336   423   423 I keystore: clear_uid 10130
+11-29 07:12:37.337   508   564 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+11-29 07:12:37.337   508   564 D PackageManager: Clear ephemeral installer activity
+11-29 07:12:37.337   508   564 E PermissionMonitor: unknown permission type: -1for uid: 10130
+11-29 07:12:37.339   508   564 I system_server: Waiting for a blocking GC Explicit
+11-29 07:12:37.341   508  1371 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-29 07:12:37.371   508   564 I system_server: Explicit concurrent copying GC freed 45375(2120KB) AllocSpace objects, 10(456KB) LOS objects, 49% free, 9237KB/18MB, paused 28us total 28.640ms
+11-29 07:12:37.376   508   564 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: pkg removed
+11-29 07:12:37.376  6247  6249 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+11-29 07:12:37.415   508  1371 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-29 07:12:37.428   508   548 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+11-29 07:12:37.429   508   548 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+11-29 07:12:37.430   508   548 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10076; state: DISABLED

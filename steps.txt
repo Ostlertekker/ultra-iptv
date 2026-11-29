@@ -1,0 +1,400 @@
+11-29 07:03:22.761  2371  5076 I UiSmoke : Xtream: öffne seriesDetail/x%3Aseries%3A9005
+11-29 07:03:22.764   508  1190 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:03:22.784  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@7b1d961 in: PRE_ON_CREATE
+11-29 07:03:22.815  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@7b1d961 in: CREATED
+11-29 07:03:22.815  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@7b1d961
+11-29 07:03:22.817  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@7b1d961 in: STARTED
+11-29 07:03:22.817  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@7b1d961
+11-29 07:03:22.817  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@7b1d961 in: RESUMED
+11-29 07:03:22.817  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@7b1d961
+11-29 07:03:22.995   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:03:22.996   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +229ms
+11-29 07:03:30.484  2371  5076 I UiSmoke : Xtream: Serie x:series:9005 Folgen
+11-29 07:03:32.058  2371  5076 I UiSmoke : Xtream: Serie x:series:9005 abspielen
+11-29 07:03:37.346  2371  5076 I UiSmoke : Xtream: Serie x:series:9005 zurück
+11-29 07:03:37.759  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@7b1d961 in: PAUSED
+11-29 07:03:37.759  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@7b1d961
+11-29 07:03:37.934  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@7b1d961 in: STOPPED
+11-29 07:03:37.934  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@7b1d961
+11-29 07:03:38.017  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@7b1d961 in: DESTROYED
+11-29 07:03:39.556  2371  5076 I UiSmoke : Xtream: öffne seriesDetail/x%3Aseries%3A9006
+11-29 07:03:39.559   508   789 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:03:39.567  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@715df3a in: PRE_ON_CREATE
+11-29 07:03:39.587  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@715df3a in: CREATED
+11-29 07:03:39.587  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@715df3a
+11-29 07:03:39.611  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@715df3a in: STARTED
+11-29 07:03:39.611  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@715df3a
+11-29 07:03:39.612  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@715df3a in: RESUMED
+11-29 07:03:39.612  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@715df3a
+11-29 07:03:39.767   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:03:39.779   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +207ms
+11-29 07:03:40.355  2371  2383 I ultraiptv.debu: NativeAlloc concurrent copying GC freed 222884(10MB) AllocSpace objects, 16(724KB) LOS objects, 49% free, 18MB/37MB, paused 87us total 105.470ms
+11-29 07:03:47.344  2371  5076 I UiSmoke : Xtream: Serie x:series:9006 Folgen
+11-29 07:03:48.928  2371  5076 I UiSmoke : Xtream: Serie x:series:9006 abspielen
+11-29 07:03:54.221  2371  5076 I UiSmoke : Xtream: Serie x:series:9006 zurück
+11-29 07:03:54.787  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@715df3a in: PAUSED
+11-29 07:03:54.787  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@715df3a
+11-29 07:03:54.968  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@715df3a in: STOPPED
+11-29 07:03:54.968  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@715df3a
+11-29 07:03:55.192  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@715df3a in: DESTROYED
+11-29 07:03:56.433  2371  5076 I UiSmoke : Xtream: öffne seriesDetail/x%3Aseries%3A9007
+11-29 07:03:56.436   508  1113 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:03:56.446  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@6498b02 in: PRE_ON_CREATE
+11-29 07:03:56.449  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@6498b02 in: CREATED
+11-29 07:03:56.449  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@6498b02
+11-29 07:03:56.450  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@6498b02 in: STARTED
+11-29 07:03:56.450  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@6498b02
+11-29 07:03:56.450  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@6498b02 in: RESUMED
+11-29 07:03:56.450  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@6498b02
+11-29 07:03:56.591   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:03:56.592   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +154ms
+11-29 07:03:57.329  2371  2383 I ultraiptv.debu: NativeAlloc concurrent copying GC freed 264451(11MB) AllocSpace objects, 25(904KB) LOS objects, 49% free, 18MB/37MB, paused 11.840ms total 181.641ms
+11-29 07:04:04.204  2371  5076 I UiSmoke : Xtream: Serie x:series:9007 Folgen
+11-29 07:04:05.776  2371  5076 I UiSmoke : Xtream: Serie x:series:9007 abspielen
+11-29 07:04:11.125  2371  5076 I UiSmoke : Xtream: Serie x:series:9007 zurück
+11-29 07:04:11.656  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@6498b02 in: PAUSED
+11-29 07:04:11.656  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@6498b02
+11-29 07:04:11.982  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@6498b02 in: STOPPED
+11-29 07:04:11.982  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@6498b02
+11-29 07:04:12.044  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@6498b02 in: DESTROYED
+11-29 07:04:13.306  2371  5076 I UiSmoke : Xtream: öffne seriesDetail/x%3Aseries%3A9008
+11-29 07:04:13.309   508   536 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:04:13.335  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@bf8c166 in: PRE_ON_CREATE
+11-29 07:04:13.368  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@bf8c166 in: CREATED
+11-29 07:04:13.368  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@bf8c166
+11-29 07:04:13.369  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@bf8c166 in: STARTED
+11-29 07:04:13.369  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@bf8c166
+11-29 07:04:13.369  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@bf8c166 in: RESUMED
+11-29 07:04:13.369  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@bf8c166
+11-29 07:04:13.489   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:04:13.522   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +178ms
+11-29 07:04:21.136  2371  5076 I UiSmoke : Xtream: Serie x:series:9008 Folgen
+11-29 07:04:22.680  2371  5076 I UiSmoke : Xtream: Serie x:series:9008 abspielen
+11-29 07:04:27.958  2371  5076 I UiSmoke : Xtream: Serie x:series:9008 zurück
+11-29 07:04:28.361  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@bf8c166 in: PAUSED
+11-29 07:04:28.361  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@bf8c166
+11-29 07:04:28.614  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@bf8c166 in: STOPPED
+11-29 07:04:28.614  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@bf8c166
+11-29 07:04:28.676  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@bf8c166 in: DESTROYED
+11-29 07:04:30.182  2371  5076 I UiSmoke : Xtream: öffne seriesDetail/x%3Aseries%3A9009
+11-29 07:04:30.185   508  1482 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:04:30.196  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@d90c788 in: PRE_ON_CREATE
+11-29 07:04:30.232  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@d90c788 in: CREATED
+11-29 07:04:30.232  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@d90c788
+11-29 07:04:30.233  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@d90c788 in: STARTED
+11-29 07:04:30.233  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@d90c788
+11-29 07:04:30.233  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@d90c788 in: RESUMED
+11-29 07:04:30.233  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@d90c788
+11-29 07:04:30.413   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:04:30.414   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +216ms
+11-29 07:04:38.375  2371  5076 I UiSmoke : Xtream: Serie x:series:9009 Folgen
+11-29 07:04:39.906  2371  5076 I UiSmoke : Xtream: Serie x:series:9009 abspielen
+11-29 07:04:45.187  2371  5076 I UiSmoke : Xtream: Serie x:series:9009 zurück
+11-29 07:04:45.634  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@d90c788 in: PAUSED
+11-29 07:04:45.634  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@d90c788
+11-29 07:04:45.852  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@d90c788 in: STOPPED
+11-29 07:04:45.852  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@d90c788
+11-29 07:04:45.982  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@d90c788 in: DESTROYED
+11-29 07:04:47.505  2371  5076 I UiSmoke : Xtream: öffne seriesDetail/x%3Aseries%3A9010
+11-29 07:04:47.508   508  4430 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:04:47.516  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@1a69de5 in: PRE_ON_CREATE
+11-29 07:04:47.609  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@1a69de5 in: CREATED
+11-29 07:04:47.610  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@1a69de5
+11-29 07:04:47.610  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@1a69de5 in: STARTED
+11-29 07:04:47.610  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@1a69de5
+11-29 07:04:47.611  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@1a69de5 in: RESUMED
+11-29 07:04:47.611  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@1a69de5
+11-29 07:04:47.768   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:04:47.779   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +258ms
+11-29 07:04:48.512  2371  2383 I ultraiptv.debu: NativeAlloc concurrent copying GC freed 240789(10MB) AllocSpace objects, 19(784KB) LOS objects, 49% free, 18MB/37MB, paused 75us total 218.689ms
+11-29 07:04:55.374  2371  5076 I UiSmoke : Xtream: Serie x:series:9010 Folgen
+11-29 07:04:56.906  2371  5076 I UiSmoke : Xtream: Serie x:series:9010 abspielen
+11-29 07:05:02.203  2371  5076 I UiSmoke : Xtream: Serie x:series:9010 zurück
+11-29 07:05:02.736  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@1a69de5 in: PAUSED
+11-29 07:05:02.736  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@1a69de5
+11-29 07:05:02.842  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@1a69de5 in: STOPPED
+11-29 07:05:02.842  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@1a69de5
+11-29 07:05:03.043  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@1a69de5 in: DESTROYED
+11-29 07:05:04.573  2371  5076 I UiSmoke : Xtream: öffne movies
+11-29 07:05:04.577   508  1482 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:05:04.590  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@647b43d in: PRE_ON_CREATE
+11-29 07:05:04.597  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@647b43d in: CREATED
+11-29 07:05:04.597  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@647b43d
+11-29 07:05:04.599  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@647b43d in: STARTED
+11-29 07:05:04.599  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@647b43d
+11-29 07:05:04.600  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@647b43d in: RESUMED
+11-29 07:05:04.600  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@647b43d
+11-29 07:05:04.936   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:05:04.938   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +300ms
+11-29 07:05:08.971  2371  5076 I UiSmoke : Xtream: movies betreten
+11-29 07:05:10.343  2371  5076 I UiSmoke : Xtream: movies auswählen
+11-29 07:05:10.365   508  1190 I ActivityTaskManager: START u0 {cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras)} from uid 10130
+11-29 07:05:10.372  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@647b43d in: PAUSED
+11-29 07:05:10.372  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@647b43d
+11-29 07:05:10.377  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0 in: PRE_ON_CREATE
+11-29 07:05:10.377  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0
+11-29 07:05:10.382  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0 in: CREATED
+11-29 07:05:10.382  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0
+11-29 07:05:10.388  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0 in: STARTED
+11-29 07:05:10.389  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0
+11-29 07:05:10.389  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0 in: RESUMED
+11-29 07:05:10.389  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0
+11-29 07:05:10.446   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity: +78ms
+11-29 07:05:10.446   508  1190 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2371 clientId=android.media.AudioManager@e663fd7androidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@46e0c4 callingPack=de.ostlertekker.ultraiptv.debug req=1 flags=0x0 sdk=34
+11-29 07:05:10.566  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@647b43d in: STOPPED
+11-29 07:05:10.566  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@647b43d
+11-29 07:05:14.660  2371  5076 I UiSmoke : Xtream: movies im Detail
+11-29 07:05:16.079  2371  5076 I UiSmoke : Xtream: movies zurück
+11-29 07:05:17.554  2371  5076 I UiSmoke : Xtream: movies nächster
+11-29 07:05:22.431  2371  5076 I UiSmoke : Xtream: movies zurück 2
+11-29 07:05:23.905   508  5641 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=de.ostlertekker.ultraiptv.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10130
+11-29 07:05:23.910  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0 in: PAUSED
+11-29 07:05:23.910  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0
+11-29 07:05:24.010  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@647b43d in: DESTROYED
+11-29 07:05:24.083  2371  5076 I UiSmoke : Xtream: öffne series
+11-29 07:05:24.137   508   972 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+11-29 07:05:24.142  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0 in: STOPPED
+11-29 07:05:24.142  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0
+11-29 07:05:24.145   508  5641 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{83f9e64 u0 de.ostlertekker.ultraiptv.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity t96 f}}
+11-29 07:05:24.147  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0 in: DESTROYED
+11-29 07:05:24.147  2371  2371 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@23db9e0
+11-29 07:05:24.157  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@10d4bf3 in: PRE_ON_CREATE
+11-29 07:05:24.166  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@10d4bf3 in: CREATED
+11-29 07:05:24.166  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@10d4bf3
+11-29 07:05:24.167  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@10d4bf3 in: STARTED
+11-29 07:05:24.167  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@10d4bf3
+11-29 07:05:24.167  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@10d4bf3 in: RESUMED
+11-29 07:05:24.168  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@10d4bf3
+11-29 07:05:24.254   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +117ms
+11-29 07:05:28.787  2371  5076 I UiSmoke : Xtream: series betreten
+11-29 07:05:30.119  2371  5076 I UiSmoke : Xtream: series auswählen
+11-29 07:05:30.506  2371  2383 I ultraiptv.debu: NativeAlloc concurrent copying GC freed 230822(9441KB) AllocSpace objects, 29(1084KB) LOS objects, 50% free, 20MB/40MB, paused 97us total 113.977ms
+11-29 07:05:34.404  2371  5076 I UiSmoke : Xtream: series im Detail
+11-29 07:05:35.770  2371  5076 I UiSmoke : Xtream: series zurück
+11-29 07:05:37.262  2371  5076 I UiSmoke : Xtream: series nächster
+11-29 07:05:42.166  2371  5076 I UiSmoke : Xtream: series zurück 2
+11-29 07:05:43.732   508  4317 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=de.ostlertekker.ultraiptv.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10130
+11-29 07:05:43.744  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@10d4bf3 in: PAUSED
+11-29 07:05:43.744  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@10d4bf3
+11-29 07:05:44.117  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@10d4bf3 in: STOPPED
+11-29 07:05:44.117  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@10d4bf3
+11-29 07:05:44.191  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@10d4bf3 in: DESTROYED
+11-29 07:05:44.193  2371  2392 I TestRunner: finished: moviesAndSeriesFromXtream(de.ostlertekker.ultraiptv.ZXtreamDetailTest)
+11-29 07:05:44.195  2371  2392 I TestRunner: started: zapping(de.ostlertekker.ultraiptv.ZZapBenchmarkTest)
+11-29 07:05:44.381  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 240810(12MB) AllocSpace objects, 8(160KB) LOS objects, 0% free, 68MB/68MB, paused 33us total 179.643ms
+11-29 07:05:44.489  2371  2392 I UiSmoke : ZAP Gerät: Android SDK built for x86_64 · Android 11 · Teststreams 720p25 3 Mbit/s H.264+AAC
+11-29 07:05:44.500   508  4317 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras)} from uid 10130
+11-29 07:05:44.524  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351 in: PRE_ON_CREATE
+11-29 07:05:44.535  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351 in: CREATED
+11-29 07:05:44.535  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351
+11-29 07:05:44.546  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351 in: STARTED
+11-29 07:05:44.546  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351
+11-29 07:05:44.547  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351 in: RESUMED
+11-29 07:05:44.547  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351
+11-29 07:05:44.783   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.feature.player.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:05:44.787   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity: +273ms
+11-29 07:05:44.975   508  4317 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2371 clientId=android.media.AudioManager@e663fd7androidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@46e0c4 callingPack=de.ostlertekker.ultraiptv.debug req=1 flags=0x0 sdk=34
+11-29 07:05:46.579  2371  2382 I ultraiptv.debu: Compiler allocated 6313KB to compile void de.ostlertekker.ultraiptv.feature.player.PlayerScreenKt.InfoPanel(de.ostlertekker.ultraiptv.feature.player.PlayerUi, de.ostlertekker.ultraiptv.core.player.PlaybackStats, de.ostlertekker.ultraiptv.core.data.AppSettings, boolean, androidx.compose.ui.focus.FocusRequester, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int)
+11-29 07:05:47.368  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 11 · Antwort 131 · Daten 151 · Format 1175 · Bild 1369 · Ton 2398 · gesamt 2398 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 20 % · 957 KB · Fehler 0/0
+11-29 07:05:47.704  2371  2382 I ultraiptv.debu: Compiler allocated 6415KB to compile void de.ostlertekker.ultraiptv.feature.player.PlayerScreenKt.InfoPanel(de.ostlertekker.ultraiptv.feature.player.PlayerUi, de.ostlertekker.ultraiptv.core.player.PlaybackStats, de.ostlertekker.ultraiptv.core.data.AppSettings, boolean, androidx.compose.ui.focus.FocusRequester, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int)
+11-29 07:05:54.808  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 64406(3307KB) AllocSpace objects, 20(976KB) LOS objects, 5% free, 83MB/88MB, paused 15.195ms total 100.207ms
+11-29 07:05:56.506  2371  2371 I UltraZap: Wechsel rt-gop1 #2: Anfrage 49 · Antwort 73 · Daten 75 · Format 295 · Bild 320 · Ton 2318 · gesamt 2318 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 16 % · 966 KB · Fehler 0/0
+11-29 07:06:01.220  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 41158(19MB) AllocSpace objects, 7(15MB) LOS objects, 27% free, 64MB/88MB, paused 22us total 259.594ms
+11-29 07:06:04.517  2371  2371 I UltraZap: Wechsel rt-gop4 #1: Anfrage 22 · Antwort 114 · Daten 142 · Format 3265 · Bild 3495 · Ton 3606 · gesamt 3606 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 10 % · 1451 KB · Fehler 0/0
+11-29 07:06:09.823  2371  2371 I UltraZap: Wechsel rt-gop4 #2: Anfrage 10 · Antwort 95 · Daten 132 · Format 319 · Bild 429 · Ton 2336 · gesamt 2336 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 14 % · 956 KB · Fehler 0/0
+11-29 07:06:14.527  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 35249(2207KB) AllocSpace objects, 15(732KB) LOS objects, 0% free, 88MB/88MB, paused 331us total 111.265ms
+11-29 07:06:14.839  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 17668(26MB) AllocSpace objects, 4(192KB) LOS objects, 28% free, 61MB/85MB, paused 21us total 302.661ms
+11-29 07:06:15.004  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 5 · Antwort 291 · Daten 295 · Format 370 · Bild 523 · Ton 851 · gesamt 851 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 41 % · 1994 KB · Fehler 0/0
+11-29 07:06:21.160  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 14212(11MB) AllocSpace objects, 3(172KB) LOS objects, 20% free, 90MB/114MB, paused 40us total 389.734ms
+11-29 07:06:21.568  2371  2371 I UltraZap: Wechsel burst-gop1 #2: Anfrage 19 · Antwort 164 · Daten 169 · Format 367 · Bild 519 · Ton 805 · gesamt 805 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 43 % · 2333 KB · Fehler 0/0
+11-29 07:06:27.591  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 25610(1769KB) AllocSpace objects, 6(264KB) LOS objects, 0% free, 121MB/121MB, paused 64us total 118.578ms
+11-29 07:06:27.794  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 23012(42MB) AllocSpace objects, 7(240KB) LOS objects, 23% free, 79MB/103MB, paused 51us total 169.445ms
+11-29 07:06:28.215  2371  2371 I UltraZap: Wechsel burst-gop4 #1: Anfrage 32 · Antwort 177 · Daten 193 · Format 328 · Bild 445 · Ton 844 · gesamt 844 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 44 % · 2565 KB · Fehler 0/0
+11-29 07:06:35.064  2371  2371 I UltraZap: Wechsel burst-gop4 #2: Anfrage 16 · Antwort 258 · Daten 265 · Format 578 · Bild 733 · Ton 1078 · gesamt 1078 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 34 % · 2977 KB · Fehler 0/0
+11-29 07:06:43.314  2371  2371 I UltraZap: Wechsel slow-gop1 #1: Anfrage 35 · Antwort 576 · Daten 577 · Format 1385 · Bild 1620 · Ton 2729 · gesamt 2729 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 11 % · 1247 KB · Fehler 0/0
+11-29 07:06:50.054  2371  2371 I UltraZap: Wechsel slow-gop1 #2: Anfrage 22 · Antwort 607 · Daten 609 · Format 1519 · Bild 1752 · Ton 2843 · gesamt 2843 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 11 % · 966 KB · Fehler 0/0
+11-29 07:06:58.580  2371  2371 I UltraZap: Wechsel slow-gop4 #1: Anfrage 38 · Antwort 506 · Daten 507 · Format 4324 · Bild 4546 · Ton 4701 · gesamt 4701 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 6 % · 1749 KB · Fehler 0/0
+11-29 07:07:03.214  2371  2371 I UltraZap: Wechsel slow-gop4 #2: Anfrage 17 · Antwort 559 · Daten 561 · Format 1471 · Bild 1682 · Ton 2700 · gesamt 2700 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 11 % · 914 KB · Fehler 0/0
+11-29 07:07:07.343  2371  2416 W ultraiptv.debu: Long monitor contention with owner arch_disk_io_0 (2413) at void android.database.sqlite.SQLiteConnectionPool.closeAvailableNonPrimaryConnectionsAndLogExceptions()(SQLiteConnectionPool.java:592) waiters=0 in android.database.sqlite.SQLiteConnection android.database.sqlite.SQLiteConnectionPool.waitForConnection(java.lang.String, int, android.os.CancellationSignal) for 137ms
+11-29 07:07:09.613  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 10 · Antwort 215 · Daten 225 · Format 1162 · Bild 1388 · Ton 2479 · gesamt 2479 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 13 % · 959 KB · Fehler 0/0
+11-29 07:07:16.225  2371  2371 I UltraZap: Wechsel rt-gop1 #2: Anfrage 13 · Antwort 222 · Daten 225 · Format 432 · Bild 481 · Ton 2464 · gesamt 2464 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 13 % · 966 KB · Fehler 0/0
+11-29 07:07:23.998  2371  2371 I UltraZap: Wechsel rt-gop4 #1: Anfrage 12 · Antwort 129 · Daten 132 · Format 3250 · Bild 3495 · Ton 3614 · gesamt 3614 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 7 % · 1451 KB · Fehler 0/0
+11-29 07:07:29.362  2371  2371 I UltraZap: Wechsel rt-gop4 #2: Anfrage 13 · Antwort 154 · Daten 154 · Format 358 · Bild 485 · Ton 2384 · gesamt 2384 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 15 % · 995 KB · Fehler 0/0
+11-29 07:07:34.202  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 13 · Antwort 149 · Daten 150 · Format 183 · Bild 255 · Ton 661 · gesamt 661 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 39 % · 1661 KB · Fehler 0/0
+11-29 07:07:40.542  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 49885(13MB) AllocSpace objects, 12(608KB) LOS objects, 0% free, 102MB/102MB, paused 16.413ms total 278.734ms
+11-29 07:07:40.777  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 21394(22MB) AllocSpace objects, 7(240KB) LOS objects, 23% free, 80MB/104MB, paused 1.857ms total 227.026ms
+11-29 07:07:40.974  2371  2371 I UltraZap: Wechsel burst-gop1 #2: Anfrage 96 · Antwort 134 · Daten 138 · Format 356 · Bild 417 · Ton 822 · gesamt 822 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 42 % · 2657 KB · Fehler 0/0
+11-29 07:07:47.264  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 25923(1970KB) AllocSpace objects, 4(208KB) LOS objects, 0% free, 110MB/110MB, paused 5.068ms total 107.518ms
+11-29 07:07:47.833  2371  2371 I UltraZap: Wechsel burst-gop4 #1: Anfrage 17 · Antwort 258 · Daten 293 · Format 418 · Bild 579 · Ton 912 · gesamt 912 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 43 % · 1986 KB · Fehler 0/0
+11-29 07:07:53.801  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 22433(1678KB) AllocSpace objects, 4(208KB) LOS objects, 0% free, 104MB/104MB, paused 911us total 110.213ms
+11-29 07:07:54.582  2371  2371 I UltraZap: Wechsel burst-gop4 #2: Anfrage 117 · Antwort 183 · Daten 187 · Format 503 · Bild 744 · Ton 1019 · gesamt 1019 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 32 % · 2980 KB · Fehler 0/0
+11-29 07:08:03.044  2371  2371 I UltraZap: Wechsel slow-gop1 #1: Anfrage 37 · Antwort 644 · Daten 646 · Format 1455 · Bild 1696 · Ton 2792 · gesamt 2792 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 12 % · 918 KB · Fehler 0/0
+11-29 07:08:06.400  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 38605(2126KB) AllocSpace objects, 8(368KB) LOS objects, 2% free, 96MB/98MB, paused 38us total 120.338ms
+11-29 07:08:09.770  2371  2371 I UltraZap: Wechsel slow-gop1 #2: Anfrage 14 · Antwort 607 · Daten 610 · Format 1520 · Bild 1760 · Ton 2835 · gesamt 2835 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 12 % · 958 KB · Fehler 0/0
+11-29 07:08:18.314  2371  2371 I UltraZap: Wechsel slow-gop4 #1: Anfrage 62 · Antwort 635 · Daten 637 · Format 4455 · Bild 4673 · Ton 4825 · gesamt 4825 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 5 % · 1741 KB · Fehler 0/0
+11-29 07:08:22.803  2371  2371 I UltraZap: Wechsel slow-gop4 #2: Anfrage 17 · Antwort 580 · Daten 582 · Format 1491 · Bild 1712 · Ton 2717 · gesamt 2717 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 12 % · 913 KB · Fehler 0/0
+11-29 07:08:29.108  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 5 · Antwort 166 · Daten 169 · Format 1078 · Bild 1303 · Ton 2415 · gesamt 2415 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 14 % · 958 KB · Fehler 0/0
+11-29 07:08:33.673  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 33463(37MB) AllocSpace objects, 12(624KB) LOS objects, 21% free, 88MB/112MB, paused 38us total 329.462ms
+11-29 07:08:34.631  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 9 · Antwort 61 · Daten 62 · Format 97 · Bild 168 · Ton 631 · gesamt 631 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 41 % · 1993 KB · Fehler 0/0
+11-29 07:08:42.679  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 54361(55MB) AllocSpace objects, 13(504KB) LOS objects, 19% free, 98MB/122MB, paused 7.186ms total 519.476ms
+11-29 07:08:42.728  2371  5710 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 2 lines
+11-29 07:08:45.596  2371  2371 I UltraZap: Wechsel slow-gop1 #1: Anfrage 16 · Antwort 432 · Daten 433 · Format 1274 · Bild 1555 · Ton 2617 · gesamt 2617 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 9 % · 919 KB · Fehler 0/0
+11-29 07:08:46.892  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 36409(27MB) AllocSpace objects, 15(732KB) LOS objects, 20% free, 93MB/117MB, paused 23us total 228.058ms
+11-29 07:08:51.701  2371  2392 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 1 line
+11-29 07:08:54.226  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 6 · Antwort 34 · Daten 36 · Format 947 · Bild 1166 · Ton 2268 · gesamt 2268 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 9 % · 958 KB · Fehler 0/0
+11-29 07:09:00.015  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 32981(11MB) AllocSpace objects, 12(560KB) LOS objects, 12% free, 89MB/102MB, paused 29us total 118.695ms
+11-29 07:09:00.743  2371  2392 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 1 line
+11-29 07:09:01.650  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 16014(1447KB) AllocSpace objects, 10(456KB) LOS objects, 1% free, 87MB/88MB, paused 28us total 159.248ms
+11-29 07:09:01.650  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 9 · Antwort 79 · Daten 89 · Format 135 · Bild 284 · Ton 673 · gesamt 673 ms · Start-Puffer 2000 ms · Schnellstart false · CPU 40 % · 1994 KB · Fehler 0/0
+11-29 07:09:02.234  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 13247(26MB) AllocSpace objects, 4(240KB) LOS objects, 27% free, 62MB/86MB, paused 5.449ms total 232.346ms
+11-29 07:09:07.755  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 13422(768KB) AllocSpace objects, 0(0B) LOS objects, 0% free, 85MB/86MB, paused 37us total 260.118ms
+11-29 07:09:08.464  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 7427(10MB) AllocSpace objects, 3(48KB) LOS objects, 23% free, 77MB/101MB, paused 47us total 592.202ms
+11-29 07:09:09.243  2371  2392 I UiSmoke : ZAP == ORIGINAL (Schnellstart aus)
+11-29 07:09:09.247  2371  2392 I UiSmoke : ZAP   Einzelwechsel alle (n=24, Fehler 0): gesamt 2415/4701/4825 · Bild 744/4546/4673 · Ton 2415/4701/4825 · Daten 225/637/646 · Format 578/4324/4455 · Decoder – ms (Median/P95/P99) · Ø CPU 20 % · Ø 1552 KB
+11-29 07:09:09.247  2371  2392 I UiSmoke : ZAP   Einzelwechsel rt-gop1 (n=4, Fehler 0): gesamt 2415/2479/2479 · Bild 481/1388/1388 · Ton 2415/2479/2479 · Daten 169/225/225 · Format 432/1162/1162 · Decoder – ms (Median/P95/P99) · Ø CPU 14 % · Ø 962 KB
+11-29 07:09:09.247  2371  2392 I UiSmoke : ZAP   Einzelwechsel rt-gop4 (n=4, Fehler 0): gesamt 2384/3614/3614 · Bild 485/3495/3495 · Ton 2384/3614/3614 · Daten 132/154/154 · Format 358/3265/3265 · Decoder – ms (Median/P95/P99) · Ø CPU 11 % · Ø 1213 KB
+11-29 07:09:09.247  2371  2392 I UiSmoke : ZAP   Einzelwechsel burst-gop1 (n=4, Fehler 0): gesamt 805/851/851 · Bild 417/523/523 · Ton 805/851/851 · Daten 150/295/295 · Format 356/370/370 · Decoder – ms (Median/P95/P99) · Ø CPU 41 % · Ø 2161 KB
+11-29 07:09:09.247  2371  2392 I UiSmoke : ZAP   Einzelwechsel burst-gop4 (n=4, Fehler 0): gesamt 912/1078/1078 · Bild 579/744/744 · Ton 912/1078/1078 · Daten 193/293/293 · Format 418/578/578 · Decoder – ms (Median/P95/P99) · Ø CPU 38 % · Ø 2627 KB
+11-29 07:09:09.247  2371  2392 I UiSmoke : ZAP   Einzelwechsel slow-gop1 (n=4, Fehler 0): gesamt 2792/2843/2843 · Bild 1696/1760/1760 · Ton 2792/2843/2843 · Daten 609/646/646 · Format 1455/1520/1520 · Decoder – ms (Median/P95/P99) · Ø CPU 11 % · Ø 1022 KB
+11-29 07:09:09.248  2371  2392 I UiSmoke : ZAP   Einzelwechsel slow-gop4 (n=4, Fehler 0): gesamt 2717/4825/4825 · Bild 1712/4673/4673 · Ton 2717/4825/4825 · Daten 561/637/637 · Format 1491/4455/4455 · Decoder – ms (Median/P95/P99) · Ø CPU 8 % · Ø 1329 KB
+11-29 07:09:09.248  2371  2392 I UiSmoke : ZAP   Schnelle Tastenfolge (Zielsender ab letzter Taste) (n=4, Fehler 0): gesamt 673/2617/2617 · Bild 284/1555/1555 · Ton 673/2617/2617 · Daten 62/433/433 · Format 135/1274/1274 · Decoder 34/34/34 ms (Median/P95/P99) · Ø CPU 24 % · Ø 1466 KB
+11-29 07:09:09.248  2371  2392 I UiSmoke : ZAP   Zielsender der Tastenfolgen: burst-gop1 #1, slow-gop1 #1, rt-gop1 #1, burst-gop1 #1
+11-29 07:09:09.256   508  1788 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=de.ostlertekker.ultraiptv.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10130
+11-29 07:09:09.263  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351 in: PAUSED
+11-29 07:09:09.263  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351
+11-29 07:09:09.518  2371  5914 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 2 lines
+11-29 07:09:09.780  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351 in: STOPPED
+11-29 07:09:09.780  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351
+11-29 07:09:09.865  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@827c351 in: DESTROYED
+11-29 07:09:09.958   508   537 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras)} from uid 10130
+11-29 07:09:10.125  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4 in: PRE_ON_CREATE
+11-29 07:09:10.131  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4 in: CREATED
+11-29 07:09:10.131  2371  2371 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4
+11-29 07:09:10.133  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4 in: STARTED
+11-29 07:09:10.133  2371  2371 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4
+11-29 07:09:10.133  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4 in: RESUMED
+11-29 07:09:10.133  2371  2371 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4
+11-29 07:09:10.388   508   547 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/279/de.ostlertekker.ultraiptv.feature.player.PlayerActivity/compiled_traces/compiled_trace.pb doesn't exist
+11-29 07:09:10.424   508   547 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity: +426ms
+11-29 07:09:10.716   508  4317 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2371 clientId=android.media.AudioManager@e663fd7androidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@46e0c4 callingPack=de.ostlertekker.ultraiptv.debug req=1 flags=0x0 sdk=34
+11-29 07:09:12.543  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 15 · Antwort 150 · Daten 153 · Format 1107 · Bild 1348 · Ton 1824 · gesamt 1824 ms · Start-Puffer 700 ms · Schnellstart true · CPU 17 % · 666 KB · Fehler 0/0
+11-29 07:09:20.828  2371  2371 I UltraZap: Wechsel rt-gop1 #2: Anfrage 15 · Antwort 73 · Daten 83 · Format 287 · Bild 327 · Ton 932 · gesamt 932 ms · Start-Puffer 700 ms · Schnellstart true · CPU 24 % · 383 KB · Fehler 0/0
+11-29 07:09:26.796  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 47415(9281KB) AllocSpace objects, 11(540KB) LOS objects, 9% free, 76MB/84MB, paused 13.372ms total 83.260ms
+11-29 07:09:30.252  2371  2371 I UltraZap: Wechsel rt-gop4 #1: Anfrage 6 · Antwort 163 · Daten 168 · Format 3289 · Bild 3512 · Ton 3715 · gesamt 3715 ms · Start-Puffer 700 ms · Schnellstart true · CPU 8 % · 1501 KB · Fehler 0/0
+11-29 07:09:33.438  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 38022(28MB) AllocSpace objects, 11(604KB) LOS objects, 27% free, 62MB/86MB, paused 37us total 111.566ms
+11-29 07:09:34.351  2371  2371 I UltraZap: Wechsel rt-gop4 #2: Anfrage 21 · Antwort 145 · Daten 157 · Format 391 · Bild 472 · Ton 1125 · gesamt 1125 ms · Start-Puffer 700 ms · Schnellstart true · CPU 24 % · 415 KB · Fehler 0/0
+11-29 07:09:39.846   508   600 D InputDispatcher: Waiting to send key to Window{62838b6 u0 de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity} because there are unprocessed events that may cause focus to change
+11-29 07:09:40.620  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 6 · Antwort 214 · Daten 214 · Format 264 · Bild 312 · Ton 782 · gesamt 782 ms · Start-Puffer 700 ms · Schnellstart true · CPU 38 % · 1661 KB · Fehler 0/0
+11-29 07:09:44.572  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 12788(21MB) AllocSpace objects, 4(192KB) LOS objects, 25% free, 70MB/94MB, paused 58us total 326.496ms
+11-29 07:09:47.221  2371  2371 I UltraZap: Wechsel burst-gop1 #2: Anfrage 5 · Antwort 173 · Daten 177 · Format 303 · Bild 330 · Ton 711 · gesamt 711 ms · Start-Puffer 700 ms · Schnellstart true · CPU 38 % · 1669 KB · Fehler 0/0
+11-29 07:09:52.579  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 30540(1782KB) AllocSpace objects, 6(264KB) LOS objects, 0% free, 106MB/106MB, paused 17.416ms total 186.537ms
+11-29 07:09:52.924  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 14754(26MB) AllocSpace objects, 5(184KB) LOS objects, 23% free, 79MB/103MB, paused 40us total 195.545ms
+11-29 07:09:53.931  2371  2371 I UltraZap: Wechsel burst-gop4 #1: Anfrage 33 · Antwort 151 · Daten 165 · Format 288 · Bild 442 · Ton 776 · gesamt 776 ms · Start-Puffer 700 ms · Schnellstart true · CPU 42 % · 2300 KB · Fehler 0/0
+11-29 07:09:59.096  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 14308(30MB) AllocSpace objects, 5(184KB) LOS objects, 23% free, 79MB/103MB, paused 34us total 307.454ms
+11-29 07:10:00.715  2371  2371 I UltraZap: Wechsel burst-gop4 #2: Anfrage 28 · Antwort 135 · Daten 141 · Format 459 · Bild 661 · Ton 924 · gesamt 924 ms · Start-Puffer 700 ms · Schnellstart true · CPU 30 % · 2646 KB · Fehler 0/0
+11-29 07:10:06.604  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 35697(12MB) AllocSpace objects, 7(332KB) LOS objects, 2% free, 101MB/103MB, paused 15.371ms total 215.081ms
+11-29 07:10:08.266  2371  2371 I UltraZap: Wechsel slow-gop1 #1: Anfrage 16 · Antwort 567 · Daten 568 · Format 1377 · Bild 1514 · Ton 1857 · gesamt 1857 ms · Start-Puffer 700 ms · Schnellstart true · CPU 16 % · 599 KB · Fehler 0/0
+11-29 07:10:13.429  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 41634(36MB) AllocSpace objects, 21(784KB) LOS objects, 23% free, 80MB/104MB, paused 26us total 260.469ms
+11-29 07:10:14.998  2371  2371 I UltraZap: Wechsel slow-gop1 #2: Anfrage 65 · Antwort 518 · Daten 520 · Format 1431 · Bild 1648 · Ton 1913 · gesamt 1913 ms · Start-Puffer 700 ms · Schnellstart true · CPU 18 % · 625 KB · Fehler 0/0
+11-29 07:10:24.467  2371  2371 I UltraZap: Wechsel slow-gop4 #1: Anfrage 48 · Antwort 537 · Daten 539 · Format 4360 · Bild 4598 · Ton 4734 · gesamt 4734 ms · Start-Puffer 700 ms · Schnellstart true · CPU 5 % · 1783 KB · Fehler 0/0
+11-29 07:10:26.661  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 37592(16MB) AllocSpace objects, 10(504KB) LOS objects, 12% free, 90MB/104MB, paused 17.048ms total 218.719ms
+11-29 07:10:28.312  2371  2371 I UltraZap: Wechsel slow-gop4 #2: Anfrage 14 · Antwort 577 · Daten 579 · Format 1487 · Bild 1821 · Ton 1921 · gesamt 1921 ms · Start-Puffer 700 ms · Schnellstart true · CPU 17 % · 583 KB · Fehler 0/0
+11-29 07:10:34.679  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 22 · Antwort 251 · Daten 253 · Format 1164 · Bild 1427 · Ton 1637 · gesamt 1637 ms · Start-Puffer 700 ms · Schnellstart true · CPU 19 % · 585 KB · Fehler 0/0
+11-29 07:10:40.703  2371  2371 I UltraZap: Wechsel rt-gop1 #2: Anfrage 36 · Antwort 217 · Daten 218 · Format 440 · Bild 445 · Ton 1086 · gesamt 1086 ms · Start-Puffer 700 ms · Schnellstart true · CPU 23 % · 383 KB · Fehler 0/0
+11-29 07:10:46.443  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 39412(2378KB) AllocSpace objects, 12(608KB) LOS objects, 1% free, 99MB/100MB, paused 9.989ms total 72.882ms
+11-29 07:10:49.945  2371  2371 I UltraZap: Wechsel rt-gop4 #1: Anfrage 8 · Antwort 173 · Daten 182 · Format 3305 · Bild 3525 · Ton 3704 · gesamt 3704 ms · Start-Puffer 700 ms · Schnellstart true · CPU 7 % · 1459 KB · Fehler 0/0
+11-29 07:10:53.075  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 34519(19MB) AllocSpace objects, 12(592KB) LOS objects, 20% free, 91MB/115MB, paused 27us total 163.876ms
+11-29 07:10:53.885  2371  2371 I UltraZap: Wechsel rt-gop4 #2: Anfrage 6 · Antwort 27 · Daten 29 · Format 237 · Bild 351 · Ton 992 · gesamt 992 ms · Start-Puffer 700 ms · Schnellstart true · CPU 25 % · 415 KB · Fehler 0/0
+11-29 07:11:00.321  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 73 · Antwort 160 · Daten 213 · Format 257 · Bild 308 · Ton 813 · gesamt 813 ms · Start-Puffer 700 ms · Schnellstart true · CPU 36 % · 1993 KB · Fehler 0/0
+11-29 07:11:03.842  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 40274(2259KB) AllocSpace objects, 8(368KB) LOS objects, 2% free, 112MB/115MB, paused 44us total 107.287ms
+11-29 07:11:06.678  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 38355(48MB) AllocSpace objects, 5(308KB) LOS objects, 22% free, 81MB/105MB, paused 39us total 300.790ms
+11-29 07:11:07.111  2371  2371 I UltraZap: Wechsel burst-gop1 #2: Anfrage 18 · Antwort 136 · Daten 142 · Format 367 · Bild 459 · Ton 853 · gesamt 853 ms · Start-Puffer 700 ms · Schnellstart true · CPU 42 % · 2326 KB · Fehler 0/0
+11-29 07:11:13.137  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 28440(1933KB) AllocSpace objects, 10(380KB) LOS objects, 0% free, 111MB/111MB, paused 33us total 106.965ms
+11-29 07:11:13.683  2371  2371 I UltraZap: Wechsel burst-gop4 #1: Anfrage 4 · Antwort 216 · Daten 228 · Format 340 · Bild 456 · Ton 823 · gesamt 823 ms · Start-Puffer 700 ms · Schnellstart true · CPU 40 % · 1985 KB · Fehler 0/0
+11-29 07:11:19.768  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 23617(1753KB) AllocSpace objects, 4(208KB) LOS objects, 0% free, 105MB/105MB, paused 7.366ms total 235.383ms
+11-29 07:11:20.460  2371  2371 I UltraZap: Wechsel burst-gop4 #2: Anfrage 7 · Antwort 120 · Daten 159 · Format 492 · Bild 678 · Ton 983 · gesamt 983 ms · Start-Puffer 700 ms · Schnellstart true · CPU 35 % · 2647 KB · Fehler 0/0
+11-29 07:11:28.047  2371  2371 I UltraZap: Wechsel slow-gop1 #1: Anfrage 26 · Antwort 615 · Daten 616 · Format 1426 · Bild 1656 · Ton 1930 · gesamt 1930 ms · Start-Puffer 700 ms · Schnellstart true · CPU 14 % · 542 KB · Fehler 0/0
+11-29 07:11:32.956  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 45307(2489KB) AllocSpace objects, 10(504KB) LOS objects, 0% free, 111MB/111MB, paused 678us total 162.003ms
+11-29 07:11:34.764  2371  2371 I UltraZap: Wechsel slow-gop1 #2: Anfrage 7 · Antwort 567 · Daten 569 · Format 1480 · Bild 1709 · Ton 1987 · gesamt 1987 ms · Start-Puffer 700 ms · Schnellstart true · CPU 16 % · 583 KB · Fehler 0/0
+11-29 07:11:44.115  2371  2371 I UltraZap: Wechsel slow-gop4 #1: Anfrage 25 · Antwort 599 · Daten 601 · Format 4419 · Bild 4636 · Ton 4776 · gesamt 4776 ms · Start-Puffer 700 ms · Schnellstart true · CPU 5 % · 1749 KB · Fehler 0/0
+11-29 07:11:47.880  2371  2371 I UltraZap: Wechsel slow-gop4 #2: Anfrage 17 · Antwort 520 · Daten 522 · Format 1432 · Bild 1648 · Ton 1967 · gesamt 1967 ms · Start-Puffer 700 ms · Schnellstart true · CPU 15 % · 623 KB · Fehler 0/0
+11-29 07:11:54.136  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 30 · Antwort 192 · Daten 194 · Format 1106 · Bild 1340 · Ton 1567 · gesamt 1567 ms · Start-Puffer 700 ms · Schnellstart true · CPU 18 % · 585 KB · Fehler 0/0
+11-29 07:11:59.532  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 36064(37MB) AllocSpace objects, 14(680KB) LOS objects, 24% free, 72MB/96MB, paused 66us total 148.498ms
+11-29 07:11:59.752  2371  2392 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 1 line
+11-29 07:12:00.644  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 3 · Antwort 68 · Daten 70 · Format 107 · Bild 241 · Ton 656 · gesamt 656 ms · Start-Puffer 700 ms · Schnellstart true · CPU 35 % · 1994 KB · Fehler 0/0
+11-29 07:12:08.061  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 16597(32MB) AllocSpace objects, 5(184KB) LOS objects, 23% free, 77MB/101MB, paused 3.376ms total 194.866ms
+11-29 07:12:10.734  2371  2371 I UltraZap: Wechsel slow-gop1 #1: Anfrage 6 · Antwort 438 · Daten 439 · Format 1248 · Bild 1451 · Ton 1735 · gesamt 1735 ms · Start-Puffer 700 ms · Schnellstart true · CPU 12 % · 542 KB · Fehler 0/0
+11-29 07:12:17.557  2371  2383 I ultraiptv.debu: ThreadFlipBegin blocked for 7.633ms
+11-29 07:12:17.563  2371  2416 I ultraiptv.debu: IncrementDisableThreadFlip blocked for 6.097ms
+11-29 07:12:19.355  2371  2371 I UltraZap: Wechsel rt-gop1 #1: Anfrage 3 · Antwort 101 · Daten 104 · Format 1015 · Bild 1242 · Ton 1447 · gesamt 1447 ms · Start-Puffer 700 ms · Schnellstart true · CPU 14 % · 583 KB · Fehler 0/0
+11-29 07:12:26.518  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 42394(22MB) AllocSpace objects, 14(696KB) LOS objects, 0% free, 120MB/120MB, paused 15.546ms total 312.794ms
+11-29 07:12:26.664  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 25386(37MB) AllocSpace objects, 14(648KB) LOS objects, 22% free, 83MB/107MB, paused 38us total 138.126ms
+11-29 07:12:27.868  2371  2371 I UltraZap: Wechsel burst-gop1 #1: Anfrage 3 · Antwort 77 · Daten 89 · Format 165 · Bild 305 · Ton 839 · gesamt 839 ms · Start-Puffer 700 ms · Schnellstart true · CPU 36 % · 2657 KB · Fehler 0/0
+11-29 07:12:28.854  2371  2383 I ultraiptv.debu: Background young concurrent copying GC freed 23694(1778KB) AllocSpace objects, 12(560KB) LOS objects, 2% free, 104MB/107MB, paused 49us total 212.461ms
+11-29 07:12:31.380  2371  2383 I ultraiptv.debu: Background concurrent copying GC freed 25059(37MB) AllocSpace objects, 2(136KB) LOS objects, 23% free, 78MB/102MB, paused 21us total 290.697ms
+11-29 07:12:35.292  2371  2392 I UiSmoke : ZAP == OPTIMIERT (Schnellstart an)
+11-29 07:12:35.293  2371  2392 I UiSmoke : ZAP   Einzelwechsel alle (n=24, Fehler 0): gesamt 1125/4734/4776 · Bild 678/4598/4636 · Ton 1125/4734/4776 · Daten 213/601/616 · Format 492/4360/4419 · Decoder – ms (Median/P95/P99) · Ø CPU 23 % · Ø 1251 KB
+11-29 07:12:35.293  2371  2392 I UiSmoke : ZAP   Einzelwechsel rt-gop1 (n=4, Fehler 0): gesamt 1086/1637/1637 · Bild 445/1427/1427 · Ton 1086/1637/1637 · Daten 194/253/253 · Format 440/1164/1164 · Decoder – ms (Median/P95/P99) · Ø CPU 21 % · Ø 484 KB
+11-29 07:12:35.294  2371  2392 I UiSmoke : ZAP   Einzelwechsel rt-gop4 (n=4, Fehler 0): gesamt 1125/3715/3715 · Bild 472/3525/3525 · Ton 1125/3715/3715 · Daten 157/182/182 · Format 391/3305/3305 · Decoder – ms (Median/P95/P99) · Ø CPU 16 % · Ø 947 KB
+11-29 07:12:35.294  2371  2392 I UiSmoke : ZAP   Einzelwechsel burst-gop1 (n=4, Fehler 0): gesamt 782/853/853 · Bild 312/459/459 · Ton 782/853/853 · Daten 177/214/214 · Format 264/367/367 · Decoder – ms (Median/P95/P99) · Ø CPU 38 % · Ø 1912 KB
+11-29 07:12:35.294  2371  2392 I UiSmoke : ZAP   Einzelwechsel burst-gop4 (n=4, Fehler 0): gesamt 823/983/983 · Bild 456/678/678 · Ton 823/983/983 · Daten 159/228/228 · Format 340/492/492 · Decoder – ms (Median/P95/P99) · Ø CPU 36 % · Ø 2394 KB
+11-29 07:12:35.294  2371  2392 I UiSmoke : ZAP   Einzelwechsel slow-gop1 (n=4, Fehler 0): gesamt 1913/1987/1987 · Bild 1648/1709/1709 · Ton 1913/1987/1987 · Daten 568/616/616 · Format 1426/1480/1480 · Decoder – ms (Median/P95/P99) · Ø CPU 16 % · Ø 587 KB
+11-29 07:12:35.294  2371  2392 I UiSmoke : ZAP   Einzelwechsel slow-gop4 (n=4, Fehler 0): gesamt 1967/4776/4776 · Bild 1821/4636/4636 · Ton 1967/4776/4776 · Daten 539/601/601 · Format 1487/4419/4419 · Decoder – ms (Median/P95/P99) · Ø CPU 10 % · Ø 1184 KB
+11-29 07:12:35.294  2371  2392 I UiSmoke : ZAP   Schnelle Tastenfolge (Zielsender ab letzter Taste) (n=4, Fehler 0): gesamt 839/1735/1735 · Bild 305/1451/1451 · Ton 839/1735/1735 · Daten 89/439/439 · Format 165/1248/1248 · Decoder – ms (Median/P95/P99) · Ø CPU 24 % · Ø 1444 KB
+11-29 07:12:35.294  2371  2392 I UiSmoke : ZAP   Zielsender der Tastenfolgen: burst-gop1 #1, slow-gop1 #1, rt-gop1 #1, burst-gop1 #1
+11-29 07:12:35.296   508  1788 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=de.ostlertekker.ultraiptv.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10130
+11-29 07:12:35.317  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4 in: PAUSED
+11-29 07:12:35.332  2371  2371 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4
+11-29 07:12:35.561  2371  5971 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 2 lines
+11-29 07:12:36.155  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4 in: STOPPED
+11-29 07:12:36.155  2371  2371 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4
+11-29 07:12:36.226  2371  2371 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cd550e4 in: DESTROYED
+11-29 07:12:36.397  2371  2392 D UiDevice: Executing shell command: cp /storage/emulated/0/Android/data/de.ostlertekker.ultraiptv.debug/files/zap_report.txt /data/local/tmp/shots/zap_report.txt
+11-29 07:12:36.447  2371  2392 I TestRunner: finished: zapping(de.ostlertekker.ultraiptv.ZZapBenchmarkTest)
+11-29 07:12:36.452  2371  2392 I TestRunner: run finished: 18 tests, 0 failed, 0 ignored
+11-29 07:12:36.466   508  1788 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: finished inst
+11-29 07:12:36.467   508  1788 I ActivityManager: Killing 2371:de.ostlertekker.ultraiptv.debug/u0a130 (adj 0): stop de.ostlertekker.ultraiptv.debug due to finished inst
+11-29 07:12:36.532   508  4317 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=19, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: de.ostlertekker.ultraiptv.debug] ], android.os.BinderProxy@11f56fe)
+11-29 07:12:37.299   508   548 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=-1: deletePackageX
+11-29 07:12:37.318   508   564 I PackageManager: Removing permission de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.318   508   564 W PackageManager: Removing dangling permission: de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.376   508   564 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: pkg removed
+11-29 07:12:37.428   508   548 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+11-29 07:12:37.429   508   548 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+11-29 07:12:37.431   508   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.432   508   610 V StorageManagerService: Package de.ostlertekker.ultraiptv.debug does not have legacy storage
+11-29 07:12:37.433  1375  1375 I MediaProvider: Invalidating LocalCallingIdentity cache for package de.ostlertekker.ultraiptv.debug. Reason: package android.intent.action.PACKAGE_REMOVED
+11-29 07:12:37.447   508   508 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.447   508   508 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.447   508   508 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.447   508   508 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.447   508   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{547eae0 de.ostlertekker.ultraiptv.debug}
+11-29 07:12:37.457   508   508 I ConditionProviders: Disallowing condition provider de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.464   508   653 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.464   508   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{45c35f8 de.ostlertekker.ultraiptv.debug}
+11-29 07:12:37.469   508   653 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.521   508   548 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug.test appid=10131 user=-1: deletePackageX
+11-29 07:12:37.521   911   911 D Launcher.Model: package removed received de.ostlertekker.ultraiptv.debug
+11-29 07:12:37.521   911   962 D PackageUpdatedTask: Removing app iconde.ostlertekker.ultraiptv.debug
+11-29 07:12:37.522   508   548 I ActivityManager: Killing 2906:de.ostlertekker.ultraiptv.debug.test/u0a131 (adj 900): stop de.ostlertekker.ultraiptv.debug.test due to deletePackageX
+11-29 07:12:37.656   508   564 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug.test appid=10131 user=0: pkg removed
+11-29 07:12:37.670   508   594 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.673   508   610 V StorageManagerService: Package de.ostlertekker.ultraiptv.debug.test does not have legacy storage
+11-29 07:12:37.673  1375  1375 I MediaProvider: Invalidating LocalCallingIdentity cache for package de.ostlertekker.ultraiptv.debug.test. Reason: package android.intent.action.PACKAGE_REMOVED
+11-29 07:12:37.676   508   508 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.676   508   508 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.676   508   508 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.676   508   508 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.677   508   508 I ConditionProviders: Disallowing condition provider de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.677   508   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{2144483 de.ostlertekker.ultraiptv.debug.test}
+11-29 07:12:37.692   508   653 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.692   508   653 D WifiConfigManager: Remove all networks for app ApplicationInfo{188e7a9 de.ostlertekker.ultraiptv.debug.test}
+11-29 07:12:37.701   911   911 D Launcher.Model: package removed received de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.702   911   962 D PackageUpdatedTask: Removing app iconde.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.707   508   653 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug.test
+11-29 07:12:37.821  1375  1924 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+11-29 07:12:37.822  1375  1924 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+11-29 07:12:37.827   508  4430 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+11-29 07:12:37.827   508   548 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+11-29 07:12:37.834  1375  1924 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+11-29 07:12:37.834  1375  1924 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }

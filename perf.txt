@@ -1,0 +1,6 @@
+Startseite Reihen scrollen | Frames 66 | Ruckler 66 (100.00%) | p50 42ms | p90 69ms | p99 93ms | langsamer UI-Thread 29
+home bedienen | Frames 28 | Ruckler 28 (100.00%) | p50 48ms | p90 73ms | p99 105ms | langsamer UI-Thread 17
+movies bedienen | Frames 19 | Ruckler 19 (100.00%) | p50 48ms | p90 69ms | p99 73ms | langsamer UI-Thread 13
+series bedienen | Frames 20 | Ruckler 20 (100.00%) | p50 48ms | p90 85ms | p99 109ms | langsamer UI-Thread 12
+search bedienen | Frames 25 | Ruckler 25 (100.00%) | p50 27ms | p90 36ms | p99 48ms | langsamer UI-Thread 12
+epg bedienen | Frames 104 | Ruckler 103 (99.04%) | p50 38ms | p90 61ms | p99 85ms | langsamer UI-Thread 71

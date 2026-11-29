@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="de.ostlertekker.ultraiptv.DatabaseTest" tests="18" failures="0" errors="0" skipped="0" time="1470.38" timestamp="2026-11-29T07:12:38" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="adultFilterAndFavorites" classname="de.ostlertekker.ultraiptv.DatabaseTest" time="0.022" />
+  <testcase name="b_liveTvAndPlayer" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="78.605" />
+  <testcase name="c_classicScreens" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="174.268" />
+  <testcase name="d_discoverScreens" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="50.174" />
+  <testcase name="e_homeFocus" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="14.811" />
+  <testcase name="e_matchCenter" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="37.103" />
+  <testcase name="e_popups" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="10.622" />
+  <testcase name="e_sportTicker" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="30.348" />
+  <testcase name="e_weather" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="13.57" />
+  <testcase name="f_settingsAndIntro" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="33.469" />
+  <testcase name="restartAfterSwitch" classname="de.ostlertekker.ultraiptv.ZI18nTest" time="10.656" />
+  <testcase name="languages" classname="de.ostlertekker.ultraiptv.ZI18nTest" time="22.532" />
+  <testcase name="jellyfinEndToEnd" classname="de.ostlertekker.ultraiptv.ZJellyfinTest" time="106.432" />
+  <testcase name="systemUpdates" classname="de.ostlertekker.ultraiptv.ZSystemUpdateTest" time="2.489" />
+  <testcase name="youtubeEmbedded" classname="de.ostlertekker.ultraiptv.ZWebAppsTest" time="23.591" />
+  <testcase name="wizardWalkthrough" classname="de.ostlertekker.ultraiptv.ZWizardTest" time="41.415" />
+  <testcase name="moviesAndSeriesFromXtream" classname="de.ostlertekker.ultraiptv.ZXtreamDetailTest" time="406.536" />
+  <testcase name="zapping" classname="de.ostlertekker.ultraiptv.ZZapBenchmarkTest" time="412.255" />
+</testsuite>
