@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="de.ostlertekker.ultraiptv.DatabaseTest" tests="18" failures="2" errors="0" skipped="0" time="1375.902" timestamp="2026-11-29T06:42:09" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="adultFilterAndFavorites" classname="de.ostlertekker.ultraiptv.DatabaseTest" time="0.024" />
+  <testcase name="b_liveTvAndPlayer" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="77.89" />
+  <testcase name="c_classicScreens" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="175.363" />
+  <testcase name="d_discoverScreens" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="51.012" />
+  <testcase name="e_homeFocus" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="15.208" />
+  <testcase name="e_matchCenter" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="36.852" />
+  <testcase name="e_popups" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="10.73" />
+  <testcase name="e_sportTicker" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="30.77" />
+  <testcase name="e_weather" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="14.129" />
+  <testcase name="f_settingsAndIntro" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="33.197" />
+  <testcase name="restartAfterSwitch" classname="de.ostlertekker.ultraiptv.ZI18nTest" time="11.216" />
+  <testcase name="languages" classname="de.ostlertekker.ultraiptv.ZI18nTest" time="22.227" />
+  <testcase name="jellyfinEndToEnd" classname="de.ostlertekker.ultraiptv.ZJellyfinTest" time="7.421">
+    <failure>org.junit.ComparisonFailure: expected:&lt;[Benutzername oder Passwort falsch]&gt; but was:&lt;[Wrong user name or password]&gt;
+at org.junit.Assert.assertEquals(Assert.java:117)
+at org.junit.Assert.assertEquals(Assert.java:146)
+at de.ostlertekker.ultraiptv.ZJellyfinTest.jellyfinEndToEnd(ZJellyfinTest.kt:191)
+</failure>
+  </testcase>
+  <testcase name="systemUpdates" classname="de.ostlertekker.ultraiptv.ZSystemUpdateTest" time="1.621">
+    <failure>java.lang.AssertionError: 1 new · 1 changed · 1 removed (total 3)
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at de.ostlertekker.ultraiptv.ZSystemUpdateTest.systemUpdates(ZSystemUpdateTest.kt:103)
+</failure>
+  </testcase>
+  <testcase name="youtubeEmbedded" classname="de.ostlertekker.ultraiptv.ZWebAppsTest" time="23.457" />
+  <testcase name="wizardWalkthrough" classname="de.ostlertekker.ultraiptv.ZWizardTest" time="42.153" />
+  <testcase name="moviesAndSeriesFromXtream" classname="de.ostlertekker.ultraiptv.ZXtreamDetailTest" time="409.324" />
+  <testcase name="zapping" classname="de.ostlertekker.ultraiptv.ZZapBenchmarkTest" time="411.553" />
+</testsuite>
