@@ -193,7 +193,7 @@ class NetworkToolsViewModel @Inject constructor(
                             providerNote = r.exceptionOrNull()?.let { "Anbieter-Stream nicht messbar: ${de.ostlertekker.ultraiptv.core.network.SafeLog.redact(it.message ?: "Fehler")}" })
                     }
                 }
-                speed.value = speed.value.copy(running = false, phase = "Fertig")
+                speed.value = speed.value.copy(running = false, phase = tr("Fertig"))
             } catch (e: kotlinx.coroutines.CancellationException) { throw e
             } catch (e: Exception) {
                 speed.value = speed.value.copy(running = false, live = null, phase = "", error = trf("Test fehlgeschlagen: {0}", (e.message ?: "keine Verbindung")))
@@ -708,8 +708,8 @@ private fun SpeedPane(vm: NetworkToolsViewModel) {
     val pingC = countUp(s.pingMs)
     val downC = countUp(s.downMbps)
     val upC = countUp(s.upMbps)
-    val inDown = s.downMbps == null && s.phase.startsWith("Download")
-    val inUp = s.upMbps == null && s.phase.startsWith("Upload")
+    val inDown = s.downMbps == null && s.phase == tr("Download wird gemessen …")
+    val inUp = s.upMbps == null && s.phase == tr("Upload wird gemessen …")
     Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(bottom = 40.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Stat(tr("Ping"), fmt(pingC, 0), "ms", Modifier.width(200.dp))

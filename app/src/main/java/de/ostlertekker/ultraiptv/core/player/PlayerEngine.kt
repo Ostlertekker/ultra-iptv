@@ -567,6 +567,7 @@ class PlayerEngine @Inject constructor(
         currentUrl = null
         owner = null
         retryJob?.cancel()
+        watchdogJob?.cancel(); watchdogJob = null
         live = false
         _notice.value = null
         stopTimeshift()

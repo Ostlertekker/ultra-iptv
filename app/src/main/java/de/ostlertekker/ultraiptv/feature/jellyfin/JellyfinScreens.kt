@@ -135,7 +135,7 @@ class JellyfinViewModel @Inject constructor(
                 kotlinx.coroutines.delay(if (seerrRequests.values.any { it.downloading }) 15_000 else 60_000)
                 val fresh = runCatching { seerr.myRequests(all = true) }.getOrNull() ?: continue
                 seerrRequests = fresh.associateBy { "req:${it.id}" }
-                rows.value = rows.value.map { if (it.title == "Anfragen") it.copy(tiles = fresh.map { r -> r.tile() }) else it }
+                rows.value = rows.value.map { if (it.title == tr("Anfragen")) it.copy(tiles = fresh.map { r -> r.tile() }) else it }
             }
         }
     }

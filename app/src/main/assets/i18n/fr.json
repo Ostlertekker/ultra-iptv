@@ -1151,5 +1151,16 @@
 "YouTube": "YouTube",
 "Zoom-Tunnel": "Tunnel de zoom",
 "Support-Discord": "Discord d'assistance",
-"Fragen, Probleme oder Ideen? Scanne den QR-Code mit dem Handy und tritt unserem Discord bei.": "Des questions, des problèmes ou des idées ? Scanne le QR code avec ton téléphone et rejoins notre Discord."
+"Fragen, Probleme oder Ideen? Scanne den QR-Code mit dem Handy und tritt unserem Discord bei.": "Des questions, des problèmes ou des idées ? Scanne le QR code avec ton téléphone et rejoins notre Discord.",
+"EPG-Aktualisierung fehlgeschlagen": "Échec de la mise à jour de l'EPG",
+"Synchronisation fehlgeschlagen": "Échec de la synchronisation",
+"keine inhaltlichen Änderungen": "aucun changement de contenu",
+"{0} neu · {1} geändert · {2} entfernt (gesamt {3})": "{0} nouveaux · {1} modifiés · {2} supprimés (total {3})",
+"Genre: ": "Genre : ",
+"Genre: {0}": "Genre : {0}",
+"Sprache: ": "Langue : ",
+"Verstanden: ": "Compris : ",
+"Neue Actionfilme": "Nouveaux films d'action",
+"Deutsche Sender": "Chaînes allemandes",
+"Komödien": "Comédies"
 }

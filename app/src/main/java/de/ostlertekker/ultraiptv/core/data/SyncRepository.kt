@@ -115,13 +115,17 @@ class SyncRepository @Inject constructor(
                 }
                 runCatching { db.openHelper.writableDatabase.let { w -> de.ostlertekker.ultraiptv.core.database.Migrations.SANITIZE.forEach { w.execSQL(it) } } }
                 settings.set(Keys.LAST_SYNC, System.currentTimeMillis())
-                if (includeEpg) syncEpgInternal(cfg, m3uEpg)
-                _state.value = SyncState(false, tr("Synchronisation abgeschlossen"))
+                // EPG getrennt: scheitert nur das TV-Programm, bleibt der neue Katalog gültig und das bisherige EPG erhalten
+                val epgError = if (includeEpg) runCatching { syncEpgInternal(cfg, m3uEpg) }.exceptionOrNull()
+                    ?.also { if (it is CancellationException) throw it } else null
+                _state.value = if (epgError == null) SyncState(false, tr("Synchronisation abgeschlossen"))
+                else SyncState(false, tr("Synchronisation abgeschlossen"), tr("EPG-Aktualisierung fehlgeschlagen") + ": " +
+                    SafeLog.redact(epgError.message ?: epgError.javaClass.simpleName))
                 true
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.value = SyncState(false, "Synchronisation fehlgeschlagen", SafeLog.redact(e.message ?: e.javaClass.simpleName))
+                _state.value = SyncState(false, tr("Synchronisation fehlgeschlagen"), SafeLog.redact(e.message ?: e.javaClass.simpleName))
                 false
             }
         }
@@ -137,7 +141,7 @@ class SyncRepository @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.value = SyncState(false, "EPG-Aktualisierung fehlgeschlagen", SafeLog.redact(e.message ?: e.javaClass.simpleName))
+                _state.value = SyncState(false, tr("EPG-Aktualisierung fehlgeschlagen"), SafeLog.redact(e.message ?: e.javaClass.simpleName))
                 false
             }
         }
@@ -232,7 +236,7 @@ class SyncRepository @Inject constructor(
 
     data class CatalogDiff(val added: Int, val changed: Int, val removed: Int, val total: Int) {
         val empty get() = added == 0 && changed == 0 && removed == 0
-        fun text() = if (empty) "keine inhaltlichen Änderungen" else "$added neu · $changed geändert · $removed entfernt (gesamt $total)"
+        fun text() = if (empty) tr("keine inhaltlichen Änderungen") else trf("{0} neu · {1} geändert · {2} entfernt (gesamt {3})", added, changed, removed, total)
     }
 
     /** Welche Katalogteile es für die eingerichtete Quelle gibt. */
@@ -467,7 +471,7 @@ class SyncRepository @Inject constructor(
     // Abbildung der Xtream-Antworten auf Datenbank-Einträge (gemeinsam für Voll-Sync und System-Updates)
     private fun mapLive(o: JsonObject, cats: Map<String, String>): ChannelEntity? {
         val id = o.str("stream_id") ?: return null
-        val cat = cats[o.str("category_id")] ?: tr("Sonstige")
+        val cat = cats[o.str("category_id")] ?: "Sonstige"
         return ChannelEntity(
             id = "x:live:$id", name = o.str("name") ?: "Kanal $id", category = cat,
             logo = o.str("stream_icon"), streamUrl = StreamResolver.ref("live", id, "ts"),
@@ -483,7 +487,7 @@ class SyncRepository @Inject constructor(
 
     private fun mapVod(o: JsonObject, cats: Map<String, String>): MovieEntity? {
         val id = o.str("stream_id") ?: return null
-        val cat = cats[o.str("category_id")] ?: tr("Sonstige")
+        val cat = cats[o.str("category_id")] ?: "Sonstige"
         return MovieEntity(
             id = "x:vod:$id", name = o.str("name") ?: "Film $id", category = cat,
             poster = o.str("stream_icon"), backdrop = null, plot = o.str("plot"), genre = o.str("genre"),
@@ -498,7 +502,7 @@ class SyncRepository @Inject constructor(
 
     private fun mapSeries(o: JsonObject, cats: Map<String, String>): SeriesEntity? {
         val id = o.str("series_id") ?: return null
-        val cat = cats[o.str("category_id")] ?: tr("Sonstige")
+        val cat = cats[o.str("category_id")] ?: "Sonstige"
         return SeriesEntity(
             id = "x:series:$id", name = o.str("name") ?: "Serie $id", category = cat,
             poster = o.str("cover"), backdrop = o.firstStr("backdrop_path"), plot = o.str("plot"),
@@ -527,7 +531,7 @@ class SyncRepository @Inject constructor(
                     id = "x:ep:$id", seriesId = seriesId,
                     season = o.str("season")?.toIntOrNull() ?: seasonHint,
                     episode = o.str("episode_num")?.toIntOrNull() ?: (list.size + 1),
-                    title = o.str("title") ?: tr("Episode"),
+                    title = o.str("title") ?: "Episode",
                     plot = info?.str("plot"), image = info?.str("movie_image"),
                     durationSec = info?.str("duration_secs")?.toLongOrNull(),
                     streamUrl = StreamResolver.ref("series", id, o.str("container_extension") ?: "mp4"),
