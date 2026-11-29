@@ -132,6 +132,8 @@ class HomeViewModel @Inject constructor(
                 sportEnabled.value = on
                 if (!on) { sportTicker.value = emptyList(); return@collectLatest }
                 while (true) {
+                    // Nur abrufen, solange die Startseite sichtbar ist (z. B. nicht während der Wiedergabe im Player)
+                    sportTicker.subscriptionCount.first { it > 0 }
                     // Nur für Bildschirmtests: feste Beispielspiele statt Abruf
                     val b = testSportEvents?.let { de.ostlertekker.ultraiptv.core.discover.ScoreBoard(it, System.currentTimeMillis(), emptyList()) }
                         ?: runCatching { sportsRepo.scoreboard(de.ostlertekker.ultraiptv.core.discover.League.entries, maxAgeMs = 0) }.getOrNull()
