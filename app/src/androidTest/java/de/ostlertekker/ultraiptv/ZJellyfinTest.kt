@@ -170,6 +170,9 @@ class ZJellyfinTest {
     private val BACK = KeyEvent.KEYCODE_BACK
 
     @Test fun jellyfinEndToEnd() {
+        // Prüft deutsche Texte: App-Sprache unabhängig von der Emulator-Sprache (Englisch) auf Deutsch festlegen
+        val ctx = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        de.ostlertekker.ultraiptv.core.i18n.I18n.save(ctx, "de"); de.ostlertekker.ultraiptv.core.i18n.I18n.init(ctx)
         StabilityGuard.clear(context)
         val server = MockWebServer()
         server.dispatcher = object : Dispatcher() { override fun dispatch(request: RecordedRequest) = this@ZJellyfinTest.dispatch(request) }

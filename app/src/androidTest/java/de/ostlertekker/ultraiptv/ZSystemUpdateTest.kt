@@ -59,6 +59,9 @@ class ZSystemUpdateTest {
     }
 
     @Test fun systemUpdates() {
+        // Prüft deutsche Texte: App-Sprache unabhängig von der Emulator-Sprache (Englisch) auf Deutsch festlegen
+        val ctx = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        de.ostlertekker.ultraiptv.core.i18n.I18n.save(ctx, "de"); de.ostlertekker.ultraiptv.core.i18n.I18n.init(ctx)
         val server = MockWebServer()
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse = when {
