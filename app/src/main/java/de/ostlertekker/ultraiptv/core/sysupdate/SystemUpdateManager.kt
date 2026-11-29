@@ -112,8 +112,8 @@ class XtreamSyncManager(
 
     override suspend fun install(item: UpdateItem, onProgress: (Float) -> Unit): String {
         val f = files()
-        if (f.any { !it.exists() }) error(tr("Bereitliegende Daten fehlen – bitte erneut nach Updates suchen"))
-        if (HashVerifier.sha256(*f.toTypedArray()) != item.stagedHash) error(tr("Prüfsumme stimmt nicht – Daten verworfen"))
+        if (f.any { !it.exists() }) throw StagedDataInvalid(tr("Bereitliegende Daten fehlen – bitte erneut nach Updates suchen"))
+        if (HashVerifier.sha256(*f.toTypedArray()) != item.stagedHash) throw StagedDataInvalid(tr("Prüfsumme stimmt nicht – Daten verworfen"))
         onProgress(0.3f)
         val d = sync.applyCatalog(part, f)
         versions.markInstalled(id, item.stagedHash!!, item.available)
@@ -172,8 +172,8 @@ class EpgUpdateManager(
 
     override suspend fun install(item: UpdateItem, onProgress: (Float) -> Unit): String {
         val f = file
-        if (!f.exists()) error(tr("Bereitliegende EPG-Datei fehlt – bitte erneut nach Updates suchen"))
-        if (!HashVerifier.matches(f, item.stagedHash ?: "")) error(tr("Prüfsumme stimmt nicht – Daten verworfen"))
+        if (!f.exists()) throw StagedDataInvalid(tr("Bereitliegende EPG-Datei fehlt – bitte erneut nach Updates suchen"))
+        if (!HashVerifier.matches(f, item.stagedHash ?: "")) throw StagedDataInvalid(tr("Prüfsumme stimmt nicht – Daten verworfen"))
         onProgress(0.2f)
         val n = sync.importEpgFile(f)
         versions.markInstalled(id, item.stagedHash!!, item.available)
@@ -208,8 +208,8 @@ class AssetUpdateManager(private val adblock: AdblockManager, private val versio
 
     override suspend fun install(item: UpdateItem, onProgress: (Float) -> Unit): String {
         val staged = adblock.stagedFiles()
-        if (staged.isEmpty()) error(tr("Bereitliegende Listen fehlen – bitte erneut nach Updates suchen"))
-        if (HashVerifier.sha256(*staged.sortedBy { it.name }.toTypedArray()) != item.stagedHash) error(tr("Prüfsumme stimmt nicht – Daten verworfen"))
+        if (staged.isEmpty()) throw StagedDataInvalid(tr("Bereitliegende Listen fehlen – bitte erneut nach Updates suchen"))
+        if (HashVerifier.sha256(*staged.sortedBy { it.name }.toTypedArray()) != item.stagedHash) throw StagedDataInvalid(tr("Prüfsumme stimmt nicht – Daten verworfen"))
         val n = adblock.installStaged()
         versions.markInstalled(id, item.stagedHash!!, item.available)
         return trf("{0} Liste(n) übernommen, Filter neu aufgebaut", n)
@@ -251,7 +251,7 @@ class RemotePlayerConfigManager(
 
     override suspend fun install(item: UpdateItem, onProgress: (Float) -> Unit): String {
         val f = file
-        if (!f.exists() || !HashVerifier.matches(f, item.stagedHash ?: "")) error(tr("Bereitliegende Datei fehlt oder ist verändert – bitte erneut suchen"))
+        if (!f.exists() || !HashVerifier.matches(f, item.stagedHash ?: "")) throw StagedDataInvalid(tr("Bereitliegende Datei fehlt oder ist verändert – bitte erneut suchen"))
         val cfg = RemotePlayerConfig.parse(f.readText())
         cfg.validate()?.let { error(trf("Konfiguration abgelehnt: {0}", it)) }
         val target = RemotePlayerConfig.file(context); val bak = RemotePlayerConfig.backup(context)
@@ -415,7 +415,7 @@ class AutoUpdateManager @Inject constructor(
         } catch (e: kotlinx.coroutines.CancellationException) { throw e
         } catch (e: Exception) {
             val msg = de.ostlertekker.ultraiptv.core.network.SafeLog.redact(e.message ?: e.javaClass.simpleName)
-            val stagedGone = msg.contains("fehlt") || msg.contains("Prüfsumme")
+            val stagedGone = e is StagedDataInvalid
             if (stagedGone) c.discardStaged()
             queue.patch(id) { it.copy(status = UpdateStatus.FAILED, error = trf("Installation: {0}", msg), attempts = it.attempts + 1, stagedHash = if (stagedGone) null else it.stagedHash) }
             note(trf("{0}: Installation fehlgeschlagen – {1} (bisherige Daten unverändert)", c.name, msg))
@@ -476,3 +476,7 @@ class SystemUpdateWorker(context: Context, params: WorkerParameters) : Coroutine
 
     companion object { const val NAME = "ultra_system_updates" }
 }
+
+
+/** Bereitliegende Update-Daten fehlen oder sind beschädigt – sie werden verworfen und beim nächsten Suchen neu geladen. */
+class StagedDataInvalid(message: String) : IllegalStateException(message)

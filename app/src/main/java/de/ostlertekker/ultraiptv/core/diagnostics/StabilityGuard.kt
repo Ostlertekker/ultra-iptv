@@ -65,7 +65,7 @@ object StabilityGuard {
         val d = dir ?: return
         val header = trf("ULTRA IPTV {0} ({1}) · Android {2} · {3} {4}\n", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, Build.VERSION.RELEASE, Build.MANUFACTURER, Build.MODEL) +
             SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.GERMANY).format(Date()) + "\n\n"
-        File(d, name).writeText((header + body).take(60_000))
+        File(d, name).writeText(de.ostlertekker.ultraiptv.core.network.SafeLog.redact(header + body).take(60_000))
     }
 
     fun lastCrash(context: Context): String? = File(context.filesDir, CRASH).takeIf { it.exists() }?.readText()

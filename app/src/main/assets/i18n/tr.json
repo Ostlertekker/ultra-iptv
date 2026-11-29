@@ -1151,5 +1151,16 @@
 "YouTube": "YouTube",
 "Zoom-Tunnel": "Zoom tüneli",
 "Support-Discord": "Destek Discord",
-"Fragen, Probleme oder Ideen? Scanne den QR-Code mit dem Handy und tritt unserem Discord bei.": "Soruların, sorunların veya fikirlerin mi var? QR kodu telefonunla tara ve Discord sunucumuza katıl."
+"Fragen, Probleme oder Ideen? Scanne den QR-Code mit dem Handy und tritt unserem Discord bei.": "Soruların, sorunların veya fikirlerin mi var? QR kodu telefonunla tara ve Discord sunucumuza katıl.",
+"EPG-Aktualisierung fehlgeschlagen": "EPG güncellemesi başarısız",
+"Synchronisation fehlgeschlagen": "Senkronizasyon başarısız",
+"keine inhaltlichen Änderungen": "içerik değişikliği yok",
+"{0} neu · {1} geändert · {2} entfernt (gesamt {3})": "{0} yeni · {1} değişti · {2} kaldırıldı (toplam {3})",
+"Genre: ": "Tür: ",
+"Genre: {0}": "Tür: {0}",
+"Sprache: ": "Dil: ",
+"Verstanden: ": "Anlaşıldı: ",
+"Neue Actionfilme": "Yeni aksiyon filmleri",
+"Deutsche Sender": "Alman kanalları",
+"Komödien": "Komediler"
 }

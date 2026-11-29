@@ -73,6 +73,14 @@ class LanHub @Inject constructor(
 
     @Volatile private var watch: WatchState? = null
 
+    // Schutz gegen Durchprobieren des 6-stelligen Kopplungscodes: nach 5 Fehlversuchen ist die Adresse 5 Minuten gesperrt
+    private val failures = java.util.concurrent.ConcurrentHashMap<String, Pair<Int, Long>>()
+    private fun blocked(ip: String): Boolean = (failures[ip]?.second ?: 0L) > System.currentTimeMillis()
+    private fun fail(ip: String) {
+        val (n, _) = failures[ip] ?: (0 to 0L)
+        failures[ip] = if (n + 1 >= 5) 0 to System.currentTimeMillis() + 5 * 60_000L else (n + 1) to 0L
+    }
+
     // ------------------------------------------------------------------ Server
 
     fun start(hostWatch: Boolean) {
@@ -128,13 +136,19 @@ class LanHub @Inject constructor(
             val body = if (len > 0) ByteArray(len).also { b -> var off = 0; while (off < len) { val n = input.read(b, off, len - off); if (n < 0) break; off += n } } else ByteArray(0)
             val out = c.getOutputStream()
             val st = _status.value
-            val authorized = query["code"] == st.code
+            val ip = c.inetAddress?.hostAddress ?: "?"
+            val given = query["code"]
+            val authorized = !blocked(ip) && given != null && st.code.isNotEmpty() &&
+                java.security.MessageDigest.isEqual(given.toByteArray(), st.code.toByteArray())
+            if (given != null && !authorized && !blocked(ip)) fail(ip)
+            if (authorized) failures.remove(ip)
             when {
                 path == "/ping" -> respond(out, 200, "application/json", buildJsonObject {
                     put("app", "ULTRA IPTV"); put("device", Build.MODEL); put("watch", st.hostingWatch)
                 }.toString())
                 path == "/" || path == "/panel" -> respond(out, 200, "text/html; charset=utf-8", page(authorized, st.code.takeIf { authorized }))
-                !authorized -> respond(out, 403, "application/json", """{"error":"Falscher Kopplungscode"}""")
+                !authorized -> respond(out, 403, "application/json",
+                    if (blocked(ip)) """{"error":"Zu viele Fehlversuche – bitte 5 Minuten warten"}""" else """{"error":"Falscher Kopplungscode"}""")
                 path == "/backup" && method == "GET" -> {
                     val json = runBlocking { backup.export(query["accounts"] == "1") }.toString()
                     respond(out, 200, "application/json; charset=utf-8", json, "attachment; filename=\"ultra-backup.json\"")

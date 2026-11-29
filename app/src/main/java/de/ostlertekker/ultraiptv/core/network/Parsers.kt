@@ -58,7 +58,7 @@ object M3uParser {
                 else -> {
                     val attrs = pendingAttrs ?: emptyMap()
                     val name = pendingName?.takeIf { it.isNotBlank() } ?: attrs["tvg-name"] ?: line.substringAfterLast('/')
-                    val group = attrs["group-title"]?.takeIf { it.isNotBlank() } ?: pendingGroup ?: tr("Allgemein")
+                    val group = attrs["group-title"]?.takeIf { it.isNotBlank() } ?: pendingGroup ?: "Allgemein"
                     out += M3uEntry(
                         name = name.trim(),
                         url = line,
@@ -193,7 +193,7 @@ class XmltvParser(private val newParser: () -> XmlPullParser) {
                 if (digits.length >= 14) digits.substring(12, 14).toInt() else 0,
             )
             var ms = cal.timeInMillis
-            val rest = t.substring(digits.length).trim()
+            val rest = t.substring(digits.length).trim().replace(":", "")
             if (rest.length >= 5 && (rest[0] == '+' || rest[0] == '-')) {
                 val sign = if (rest[0] == '+') 1 else -1
                 val oh = rest.substring(1, 3).toIntOrNull() ?: 0
@@ -211,7 +211,7 @@ class XmltvParser(private val newParser: () -> XmlPullParser) {
 
 object XtreamUrls {
     fun normalizeServer(server: String): String {
-        var s = server.trim().trimEnd('/')
+        var s = server.trim().substringBefore('?').trimEnd('/')
         if (!s.startsWith("http://", true) && !s.startsWith("https://", true)) s = "http://$s"
         s = s.removeSuffix("/player_api.php").removeSuffix("/get.php")
         return s
@@ -241,10 +241,12 @@ object XtreamUrls {
 // =====================================================================
 
 object SafeLog {
-    private val queryCred = Regex("""(?i)(password|pass|pwd|username|user|token)=([^&\s]+)""")
-    private val pathCred = Regex("""/(live|movie|series)/([^/\s]+)/([^/\s]+)/""")
+    private val queryCred = Regex("""(?i)(password|pass|pwd|username|user|token|api_key|apikey|access_token|PlaySessionId)=([^&\s]+)""")
+    private val pathCred = Regex("""/(live|movie|series|timeshift)/([^/\s]+)/([^/\s]+)/""")
+    private val headerCred = Regex("""(?i)(Authorization|X-Emby-Token|X-MediaBrowser-Token|X-Api-Key)\s*[:=]\s*\S+""")
 
     fun redact(text: String): String =
         text.replace(queryCred) { "${it.groupValues[1]}=***" }
             .replace(pathCred) { "/${it.groupValues[1]}/***/***/" }
+            .replace(headerCred) { "${it.groupValues[1]}: ***" }
 }

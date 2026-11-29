@@ -72,14 +72,14 @@ class SearchRepository @Inject constructor(
     private fun likeClause(columns: List<String>, terms: List<String>, args: MutableList<Any>): String {
         if (terms.isEmpty()) return "1"
         return terms.joinToString(" OR ", "(", ")") { t ->
-            columns.joinToString(" OR ") { c -> args += "%$t%"; trf("{0} LIKE ?", c) }
+            columns.joinToString(" OR ") { c -> args += "%$t%"; "$c LIKE ?" }
         }
     }
 
     private fun genreClause(q: ParsedQuery, columns: List<String>, args: MutableList<Any>): String {
         if (q.genres.isEmpty()) return "1"
         return q.genres.values.joinToString(" AND ", "(", ")") { syns ->
-            syns.joinToString(" OR ", "(", ")") { s -> columns.joinToString(" OR ") { c -> args += "%$s%"; trf("{0} LIKE ?", c) } }
+            syns.joinToString(" OR ", "(", ")") { s -> columns.joinToString(" OR ") { c -> args += "%$s%"; "$c LIKE ?" } }
         }
     }
 
@@ -88,7 +88,7 @@ class SearchRepository @Inject constructor(
         val tags = Countries.all.filter { it.language == lang }.map { it.code }
         val sb = StringBuilder("($langColumn = ?")
         args += lang
-        tags.forEach { code -> textColumns.forEach { c -> sb.append(trf(" OR {0} LIKE ?", c)); args += "$code:%"; sb.append(trf(" OR {0} LIKE ?", c)); args += "%|$code|%" } }
+        tags.forEach { code -> textColumns.forEach { c -> sb.append(" OR $c LIKE ?"); args += "$code:%"; sb.append(" OR $c LIKE ?"); args += "%|$code|%" } }
         return sb.append(")").toString()
     }
 
@@ -98,8 +98,8 @@ class SearchRepository @Inject constructor(
             add(likeClause(listOf("name"), terms, args))
             add(genreClause(q, listOf("genre", "category"), args))
             add(langClause(q, "language", listOf("category", "name"), args))
-            q.actor?.let { a -> add(tr("(actors LIKE ? OR director LIKE ?)")); args += "%$a%"; args += "%$a%" }
-            if (q.yearFrom != null && q.yearTo != null) { add(tr("(CAST(year AS INTEGER) BETWEEN ? AND ?)")); args += q.yearFrom; args += q.yearTo }
+            q.actor?.let { a -> add("(actors LIKE ? OR director LIKE ?)"); args += "%$a%"; args += "%$a%" }
+            if (q.yearFrom != null && q.yearTo != null) { add("(CAST(year AS INTEGER) BETWEEN ? AND ?)"); args += q.yearFrom; args += q.yearTo }
             if (!adult) add("adult = 0")
         }.joinToString(" AND ")
         val order = if (q.terms.isEmpty()) "rating DESC, addedAt DESC" else "addedAt DESC"
@@ -112,8 +112,8 @@ class SearchRepository @Inject constructor(
             add(likeClause(listOf("name"), terms, args))
             add(genreClause(q, listOf("genre", "category"), args))
             add(langClause(q, "language", listOf("category", "name"), args))
-            q.actor?.let { a -> add(tr("(actors LIKE ?)")); args += "%$a%" }
-            if (q.yearFrom != null && q.yearTo != null) { add(tr("(CAST(year AS INTEGER) BETWEEN ? AND ?)")); args += q.yearFrom; args += q.yearTo }
+            q.actor?.let { a -> add("(actors LIKE ?)"); args += "%$a%" }
+            if (q.yearFrom != null && q.yearTo != null) { add("(CAST(year AS INTEGER) BETWEEN ? AND ?)"); args += q.yearFrom; args += q.yearTo }
             if (!adult) add("adult = 0")
         }.joinToString(" AND ")
         val order = if (q.terms.isEmpty()) "rating DESC, addedAt DESC" else "addedAt DESC"

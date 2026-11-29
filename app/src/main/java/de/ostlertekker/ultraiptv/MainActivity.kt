@@ -40,7 +40,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val startRoute = intent?.getStringExtra(EXTRA_ROUTE)
+        // Direkteinstieg in eine Ansicht nur für Tests (Debug-Build) – fremde Apps können so keine Ansichten/Sender direkt öffnen
+        val startRoute = if (BuildConfig.DEBUG) intent?.getStringExtra(EXTRA_ROUTE) else null
         setContent { UltraRoot(startRoute) }
         // Läuft eine Vorschau oder der Mini-Player, darf der Bildschirmschoner die Wiedergabe nicht unterbrechen
         lifecycleScope.launch {
