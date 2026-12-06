@@ -41,6 +41,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -195,12 +196,29 @@ class PlayerViewModel @Inject constructor(
 
     private fun settingsOrNull(): AppSettings? = if (this::settings.isInitialized) settings else null
 
+    /** Senderliste zum Zappen: Favoriten/„Zuletzt gesehen“ in eigener Reihenfolge, sonst die Gruppe; ohne Treffer die Gruppe des Senders. */
+    private suspend fun zapList(cat: String?, ch: de.ostlertekker.ultraiptv.core.database.ChannelEntity): List<de.ostlertekker.ultraiptv.core.database.ChannelEntity> {
+        val list = runCatching {
+            when (cat) {
+                null -> emptyList()
+                de.ostlertekker.ultraiptv.feature.livetv.CAT_FAVORITES ->
+                    content.channelsByIds(user.favoriteIds(ContentKind.LIVE).first()).first()
+                de.ostlertekker.ultraiptv.feature.livetv.CAT_RECENT ->
+                    content.channelsByIds(user.recentChannels.first().map { it.itemId }).first()
+                else -> content.channelsInOnce(cat)
+            }
+        }.getOrDefault(emptyList())
+        if (list.any { it.id == ch.id }) return list
+        return runCatching { content.channelsInOnce(ch.category) }.getOrDefault(emptyList()).takeIf { l -> l.any { it.id == ch.id } } ?: listOf(ch)
+    }
+
     private suspend fun loadAndPlay(start: Long) {
         if (itemId.startsWith(JF)) { loadJellyfin(start); return }
         when (kind) {
             ContentKind.LIVE -> {
                 val ch = content.channel(itemId) ?: return fail(tr("Sender nicht gefunden"))
-                channels = (category?.let { content.channelsInOnce(it) } ?: emptyList()).ifEmpty { listOf(ch) }
+                // Zappen innerhalb der Liste, aus der der Sender gewählt wurde (Favoriten/Zuletzt gesehen oder Gruppe)
+                channels = zapList(category, ch)
                 channelIndex = channels.indexOfFirst { it.id == ch.id }.coerceAtLeast(0)
                 playChannel(ch)
                 if (catchupStart > 0) startCatchup(catchupStart, catchupEnd.takeIf { it > catchupStart })
@@ -802,7 +820,8 @@ class PlayerViewModel @Inject constructor(
 
     fun toMini() {
         keepEngine = true
-        val cat = if (kind == ContentKind.LIVE) channels.getOrNull(channelIndex)?.category ?: category else category
+        val keepList = category == de.ostlertekker.ultraiptv.feature.livetv.CAT_FAVORITES || category == de.ostlertekker.ultraiptv.feature.livetv.CAT_RECENT
+        val cat = if (kind == ContentKind.LIVE && !keepList) channels.getOrNull(channelIndex)?.category ?: category else category
         engine.setMini(MiniInfo(kind.name, itemId, _ui.value.title, cat))
     }
 

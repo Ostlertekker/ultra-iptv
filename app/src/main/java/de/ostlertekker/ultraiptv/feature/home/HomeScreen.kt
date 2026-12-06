@@ -315,7 +315,7 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
         if (popularSeries.isNotEmpty() && popularSeries.any { (it.rating ?: 0.0) > 0 }) item(key = "popS") { Column(pad) { SeriesRow(tr("Beliebte Serien"), popularSeries, onMore = { vm.pager.more("popS", it) }) { nav.navigate(Routes.seriesDetail(it.id)) } } }
         if (newMovies.isNotEmpty()) item(key = "new") { Column(pad) { MovieRow(tr("Neu hinzugefügt"), newMovies, onMore = { vm.pager.more("new", it) }) { nav.navigate(Routes.movie(it.id)) } } }
         if (series.isNotEmpty()) item(key = "series") { Column(pad) { SeriesRow(tr("Neue Serien"), series, onMore = { vm.pager.more("series", it) }) { nav.navigate(Routes.seriesDetail(it.id)) } } }
-        if (favCh.isNotEmpty()) item(key = "fav") { Column(pad) { ChannelRow("Lieblingssender", favCh) { context.openPlayer(ContentKind.LIVE, it.id, category = it.category) } } }
+        if (favCh.isNotEmpty()) item(key = "fav") { Column(pad) { ChannelRow("Lieblingssender", favCh) { context.openPlayer(ContentKind.LIVE, it.id, category = de.ostlertekker.ultraiptv.feature.livetv.CAT_FAVORITES) } } }
         if (favMovies.isNotEmpty() || favSeries.isNotEmpty()) item(key = "favVod") {
             Column(pad) {
                 SectionHeader(tr("Meine Merkliste"))
