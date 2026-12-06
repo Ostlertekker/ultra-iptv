@@ -1184,5 +1184,7 @@
 "Lizenztext LGPL 2.1 (FFmpeg)": "LGPL 2.1 license text (FFmpeg)",
 "ausblenden": "hide",
 "anzeigen": "show",
-"M-Lab: kein Messserver verfügbar": "M-Lab: no test server available"
+"M-Lab: kein Messserver verfügbar": "M-Lab: no test server available",
+"Sendergruppen": "Channel groups",
+"{0} Sender": "{0} channels"
 }

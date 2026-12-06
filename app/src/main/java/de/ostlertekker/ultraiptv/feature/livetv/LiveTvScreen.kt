@@ -226,7 +226,8 @@ class LiveTvViewModel @Inject constructor(
         previewJob?.cancel()
         // Übergabe an den Vollbild-Player: läuft der Sender schon in der Vorschau, gibt es keinen Neustart.
         if (previewing.value == ch.id) engine.claim("player") else engine.stopIfOwner("preview")
-        val cat = currentCategory().takeIf { !isVirtualCategory(it) } ?: ch.category
+        // Favoriten und „Zuletzt gesehen“ werden an den Player übergeben, damit dort in dieser Liste gezappt wird
+        val cat = currentCategory().takeIf { !isVirtualCategory(it) || it == CAT_FAVORITES || it == CAT_RECENT } ?: ch.category
         context.openPlayer(ContentKind.LIVE, ch.id, category = cat)
     }
 }
@@ -292,7 +293,7 @@ fun LiveTvScreen(nav: NavController, vm: LiveTvViewModel = hiltViewModel()) {
             }
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(start = FocusBleedH, end = FocusBleedH, top = 8.dp + FocusBleedV, bottom = 8.dp + FocusBleedV), modifier = Modifier.focusBleed()) {
                 item { TvChip(if (sortByName) "↕ A–Z" else tr("↕ Nummer"), false, { vm.sortByName.value = !sortByName }) }
-                item { TvChip(tr("TV-Programm"), false, { nav.navigate(Routes.epg(current.takeIf { !isVirtualCategory(it) })) }) }
+                item { TvChip(tr("TV-Programm"), false, { nav.navigate(Routes.epg(current.takeIf { !isVirtualCategory(it) || it == CAT_FAVORITES || it == CAT_RECENT })) }) }
                 if (current == CAT_FAVORITES && channels.size > 1) item {
                     TvChip(if (editMode) tr("✓ Fertig") else tr("✎ Bearbeiten"), editMode, { editMode = !editMode; moving = null })
                 }
@@ -478,14 +479,14 @@ private fun FocusedInfo(vm: LiveTvViewModel, ch: ChannelEntity, favs: Set<String
 
 /** Kategorie-Eintrag der linken Seitenleiste (Live-TV, Filme). */
 @Composable
-internal fun CategoryItem(name: String, selected: Boolean, onClick: () -> Unit) {
+internal fun CategoryItem(name: String, selected: Boolean, focusRequester: FocusRequester? = null, onClick: () -> Unit) {
     val theme = LocalUltraTheme.current
     val p = theme.palette
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(theme.spec.corner.coerceAtMost(14.dp))
     Box(
         Modifier.fillMaxWidth()
-            .tvFocusable(shape, onClick, scaleOnFocus = false, onFocus = { focused = it })
+            .tvFocusable(shape, onClick, focusRequester = focusRequester, scaleOnFocus = false, onFocus = { focused = it })
             // Transparent: Auswahl an fetter weißer Schrift + Akzentstrich, Fokus am weißen Rahmen
             .padding(horizontal = 14.dp, vertical = 10.dp),
     ) {

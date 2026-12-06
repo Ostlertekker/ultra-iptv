@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -59,6 +60,10 @@ import de.ostlertekker.ultraiptv.core.ui.tvFocusable
 import de.ostlertekker.ultraiptv.openPlayer
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -72,6 +77,8 @@ class EpgViewModel @Inject constructor(
     private val epg: EpgRepository,
     private val sync: SyncRepository,
     private val notifications: de.ostlertekker.ultraiptv.core.notify.NotificationCenter,
+    private val user: de.ostlertekker.ultraiptv.core.data.UserRepository,
+    settingsRepo: de.ostlertekker.ultraiptv.core.data.SettingsRepository,
 ) : ViewModel() {
     val message = MutableStateFlow<String?>(null)
     private var msgJob: kotlinx.coroutines.Job? = null
@@ -93,7 +100,14 @@ class EpgViewModel @Inject constructor(
         cal.set(java.util.Calendar.HOUR_OF_DAY, 20); cal.set(java.util.Calendar.MINUTE, 0); cal.set(java.util.Calendar.SECOND, 0); cal.set(java.util.Calendar.MILLISECOND, 0)
         windowStart.value = cal.timeInMillis.coerceIn(nowStart - 7 * 86_400_000L, nowStart + 7 * 86_400_000L)
     }
-    val category: String? = savedState.get<String>("category")
+    /** Sendergruppen wie im Live-TV: Favoriten, Zuletzt gesehen, dann die Gruppen der Playlist (ohne ausgeblendete). */
+    val categories: kotlinx.coroutines.flow.StateFlow<List<String>> = content.channelCategories()
+        .combine(settingsRepo.settings.map { s -> s.hiddenGroups.split('\n').filter { it.isNotBlank() }.toSet() }) { cats, hidden -> cats.filter { it !in hidden } }
+        .map { cats -> listOf(CAT_FAVORITES, CAT_RECENT) + cats }
+        .stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.Eagerly, emptyList())
+    /** Gewählte Gruppe (null = wie im Live-TV die erste Playlist-Gruppe). */
+    val selected = MutableStateFlow(savedState.get<String>("category"))
+    fun current(cats: List<String> = categories.value): String = selected.value ?: cats.getOrNull(2) ?: CAT_FAVORITES
     val channels = MutableStateFlow<List<ChannelEntity>>(emptyList())
     val programs = MutableStateFlow<Map<String, List<EpgProgramEntity>>>(emptyMap())
     val windowStart = MutableStateFlow(floorHalfHour(System.currentTimeMillis()))
@@ -105,10 +119,20 @@ class EpgViewModel @Inject constructor(
             notifications.upcomingReminders().collect { l -> reminderKeys.value = l.mapTo(HashSet()) { reminderKey(it.channelId, it.startMs) } }
         }
         viewModelScope.launch {
-            channels.value = if (category != null) content.channelsInOnce(category).take(200) else content.channelsAllOnce(200)
-            combine(channels, windowStart) { c, w -> c to w }.collectLatest { (c, w) ->
-                programs.value = epg.programs(c.mapNotNull { it.epgId }, w, w + WINDOW)
-                loading.value = false
+            combine(selected, categories) { sel, cats -> sel ?: cats.getOrNull(2) }.distinctUntilChanged().collectLatest { cat ->
+                if (cat == null) return@collectLatest
+                loading.value = true
+                channels.value = runCatching {
+                    when (cat) {
+                        CAT_FAVORITES -> content.channelsByIds(user.favoriteIds(ContentKind.LIVE).first()).first()
+                        CAT_RECENT -> content.channelsByIds(user.recentChannels.first().map { it.itemId }).first()
+                        else -> content.channelsInOnce(cat)
+                    }
+                }.getOrDefault(emptyList()).take(300)
+                windowStart.collectLatest { w ->
+                    programs.value = epg.programs(channels.value.mapNotNull { it.epgId }, w, w + WINDOW)
+                    loading.value = false
+                }
             }
         }
     }
@@ -143,14 +167,28 @@ fun EpgScreen(vm: EpgViewModel = hiltViewModel()) {
     // Blättern mit ◀/▶ am Rand der Programmzeile: danach Fokus in derselben Senderzeile (true = erste, false = letzte Sendung)
     var pendingFocus by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     val now = System.currentTimeMillis()
+    val cats by vm.categories.collectAsStateWithLifecycle()
+    val selCat by vm.selected.collectAsStateWithLifecycle()
+    val current = selCat ?: cats.getOrNull(2) ?: CAT_FAVORITES
+    // Zurück im Programmraster springt zur gewählten Sendergruppe links (zweites Zurück verlässt das TV-Programm)
+    val catFocus = remember { androidx.compose.ui.focus.FocusRequester() }
+    var gridFocused by remember { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = gridFocused) { runCatching { catFocus.requestFocus() } }
 
-    Column(Modifier.fillMaxSize().padding(20.dp)) {
+    Row(Modifier.fillMaxSize().padding(20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyColumn(Modifier.width(200.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        item { Text(tr("Sendergruppen"), color = p.textDim, fontSize = 13.sp, modifier = Modifier.padding(start = 14.dp, top = 6.dp, bottom = 6.dp)) }
+        items(cats, key = { it }) { c ->
+            CategoryItem(c, c == current, focusRequester = if (c == current) catFocus else null) { vm.selected.value = c }
+        }
+    }
+    Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { gridFocused = it.hasFocus }) {
         val msg by vm.message.collectAsStateWithLifecycle()
         val dayFmt = remember { java.text.SimpleDateFormat("EEEE, d. MMMM", java.util.Locale.GERMANY) }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(tr("TV-Programm"), color = p.text, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                Text((vm.category ?: tr("Alle Sender")) + " · " + dayFmt.format(java.util.Date(start)), color = p.textDim, fontSize = 13.sp)
+                Text(current + " · " + trf("{0} Sender", channels.size) + " · " + dayFmt.format(java.util.Date(start)), color = p.textDim, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             TvButton(tr("Gestern"), onClick = { vm.jumpDay(-1) })
             TvButton("◀", onClick = { vm.shift(-HALF_HOUR * 2) })
@@ -176,7 +214,7 @@ fun EpgScreen(vm: EpgViewModel = hiltViewModel()) {
             Text(tr("Keine EPG-Daten vorhanden. EPG-Adresse in den Einstellungen prüfen oder „EPG aktualisieren“ wählen."), color = p.textDim)
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val nameW = 230.dp
+            val nameW = 190.dp
             val gridW = maxWidth - nameW
             val pxPerMs = gridW.value / WINDOW
             Column {
@@ -230,7 +268,7 @@ fun EpgScreen(vm: EpgViewModel = hiltViewModel()) {
                                 }
                                 if (list.isEmpty() || visible.isEmpty()) {
                                     ProgramBlock(tr("Keine Daten"), false, Modifier.padding(start = 4.dp).width(gridW - 4.dp).then(edgeKeys(true, true)),
-                                        { context.openPlayer(ContentKind.LIVE, ch.id, category = ch.category) },
+                                        { context.openPlayer(ContentKind.LIVE, ch.id, category = current) },
                                         focusRequester = if (pf != null && pf.first == ch.id) targetReq else null) { }
                                 }
                                 visible.forEachIndexed { idx, prog ->
@@ -247,12 +285,12 @@ fun EpgScreen(vm: EpgViewModel = hiltViewModel()) {
                                             {
                                                 when {
                                                     prog.startMs > now -> vm.toggleReminder(ch, prog)
-                                                    prog.endMs <= now -> if (catchup) context.openPlayer(ContentKind.LIVE, ch.id, category = ch.category,
+                                                    prog.endMs <= now -> if (catchup) context.openPlayer(ContentKind.LIVE, ch.id, category = current,
                                                         catchupStart = prog.startMs, catchupEnd = prog.endMs) else vm.message.value = tr("Für diese Sendung gibt es kein Archiv.")
-                                                    else -> context.openPlayer(ContentKind.LIVE, ch.id, category = ch.category)
+                                                    else -> context.openPlayer(ContentKind.LIVE, ch.id, category = current)
                                                 }
                                             }, past = prog.endMs <= now, narrow = w < 130.dp,
-                                            onLongClick = if (prog.startMs > now) ({ context.openPlayer(ContentKind.LIVE, ch.id, category = ch.category) }) else null,
+                                            onLongClick = if (prog.startMs > now) ({ context.openPlayer(ContentKind.LIVE, ch.id, category = current) }) else null,
                                             focusRequester = if (prog === target) targetReq else null) { f -> if (f) detail = prog }
                                     }
                                 }
@@ -268,6 +306,7 @@ fun EpgScreen(vm: EpgViewModel = hiltViewModel()) {
             }
         }
     }
+}
 }
 
 @Composable

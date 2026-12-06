@@ -1184,5 +1184,7 @@
 "Lizenztext LGPL 2.1 (FFmpeg)": "LGPL 2.1 lisans metni (FFmpeg)",
 "ausblenden": "gizle",
 "anzeigen": "göster",
-"M-Lab: kein Messserver verfügbar": "M-Lab: kullanılabilir test sunucusu yok"
+"M-Lab: kein Messserver verfügbar": "M-Lab: kullanılabilir test sunucusu yok",
+"Sendergruppen": "Kanal grupları",
+"{0} Sender": "{0} kanal"
 }
