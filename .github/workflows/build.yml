@@ -12,6 +12,10 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Eingebaute FFmpeg-Version (Zweig release/6.0, fest eingefroren) – Quellcode wird jeder Version beigelegt
+  FFMPEG_COMMIT: 573f2b81ebd97da81def2ba762e81b0328547004
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -72,7 +76,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ffmpeg/src/main/jni/ffmpeg
-          key: ffmpeg-6.0-lgpl-audio-ndk27-v1-${{ hashFiles('ffmpeg/src/main/jni/build_ffmpeg.sh') }}
+          key: ffmpeg-${{ env.FFMPEG_COMMIT }}-lgpl-audio-ndk27-v2-${{ hashFiles('ffmpeg/src/main/jni/build_ffmpeg.sh') }}
 
       - name: NDK und CMake bereitstellen
         run: |
@@ -83,7 +87,10 @@ jobs:
         if: steps.ffcache.outputs.cache-hit != 'true'
         run: |
           rm -rf ffmpeg/src/main/jni/ffmpeg
-          git clone -q --depth 1 --branch release/6.0 https://github.com/FFmpeg/FFmpeg.git ffmpeg/src/main/jni/ffmpeg
+          # Fest eingefrorener Stand (Zweig release/6.0) – genau dieser Quellcode wird jeder Version beigelegt (LGPL)
+          git init -q ffmpeg/src/main/jni/ffmpeg
+          git -C ffmpeg/src/main/jni/ffmpeg fetch -q --depth 1 https://github.com/FFmpeg/FFmpeg.git "$FFMPEG_COMMIT"
+          git -C ffmpeg/src/main/jni/ffmpeg checkout -q FETCH_HEAD
           ffmpeg/src/main/jni/build_ffmpeg.sh "$PWD/ffmpeg/src/main" "$ANDROID_HOME/ndk/27.0.12077973" linux-x86_64 25 \
             ac3 eac3 dca truehd mlp flac alac opus vorbis mp3 mp2 pcm_mulaw pcm_alaw > ffmpeg-build.log 2>&1 || { tail -60 ffmpeg-build.log; exit 1; }
           ls -la ffmpeg/src/main/jni/ffmpeg/android-libs/*
@@ -138,10 +145,30 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk out/UltraIPTV-debug.apk
           ls -la out
 
+      # LGPL: vollständiger Quellcode der eingebauten FFmpeg-Version + Bauskript (mit den genutzten Optionen) zu jeder Version
+      - name: FFmpeg-Quellcode für die Veröffentlichung packen
+        run: |
+          d="$RUNNER_TEMP/FFmpeg-source-${FFMPEG_COMMIT:0:12}"
+          git init -q "$d"
+          git -C "$d" fetch -q --depth 1 https://github.com/FFmpeg/FFmpeg.git "$FFMPEG_COMMIT"
+          git -C "$d" checkout -q FETCH_HEAD
+          rm -rf "$d/.git"
+          mkdir -p "$d/ULTRA-IPTV-BUILD"
+          cp ffmpeg/src/main/jni/build_ffmpeg.sh "$d/ULTRA-IPTV-BUILD/"
+          printf '%s\n' "FFmpeg, Stand $FFMPEG_COMMIT (Zweig release/6.0), unverändert." \
+            "Gebaut mit ULTRA-IPTV-BUILD/build_ffmpeg.sh, nur LGPL-Bausteine (ohne --enable-gpl/--enable-nonfree)." \
+            "Decoder: ac3 eac3 dca truehd mlp flac alac opus vorbis mp3 mp2 pcm_mulaw pcm_alaw" \
+            "Die App lädt FFmpeg als eigene Bibliothek (libffmpegJNI.so) und kann gegen eine selbst gebaute Version getauscht werden." \
+            > "$d/ULTRA-IPTV-BUILD/README.txt"
+          tar -C "$RUNNER_TEMP" -cJf "out/FFmpeg-source-${FFMPEG_COMMIT:0:12}.tar.xz" "$(basename "$d")"
+          ls -la out
+
       - uses: actions/upload-artifact@v4
         with:
           name: UltraIPTV-apks
-          path: out/*.apk
+          path: |
+            out/*.apk
+            out/*.tar.xz
 
   # Echter Android-Emulator (TV-Auflösung 1080p): App mit Testquelle starten, alle Seiten per
   # Fernbedienungstasten bedienen, Sender/Filme abspielen – Abstürze und Hänger lassen den Test scheitern.
@@ -275,6 +302,10 @@ jobs:
 
             Installation auf Fire TV: App „Downloader“ öffnen und diese Adresse eingeben:
             https://github.com/${{ github.repository }}/releases/latest/download/UltraIPTV.apk
+
+            Enthält FFmpeg (LGPL 2.1, nur Audio-Decoder). Der vollständige Quellcode der eingebauten Version liegt als
+            FFmpeg-source-*.tar.xz bei.
           files: |
             out/UltraIPTV.apk
             out/UltraIPTV-debug.apk
+            out/FFmpeg-source-*.tar.xz

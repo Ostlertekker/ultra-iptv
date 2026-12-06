@@ -1167,5 +1167,22 @@
 "Dieser Trailer ist nicht mehr verfügbar.": "Ten zwiastun nie jest już dostępny.",
 "Der Trailer konnte nicht abgespielt werden.": "Nie udało się odtworzyć zwiastuna.",
 "Zurück: schließen": "Wstecz: zamknij",
-"tagesschau aus deinem Bundesland (nur Deutschland)": "tagesschau z twojego landu (tylko Niemcy)"
+"tagesschau aus deinem Bundesland (nur Deutschland)": "tagesschau z twojego landu (tylko Niemcy)",
+"Messserver wird gesucht …": "Szukanie serwera pomiarowego …",
+"M-Lab: Tageslimit für Messungen erreicht – bitte später erneut versuchen": "M-Lab: osiągnięto dzienny limit pomiarów – spróbuj ponownie później",
+"Keine Netzwerkverbindung": "Brak połączenia sieciowego",
+"vom System bestätigt": "potwierdzone przez system",
+"Netzwerk verbunden, aber kein Internet bestätigt": "Sieć połączona, ale internet niepotwierdzony",
+"Messung über Measurement Lab (M-Lab)": "Pomiar przez Measurement Lab (M-Lab)",
+"Der Speedtest nutzt die offenen Messserver von Measurement Lab (measurementlab.net). M-Lab veröffentlicht jedes Messergebnis zusammen mit deiner öffentlichen IP-Adresse als offene Forschungsdaten. Datenschutz: measurementlab.net/privacy": "Test prędkości korzysta z otwartych serwerów Measurement Lab (measurementlab.net). M-Lab publikuje każdy wynik wraz z twoim publicznym adresem IP jako otwarte dane badawcze. Prywatność: measurementlab.net/privacy",
+"Zustimmen und testen": "Zgadzam się i testuj",
+"Messserver: Measurement Lab (M-Lab), nächstgelegener Server, je ca. 10 Sekunden Download und Upload über eine Verbindung. „Mit Anbieter-Stream“ misst zusätzlich 5 Sekunden einen Sender deines Anbieters.": "Serwer: Measurement Lab (M-Lab), najbliższy serwer, ok. 10 sekund pobierania i wysyłania przez jedno połączenie. „Ze streamem dostawcy” dodatkowo mierzy przez 5 sekund kanał twojego dostawcy.",
+"Zustimmung zu M-Lab widerrufen": "Wycofaj zgodę dla M-Lab",
+"Für Filmbilder in Seerr unter Einstellungen → Allgemein „Bilder zwischenspeichern“ einschalten.": "Aby widzieć okładki, włącz w Seerr „Buforuj obrazy” w Ustawienia → Ogólne.",
+"Der vollständige Quellcode der eingebauten Version liegt jeder Version bei: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ": "Pełny kod źródłowy dołączonej wersji jest dołączony do każdego wydania: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ",
+"Einbindung: AndroidX Media3 decoder_ffmpeg (Apache 2.0).": "Integracja: AndroidX Media3 decoder_ffmpeg (Apache 2.0).",
+"Lizenztext LGPL 2.1 (FFmpeg)": "Tekst licencji LGPL 2.1 (FFmpeg)",
+"ausblenden": "ukryj",
+"anzeigen": "pokaż",
+"M-Lab: kein Messserver verfügbar": "M-Lab: brak dostępnego serwera"
 }

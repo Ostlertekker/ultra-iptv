@@ -18,7 +18,7 @@ class SeerrParserTest {
             {"id":287,"mediaType":"person","name":"Brad Pitt"}]}"""))
         assertEquals(2, r.size)
         assertEquals("Matrix", r[0].title); assertEquals("1999", r[0].year); assertEquals(SeerrStatus.AVAILABLE, r[0].status)
-        assertEquals("https://image.tmdb.org/t/p/w342/a.jpg", r[0].poster)
+        assertEquals("/imageproxy/tmdb/t/p/w342/a.jpg", r[0].poster)
         assertTrue(r[1].isTv); assertNull(r[1].poster); assertEquals(SeerrStatus.UNKNOWN, r[1].status)
     }
 

@@ -150,9 +150,6 @@ class NetworkToolsViewModel @Inject constructor(
     // Eigener Client: kein Cache, getrennte Verbindungen für parallele Messungen
     private val http = baseClient.newBuilder().cache(null).connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(15, TimeUnit.SECONDS).writeTimeout(15, TimeUnit.SECONDS).build()
-    private val base = "https://speed.cloudflare.com"
-    /** Messserver Download/Ping: Hetzner Falkenstein (Deutschland), offizielle Testdateien. */
-    private val hetzner = "https://fsn1-speed.hetzner.com"
 
     val speed = MutableStateFlow(SpeedState())
     val checks = MutableStateFlow<List<CheckRow>>(emptyList())
@@ -164,23 +161,35 @@ class NetworkToolsViewModel @Inject constructor(
     val info = MutableStateFlow<List<Pair<String, String>>>(emptyList())
     private var speedJob: Job? = null
 
-    // ---------------------------------------------------------------- Speedtest (Cloudflare-Messserver)
+    // ---------------------------------------------------------------- Speedtest (M-Lab ndt7)
+
+    /** Zustimmung zu den Datenbedingungen von M-Lab (einmalig, Pflicht vor der ersten Messung). */
+    private val prefs = ctx.getSharedPreferences("tools", Context.MODE_PRIVATE)
+    val mlabConsent = MutableStateFlow(prefs.getBoolean("mlab_consent", false))
+    fun setMlabConsent(on: Boolean) { prefs.edit().putBoolean("mlab_consent", on).apply(); mlabConsent.value = on }
+
+    private val ndt = de.ostlertekker.ultraiptv.core.speedtest.Ndt7(http, de.ostlertekker.ultraiptv.BuildConfig.VERSION_NAME)
 
     /**
-     * Speedtest wie früher: eine Verbindung, Download ca. 8 s, Upload ein 4-MB-Paket – Download und Ping jetzt gegen
-     * Hetzner Falkenstein (DE). Upload über Cloudflare, da Hetzner keinen Upload-Test anbietet.
+     * Speedtest über die offenen Messserver von Measurement Lab (M-Lab, ndt7-Protokoll): nächstgelegener Server laut
+     * M-Lab-Locate-API, je ca. 10 s Download und Upload über eine Verbindung. Ping/Jitter aus den TCP-Messwerten des Servers.
+     * M-Lab erlaubt die Einbindung auch in kommerzielle Apps, verlangt aber die informierte Zustimmung der Nutzer,
+     * weil Ergebnisse und öffentliche IP-Adresse als offene Daten veröffentlicht werden.
      * Optional: Durchsatz eines echten Streams deines IPTV-Anbieters (5 s).
      */
     fun startSpeedtest(withProvider: Boolean = false) {
+        if (!mlabConsent.value) return
         speedJob?.cancel()
         speedJob = viewModelScope.launch(Dispatchers.IO) {
-            speed.value = SpeedState(running = true, phase = tr("Ping wird gemessen …"), server = tr("Hetzner Falkenstein (DE)"))
+            speed.value = SpeedState(running = true, phase = tr("Messserver wird gesucht …"))
             try {
-                val (ping, jitter) = pingHetzner()
-                speed.value = speed.value.copy(pingMs = ping, jitterMs = jitter, phase = tr("Download wird gemessen …"))
-                val down = measureDownload("$hetzner/1GB.bin", 8_000) { live -> speed.value = speed.value.copy(live = live, samples = speed.value.samples + live) }
+                val target = ndt.locate()
+                speed.value = speed.value.copy(server = target.label, phase = tr("Download wird gemessen …"))
+                val down = ndt.download(target.down,
+                    onLive = { live -> speed.value = speed.value.copy(live = live, samples = speed.value.samples + live) },
+                    onTcp = { rtt, jit -> speed.value = speed.value.copy(pingMs = rtt ?: speed.value.pingMs, jitterMs = jit ?: speed.value.jitterMs) })
                 speed.value = speed.value.copy(downMbps = down, live = null, samples = emptyList(), phase = tr("Upload wird gemessen …"))
-                val up = measureUpload { live -> speed.value = speed.value.copy(live = live, samples = speed.value.samples + live) }
+                val up = ndt.upload(target.up) { live -> speed.value = speed.value.copy(live = live, samples = speed.value.samples + live) }
                 speed.value = speed.value.copy(upMbps = up, live = null, samples = emptyList())
                 if (withProvider) {
                     speed.value = speed.value.copy(phase = tr("Anbieter-Stream wird gemessen …"))
@@ -199,18 +208,6 @@ class NetworkToolsViewModel @Inject constructor(
                 speed.value = speed.value.copy(running = false, live = null, phase = "", error = trf("Test fehlgeschlagen: {0}", (e.message ?: "keine Verbindung")))
             }
         }
-    }
-
-    /** 6 kleine Anfragen (1 Byte) über dieselbe Verbindung; die erste (Verbindungsaufbau) zählt nicht. Ping = schnellste. */
-    private fun pingHetzner(): Pair<Double, Double> {
-        val times = ArrayList<Double>()
-        repeat(6) { i ->
-            val t0 = System.nanoTime()
-            http.newCall(Request.Builder().url("$hetzner/100MB.bin").header("Range", "bytes=0-0").build()).execute().use { it.body?.bytes() }
-            if (i > 0) times += (System.nanoTime() - t0) / 1e6
-        }
-        val jitter = times.zipWithNext { a, b -> kotlin.math.abs(a - b) }.average()
-        return times.min() to jitter
     }
 
     /** Lädt höchstens [maxMs] lang über eine Verbindung und liefert Mbit/s (mit Live-Wert alle 250 ms). */
@@ -234,101 +231,6 @@ class NetworkToolsViewModel @Inject constructor(
         bytes * 8.0 / 1e6 / ((System.nanoTime() - start) / 1e9).coerceAtLeast(0.001)
     }
 
-    /** Ein 4-MB-Paket hochladen (Cloudflare) und Mbit/s berechnen. */
-    private suspend fun measureUpload(onLive: (Double) -> Unit): Double = withContext(Dispatchers.IO) {
-        val size = 4_000_000L
-        val sent = AtomicLong(0)
-        val start = System.nanoTime()
-        val ticker = launch {
-            while (isActive) { delay(250); val el = (System.nanoTime() - start) / 1e9; if (el > 0.3) onLive(sent.get() * 8.0 / 1e6 / el) }
-        }
-        try {
-            http.newCall(Request.Builder().url("$base/__up").post(CountingBody(size, sent) { true }).build()).execute().use { r ->
-                if (!r.isSuccessful) error("HTTP ${r.code}"); r.body?.bytes()
-            }
-        } finally { ticker.cancel() }
-        size * 8.0 / 1e6 / ((System.nanoTime() - start) / 1e9).coerceAtLeast(0.001)
-    }
-
-    private fun meta(): JSONObject = http.newCall(Request.Builder().url("$base/meta").build()).execute().use { r ->
-        if (!r.isSuccessful) error("HTTP ${r.code}"); JSONObject(r.body!!.string())
-    }
-
-    /** 12 kleine Anfragen über dieselbe Verbindung; die erste (Verbindungsaufbau) zählt nicht. */
-    private fun ping(): Pair<Double, Double> {
-        val times = ArrayList<Double>()
-        repeat(12) { i ->
-            val t0 = System.nanoTime()
-            http.newCall(Request.Builder().url("$base/__down?bytes=0").build()).execute().use { it.body?.bytes() }
-            val ms = (System.nanoTime() - t0) / 1e6
-            if (i > 0) times += ms
-        }
-        val sorted = times.sorted()
-        val median = sorted[sorted.size / 2]
-        val jitter = times.zipWithNext { a, b -> kotlin.math.abs(a - b) }.average()
-        return median to jitter
-    }
-
-    /** Parallel laden/hochladen (4 bzw. 3 Verbindungen) für ~10 s; die erste Sekunde (Anlaufen) wird nicht gewertet. */
-    private suspend fun transfer(upload: Boolean, onLive: (Double) -> Unit): Double = withContext(Dispatchers.IO) {
-        val bytes = AtomicLong(0)
-        val durationMs = if (upload) 8_000L else 10_000L
-        val warmupMs = 1_000L
-        val start = System.currentTimeMillis()
-        var warmBytes = -1L
-        val streams = if (upload) 3 else 4
-        val workers = (0 until streams).map {
-            async {
-                while (isActive && System.currentTimeMillis() - start < durationMs) {
-                    runCatching {
-                        if (upload) {
-                            val body = CountingBody(4_000_000, bytes) { System.currentTimeMillis() - start < durationMs }
-                            http.newCall(Request.Builder().url("$base/__up").post(body).build()).execute().close()
-                        } else {
-                            http.newCall(Request.Builder().url("$base/__down?bytes=25000000").build()).execute().use { r ->
-                                val src = r.body?.byteStream() ?: return@use
-                                val buf = ByteArray(64 * 1024)
-                                while (isActive && System.currentTimeMillis() - start < durationMs) {
-                                    val n = src.read(buf); if (n < 0) break; bytes.addAndGet(n.toLong())
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        // Live-Anzeige
-        val ticker = launch {
-            while (isActive) {
-                delay(250)
-                val t = System.currentTimeMillis() - start
-                if (t >= warmupMs && warmBytes < 0) warmBytes = bytes.get()
-                if (t > warmupMs + 300) onLive((bytes.get() - warmBytes) * 8.0 / ((t - warmupMs) / 1000.0) / 1e6)
-            }
-        }
-        workers.awaitAll()
-        ticker.cancel()
-        val total = System.currentTimeMillis() - start
-        val counted = bytes.get() - warmBytes.coerceAtLeast(0)
-        if (counted <= 0 || total <= warmupMs) error("keine Daten übertragen")
-        counted * 8.0 / ((total - warmupMs) / 1000.0) / 1e6
-    }
-
-    /** Upload-Daten, die beim Schreiben gezählt werden (bricht nach Ablauf der Messzeit ab). */
-    private class CountingBody(private val size: Long, private val counter: AtomicLong, private val go: () -> Boolean) : RequestBody() {
-        override fun contentType() = "application/octet-stream".toMediaType()
-        override fun contentLength() = size
-        override fun writeTo(sink: BufferedSink) {
-            val chunk = ByteArray(64 * 1024) { (it * 31).toByte() }
-            var left = size
-            while (left > 0) {
-                if (!go()) throw java.io.IOException(tr("Messzeit vorbei"))
-                val n = minOf(left, chunk.size.toLong()).toInt()
-                sink.write(chunk, 0, n); counter.addAndGet(n.toLong()); left -= n
-            }
-        }
-    }
-
     // ---------------------------------------------------------------- Verbindungs-Check
 
     fun runChecks() {
@@ -346,12 +248,15 @@ class NetworkToolsViewModel @Inject constructor(
                 if (rest > 0) Thread.sleep(rest)
                 rows += r; checks.value = rows.toList()
             }
-            // Internet: Android-Standardprüfung (Google), bei Fehlschlag Hetzner als zweiter Anbieter
+            // Internet: Ergebnis der Internet-Prüfung von Android selbst (die App fragt dafür keinen fremden Server an)
             step("Internet") {
-                val g = probe("Internet", "https://connectivitycheck.gstatic.com/generate_204")
-                if (g.ok == true) g.copy(detail = listOf(g.detail, "Google").filter { it.isNotBlank() }.joinToString(" · "))
-                else probe("Internet", "https://fsn1-speed.hetzner.com/", anyHttpIsOk = true)
-                    .let { h -> h.copy(detail = listOf(h.detail, "Hetzner").filter { it.isNotBlank() }.joinToString(" · ")) }
+                val cm = ctx.getSystemService(ConnectivityManager::class.java)
+                val caps = cm?.activeNetwork?.let { cm.getNetworkCapabilities(it) }
+                when {
+                    caps == null -> CheckRow("Internet", false, detail = tr("Keine Netzwerkverbindung"))
+                    caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) -> CheckRow("Internet", true, detail = tr("vom System bestätigt"))
+                    else -> CheckRow("Internet", false, detail = tr("Netzwerk verbunden, aber kein Internet bestätigt"))
+                }
             }
             step(tr("Namensauflösung (DNS)")) {
                 val t0 = System.nanoTime()
@@ -514,14 +419,6 @@ class NetworkToolsViewModel @Inject constructor(
                 lp.routes.firstOrNull { it.isDefaultRoute && it.gateway != null }?.gateway?.hostAddress?.let { out += "Router" to it }
                 lp.dnsServers.mapNotNull { it.hostAddress }.take(3).takeIf { it.isNotEmpty() }?.let { out += "DNS-Server" to it.joinToString(", ") }
             }
-            info.value = out.toList()
-            // Öffentliche Adresse + Internetanbieter
-            runCatching { meta() }.onSuccess { m ->
-                m.optString("clientIp").ifBlank { null }?.let { out += tr("Öffentliche IP") to it }
-                m.optString("asOrganization").ifBlank { null }?.let { out += "Internetanbieter" to it }
-                listOfNotNull(m.optString("city").ifBlank { null }, m.optString("country").ifBlank { null }).takeIf { it.isNotEmpty() }
-                    ?.let { out += tr("Standort (laut IP)") to it.joinToString(", ") }
-            }.onFailure { out += tr("Öffentliche IP") to "nicht ermittelbar (kein Internet?)" }
             info.value = out.toList()
         }
     }
@@ -741,13 +638,30 @@ private fun SpeedPane(vm: NetworkToolsViewModel) {
         Spacer(Modifier.height(14.dp))
         s.providerMbps?.let { Text("Durchsatz eines Anbieter-Streams: ${fmt(it)} Mbit/s (die Stream-Bitrate begrenzt den Wert)", color = p.text, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp)) }
         s.providerNote?.let { Text(it, color = p.textDim, fontSize = 14.sp, modifier = Modifier.padding(bottom = 8.dp)) }
+        val consent by vm.mlabConsent.collectAsStateWithLifecycle()
+        var pending by remember { mutableStateOf<Boolean?>(null) }
+        if (pending != null && !consent) {
+            // Einmalige Zustimmung (Vorgabe von M-Lab): Ergebnisse und öffentliche IP werden als offene Daten veröffentlicht
+            Column(Modifier.padding(bottom = 10.dp).clip(RoundedCornerShape(12.dp)).border(1.dp, p.primary.copy(alpha = 0.6f), RoundedCornerShape(12.dp))
+                .padding(14.dp)) {
+                Text(tr("Messung über Measurement Lab (M-Lab)"), color = p.text, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                Text(tr("Der Speedtest nutzt die offenen Messserver von Measurement Lab (measurementlab.net). M-Lab veröffentlicht jedes Messergebnis zusammen mit deiner öffentlichen IP-Adresse als offene Forschungsdaten. Datenschutz: measurementlab.net/privacy"),
+                    color = p.textDim, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp, bottom = 10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    TvButton(tr("Zustimmen und testen"), primary = true, onClick = { val w = pending ?: false; vm.setMlabConsent(true); pending = null; vm.startSpeedtest(w) })
+                    TvButton(tr("Abbrechen"), onClick = { pending = null })
+                }
+            }
+        }
+        fun start(withProvider: Boolean) { if (s.running) return; if (consent) vm.startSpeedtest(withProvider) else pending = withProvider }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             TvButton(if (s.running) tr("Test läuft …") else if (s.downMbps != null) tr("Erneut testen") else tr("Test starten"),
-                onClick = { if (!s.running) vm.startSpeedtest(false) }, primary = true)
-            TvButton(tr("Mit Anbieter-Stream"), onClick = { if (!s.running) vm.startSpeedtest(true) })
+                onClick = { start(false) }, primary = true)
+            TvButton(tr("Mit Anbieter-Stream"), onClick = { start(true) })
         }
-        Text(tr("Download und Ping: Hetzner Falkenstein (Deutschland), eine Verbindung, ca. 8 Sekunden. Upload: 4 MB über Cloudflare (Hetzner bietet keinen Upload-Test). „Mit Anbieter-Stream“ misst zusätzlich 5 Sekunden einen Sender deines Anbieters."),
+        Text(tr("Messserver: Measurement Lab (M-Lab), nächstgelegener Server, je ca. 10 Sekunden Download und Upload über eine Verbindung. „Mit Anbieter-Stream“ misst zusätzlich 5 Sekunden einen Sender deines Anbieters."),
             color = p.textDim.copy(alpha = 0.8f), fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
+        if (consent) TvButton(tr("Zustimmung zu M-Lab widerrufen"), onClick = { vm.setMlabConsent(false) }, modifier = Modifier.padding(top = 8.dp))
     }
 }
 

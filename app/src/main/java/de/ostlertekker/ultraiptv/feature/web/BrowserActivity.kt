@@ -276,8 +276,9 @@ class BrowserActivity : ComponentActivity() {
 
     private fun showStart() {
         val tiles = bookmarks().joinToString("") { (title, u) ->
-            val host = runCatching { android.net.Uri.parse(u).host ?: "" }.getOrDefault("")
-            """<div class="t"><a href="${esc(u)}"><img src="https://icons.duckduckgo.com/ip3/${esc(host)}.ico" onerror="this.style.display='none'">
+            // Symbol direkt von der jeweiligen Seite (kein fremder Symbol-Dienst): erst /favicon.ico, sonst /apple-touch-icon.png
+            val origin = runCatching { android.net.Uri.parse(u).let { x -> if (x.host.isNullOrBlank()) "" else "${x.scheme ?: "https"}://${x.host}" } }.getOrDefault("")
+            """<div class="t"><a href="${esc(u)}"><img src="${esc(origin)}/favicon.ico" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(origin)}/apple-touch-icon.png'}else{this.style.display='none'}">
                <span>${esc(title)}</span></a><a class="x" href="ultra://remove?u=${android.net.Uri.encode(u)}">✕</a></div>"""
         }
         val hist = history().take(8).joinToString("") { (title, u) -> """<a class="h" href="${esc(u)}">${esc(title)}</a>""" }

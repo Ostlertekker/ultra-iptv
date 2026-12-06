@@ -38,9 +38,7 @@ class ZWizardTest {
             shot("1_iptv"); keys(U, R, OK); Thread.sleep(2500)
             shot("2_jellyfin"); keys(D, D, D, D, R, R, OK); Thread.sleep(2500)
             shot("3_seerr"); keys(D, D, D, R, R, OK); Thread.sleep(2500)
-            shot("4_wetter"); keys(D, R, R, OK); Thread.sleep(2500)
-            shot("5_news"); keys(D, D, R, OK); Thread.sleep(2500)
-            shot("6_fertig"); keys(OK)
+            shot("4_fertig"); keys(OK)
             Thread.sleep(2500)
             shot("9_danach")
             StabilityGuard.lastCrash(context)?.let { throw AssertionError("Absturz:\n$it") }

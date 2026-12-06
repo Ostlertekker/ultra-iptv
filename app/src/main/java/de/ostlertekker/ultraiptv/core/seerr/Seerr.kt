@@ -146,7 +146,12 @@ object SeerrParser {
     private fun JsonElement?.str(): String? = (this as? JsonPrimitive)?.contentOrNull?.takeIf { it.isNotBlank() && it != "null" }
     private fun JsonElement?.int(): Int? = (this as? JsonPrimitive)?.intOrNull
 
-    fun img(path: String?, size: String = "w342"): String? = path?.let { "https://image.tmdb.org/t/p/$size$it" }
+    /**
+     * Bildpfad über den Bild-Zwischenspeicher des eigenen Seerr-Servers (relativ, wird mit der Serveradresse ergänzt).
+     * Die App lädt so keine Bilder direkt von TMDB; Seerr muss dafür „Bilder zwischenspeichern“ eingeschaltet haben.
+     */
+    fun img(path: String?, size: String = "w342"): String? =
+        path?.takeIf { it.startsWith("/") && !it.contains("..") }?.let { "/imageproxy/tmdb/t/p/$size$it" }
 
     /** Ein Suchtreffer / Discover-Eintrag oder eine /movie- bzw. /tv-Detailantwort. */
     fun item(o: JsonObject, typeHint: String? = null): SeerrItem? {
@@ -345,23 +350,33 @@ class SeerrRepository @Inject constructor(
         val me = get("/api/v1/auth/me") as? JsonObject
         val v = (status?.get("version") as? JsonPrimitive)?.contentOrNull ?: "?"
         val name = (me?.get("displayName") as? JsonPrimitive)?.contentOrNull ?: _state.value.user ?: "?"
-        return trf("Verbunden mit Seerr {0} als {1}", v, name)
+        val pub = runCatching { get("/api/v1/settings/public") as? JsonObject }.getOrNull()
+        val images = (pub?.get("cacheImages") as? JsonPrimitive)?.contentOrNull == "true"
+        return trf("Verbunden mit Seerr {0} als {1}", v, name) +
+            (if (images) "" else "\n" + tr("Für Filmbilder in Seerr unter Einstellungen → Allgemein „Bilder zwischenspeichern“ einschalten."))
     }
 
     private suspend fun ready() = _state.value.loggedIn && settingsRepo.current().seerrEnabled
 
     suspend fun search(q: String): List<SeerrItem> {
         if (!ready() || q.trim().length < 2) return emptyList()
-        return SeerrParser.results(call("GET", SeerrParser.searchUrl(_state.value.server, q, lang)).first)
+        return SeerrParser.results(call("GET", SeerrParser.searchUrl(_state.value.server, q, lang)).first).map { it.abs() }
     }
 
     suspend fun discover(): List<SeerrItem> {
         if (!ready()) return emptyList()
-        return SeerrParser.results(get("/api/v1/discover/trending?page=1&language=$lang"))
+        return SeerrParser.results(get("/api/v1/discover/trending?page=1&language=$lang")).map { it.abs() }
     }
 
     suspend fun details(type: String, tmdbId: Int): SeerrItem? =
-        (get("/api/v1/${if (type == "tv") "tv" else "movie"}/$tmdbId?language=$lang") as? JsonObject)?.let { SeerrParser.item(it, type) }
+        (get("/api/v1/${if (type == "tv") "tv" else "movie"}/$tmdbId?language=$lang") as? JsonObject)?.let { SeerrParser.item(it, type)?.abs() }
+
+    /** Bildpfade (relativ zum Seerr-Server) zu vollständigen Adressen ergänzen. */
+    private fun SeerrItem.abs(): SeerrItem {
+        val s = _state.value.server.trimEnd('/')
+        fun f(p: String?) = p?.let { if (it.startsWith("/")) s + it else it }
+        return copy(poster = f(poster), backdrop = f(backdrop))
+    }
 
     suspend fun seasons(tmdbId: Int): List<SeerrSeason> = SeerrParser.seasons(get("/api/v1/tv/$tmdbId?language=$lang"))
 

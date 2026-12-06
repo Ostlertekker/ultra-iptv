@@ -114,12 +114,8 @@ class HomeViewModel @Inject constructor(
     private val dao: ContentDao,
     notifications: NotificationCenter,
     private val discover: de.ostlertekker.ultraiptv.core.discover.DiscoverRepository,
-    weatherRepo: de.ostlertekker.ultraiptv.core.weather.WeatherRepository,
-    newsRepo: de.ostlertekker.ultraiptv.core.news.NewsRepository,
     private val appSettings: de.ostlertekker.ultraiptv.core.data.SettingsRepository,
 ) : ViewModel() {
-    val weather = weatherRepo.weather
-    val news = newsRepo.items
     /** Endlose Reihen der Startseite. */
     val pager = de.ostlertekker.ultraiptv.feature.common.RowPager()
     val popularSeries: StateFlow<List<SeriesEntity>> by lazy { StateFlowOf(pager.paged("popS", 30) { n -> content.series(null, SortOrder.RATING, n) }) }
@@ -214,8 +210,6 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
     val favMovies by vm.favMovies.collectAsStateWithLifecycle()
     val favSeries by vm.favSeries.collectAsStateWithLifecycle()
     val unread by vm.unread.collectAsStateWithLifecycle()
-    val weather by vm.weather.collectAsStateWithLifecycle()
-    val news by vm.news.collectAsStateWithLifecycle()
     val latestNotification by vm.latestNotification.collectAsStateWithLifecycle()
     val sync by vm.syncState.collectAsStateWithLifecycle()
     val channelCount by vm.channelCount.collectAsStateWithLifecycle()
@@ -289,10 +283,6 @@ fun HomeScreen(nav: NavController, vm: HomeViewModel = hiltViewModel()) {
                 }
             }
         } else item(key = "top_space") { Spacer(Modifier.height(100.dp)) }
-        // Schmale Wetterleiste unter dem Titelbild (Ort in den Einstellungen › Allgemein)
-        weather?.let { w -> item(key = "weather") { WeatherStrip(w) } }
-        // Dezente Nachrichten-Laufschrift (Quelle in den Einstellungen › Allgemein)
-        if (news.isNotEmpty()) item(key = "news") { NewsTicker(news) }
         val pad = Modifier.padding(horizontal = 24.dp)
         val note = latestNotification
         if (note != null) item(key = "note") {
@@ -418,124 +408,3 @@ private fun ChannelRow(title: String, channels: List<ChannelEntity>, onClick: (C
     }
 }
 
-/**
- * Ruckelfreie Laufschrift: rückt bei jedem Bild um genau gleich viele ganze Pixel weiter (keine krummen
- * Zwischenschritte), verschiebt nur die fertig gezeichnete Ebene (kein Neuaufbau des Textes) und läuft nahtlos im Kreis.
- */
-@Composable
-private fun SmoothMarquee(text: androidx.compose.ui.text.AnnotatedString, modifier: Modifier) {
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    val step = remember(density) { kotlin.math.max(1f, kotlin.math.round(density.density)) } // ≈ 1 dp pro Bild
-    val gapPx = remember(density) { with(density) { 48.dp.toPx() } }
-    var width by remember { mutableIntStateOf(0) }
-    var box by remember { mutableIntStateOf(0) }
-    val offset = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
-    // Rundenlänge: mindestens die Zeilenbreite – kurzer Text läuft komplett hinaus, bevor er rechts wieder hereinkommt
-    val loop = kotlin.math.max(width + gapPx, box.toFloat())
-    val loopNow by androidx.compose.runtime.rememberUpdatedState(loop)
-    // Nur im Vordergrund animieren: spart Leistung (z. B. wenn der Player darüber liegt) und lässt das System
-    // zur Ruhe kommen, wenn die App pausiert/geschlossen wird.
-    val lifeState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    // Läuft durchgehend weiter – neue Spielstände/Schlagzeilen setzen die Zeile NICHT zurück an den Anfang
-    LaunchedEffect(Unit) {
-        delay(1200)
-        while (true) {
-            if (!lifeState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) { delay(300); continue }
-            androidx.compose.runtime.withFrameNanos { }
-            val l = loopNow
-            if (width <= 0 || box <= 0 || l <= 0f) continue
-            var o = offset.floatValue + step
-            while (o >= l) o -= l
-            offset.floatValue = o
-        }
-    }
-    Box(modifier.clipToBounds().onSizeChanged { box = it.width }) {
-        Text(text, fontSize = 14.sp, maxLines = 1, softWrap = false,
-            modifier = Modifier.wrapContentWidth(Alignment.Start, unbounded = true).onSizeChanged { width = it.width }
-                .graphicsLayer { translationX = -offset.floatValue })
-        Text(text, fontSize = 14.sp, maxLines = 1, softWrap = false,
-            modifier = Modifier.wrapContentWidth(Alignment.Start, unbounded = true)
-                .graphicsLayer { translationX = loop - offset.floatValue })
-    }
-}
-
-/** Rotes „NEWS“-Kästchen: pulsierender Live-Punkt und ein langsam darüberlaufender Lichtschimmer. */
-@Composable
-private fun NewsBadge(red: Color, label: String = "NEWS") {
-    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "news")
-    val pulse by t.animateFloat(0.25f, 1f, androidx.compose.animation.core.infiniteRepeatable(
-        androidx.compose.animation.core.tween(800), androidx.compose.animation.core.RepeatMode.Reverse), label = "pulse")
-    val sweep by t.animateFloat(-0.6f, 1.6f, androidx.compose.animation.core.infiniteRepeatable(
-        androidx.compose.animation.core.keyframes { durationMillis = 4200; -0.6f at 2600; 1.6f at 4200 }), label = "sweep")
-    Box(Modifier.fillMaxHeight().clip(RoundedCornerShape(6.dp)).background(red)
-        .drawWithContent {
-            drawContent()
-            val x = size.width * sweep
-            drawRect(androidx.compose.ui.graphics.Brush.horizontalGradient(
-                listOf(Color.Transparent, Color.White.copy(alpha = 0.35f), Color.Transparent),
-                startX = x - size.width * 0.35f, endX = x + size.width * 0.35f))
-        }.padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(7.dp).graphicsLayer { alpha = pulse; scaleX = 0.8f + 0.2f * pulse; scaleY = scaleX }
-                .background(Color.White, androidx.compose.foundation.shape.CircleShape))
-            Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp,
-                modifier = Modifier.padding(start = 6.dp))
-        }
-    }
-}
-
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-@Composable
-private fun NewsTicker(items: List<de.ostlertekker.ultraiptv.core.news.NewsItem>) {
-    val p = LocalUltraTheme.current.palette
-    val red = Color(0xFFD7262E)
-    val fmt = remember { java.text.SimpleDateFormat("HH:mm", java.util.Locale.GERMAN) }
-    val text = remember(items) {
-        androidx.compose.ui.text.buildAnnotatedString {
-            items.forEachIndexed { i, n ->
-                if (i > 0) withStyle(androidx.compose.ui.text.SpanStyle(color = red, fontWeight = FontWeight.Bold)) { append("   ▪   ") }
-                if (n.local) withStyle(androidx.compose.ui.text.SpanStyle(color = Color.White, background = red, fontWeight = FontWeight.Bold, fontSize = 11.sp)) { append(" LOKAL ") }
-                if (n.local) append(" ")
-                withStyle(androidx.compose.ui.text.SpanStyle(color = p.textDim, fontSize = 12.sp)) {
-                    append(listOfNotNull(n.time?.let { fmt.format(java.util.Date(it)) }, n.source).joinToString(" · ") + "  ")
-                }
-                withStyle(androidx.compose.ui.text.SpanStyle(color = p.text)) { append(n.title) }
-            }
-        }
-    }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 8.dp).height(30.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        NewsBadge(red)
-        SmoothMarquee(text, Modifier.weight(1f).padding(start = 12.dp, end = 8.dp))
-    }
-}
-
-@Composable
-private fun WeatherStrip(w: de.ostlertekker.ultraiptv.core.weather.Weather) {
-    val p = LocalUltraTheme.current.palette
-    // Transparent: nur Inhalt, kein Kasten
-    // Über die volle Bildschirmbreite (nur kleiner Rand, damit nichts am Fernsehrand abgeschnitten wird)
-    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            de.ostlertekker.ultraiptv.core.weather.AnimatedWeatherIcon(w.code, 40.dp)
-            Text("${w.temp}°", color = p.text, fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 6.dp))
-        }
-        Column {
-            Text("${w.place} · ${w.text}", color = p.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Text(listOfNotNull(w.feels?.let { "gefühlt $it°" }, if (w.todayMax != null && w.todayMin != null) "heute ${w.todayMax}° / ${w.todayMin}°" else null,
-                w.rainPct?.let { trf("Regen {0} %", it) }, w.wind?.let { "Wind $it km/h" }, w.humidity?.let { trf("Luftfeuchte {0} %", it) }).joinToString("  ·  "),
-                color = p.textDim, fontSize = 12.sp, maxLines = 1)
-        }
-        Spacer(Modifier.weight(1f))
-        w.days.take(3).forEach { d ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(d.label, color = p.textDim, fontSize = 12.sp)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    de.ostlertekker.ultraiptv.core.weather.AnimatedWeatherIcon(d.code, 24.dp)
-                    Text(" ${d.max}° / ${d.min}°", color = p.text, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-    }
-}

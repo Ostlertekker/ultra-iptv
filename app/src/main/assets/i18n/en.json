@@ -1167,5 +1167,22 @@
 "Dieser Trailer ist nicht mehr verfügbar.": "This trailer is no longer available.",
 "Der Trailer konnte nicht abgespielt werden.": "The trailer could not be played.",
 "Zurück: schließen": "Back: close",
-"tagesschau aus deinem Bundesland (nur Deutschland)": "tagesschau from your federal state (Germany only)"
+"tagesschau aus deinem Bundesland (nur Deutschland)": "tagesschau from your federal state (Germany only)",
+"Messserver wird gesucht …": "Finding test server …",
+"M-Lab: Tageslimit für Messungen erreicht – bitte später erneut versuchen": "M-Lab: daily test limit reached – please try again later",
+"Keine Netzwerkverbindung": "No network connection",
+"vom System bestätigt": "confirmed by the system",
+"Netzwerk verbunden, aber kein Internet bestätigt": "Network connected, but internet not confirmed",
+"Messung über Measurement Lab (M-Lab)": "Test via Measurement Lab (M-Lab)",
+"Der Speedtest nutzt die offenen Messserver von Measurement Lab (measurementlab.net). M-Lab veröffentlicht jedes Messergebnis zusammen mit deiner öffentlichen IP-Adresse als offene Forschungsdaten. Datenschutz: measurementlab.net/privacy": "The speed test uses the open test servers of Measurement Lab (measurementlab.net). M-Lab publishes every result together with your public IP address as open research data. Privacy: measurementlab.net/privacy",
+"Zustimmen und testen": "Agree and test",
+"Messserver: Measurement Lab (M-Lab), nächstgelegener Server, je ca. 10 Sekunden Download und Upload über eine Verbindung. „Mit Anbieter-Stream“ misst zusätzlich 5 Sekunden einen Sender deines Anbieters.": "Test server: Measurement Lab (M-Lab), nearest server, about 10 seconds each for download and upload over one connection. “With provider stream” also measures one of your provider's channels for 5 seconds.",
+"Zustimmung zu M-Lab widerrufen": "Withdraw consent to M-Lab",
+"Für Filmbilder in Seerr unter Einstellungen → Allgemein „Bilder zwischenspeichern“ einschalten.": "For movie images, turn on “Cache images” in Seerr under Settings → General.",
+"Der vollständige Quellcode der eingebauten Version liegt jeder Version bei: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ": "The complete source code of the included version is attached to every release: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ",
+"Einbindung: AndroidX Media3 decoder_ffmpeg (Apache 2.0).": "Integration: AndroidX Media3 decoder_ffmpeg (Apache 2.0).",
+"Lizenztext LGPL 2.1 (FFmpeg)": "LGPL 2.1 license text (FFmpeg)",
+"ausblenden": "hide",
+"anzeigen": "show",
+"M-Lab: kein Messserver verfügbar": "M-Lab: no test server available"
 }

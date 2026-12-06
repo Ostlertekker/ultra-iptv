@@ -5,6 +5,7 @@ import de.ostlertekker.ultraiptv.core.i18n.trf
 
 import de.ostlertekker.ultraiptv.core.ui.fadeOnChange
 import de.ostlertekker.ultraiptv.core.jellyfin.JfOptions
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
@@ -107,7 +108,6 @@ import javax.inject.Inject
 enum class SettingsCategory(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
     PLAYLISTS(tr("Playlists"), Icons.AutoMirrored.Filled.List),
     EPG(tr("TV-Programm (EPG)"), Icons.Default.DateRange),
-    HOME(tr("Startseite"), Icons.Default.Home),
     LIVETV(tr("Live-TV"), Icons.Default.Star),
     JELLYFIN(tr("Jellyfin"), Icons.Default.PlayArrow),
     PLAYBACK(tr("Wiedergabe"), Icons.Default.PlayArrow),
@@ -124,8 +124,6 @@ enum class SettingsCategory(val label: String, val icon: androidx.compose.ui.gra
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     val repo: SettingsRepository,
-    val weather: de.ostlertekker.ultraiptv.core.weather.WeatherRepository,
-    val news: de.ostlertekker.ultraiptv.core.news.NewsRepository,
     val jellyfin: de.ostlertekker.ultraiptv.core.jellyfin.JellyfinRepository,
     val seerr: de.ostlertekker.ultraiptv.core.seerr.SeerrRepository,
     val device: DeviceCapabilityManager,
@@ -218,7 +216,6 @@ fun SettingsScreen(nav: NavController, vm: SettingsViewModel = hiltViewModel(), 
             when (category) {
                 SettingsCategory.PLAYLISTS -> playlistsPage(vm, x, s, nav)
                 SettingsCategory.EPG -> epgPage(vm, s)
-                SettingsCategory.HOME -> homePage(vm, s)
                 SettingsCategory.JELLYFIN -> jellyfinPage(vm, s, nav)
                 SettingsCategory.LIVETV -> liveTvPage(vm, s)
                 SettingsCategory.APPEARANCE -> appearancePage(vm, s)
@@ -242,7 +239,21 @@ fun SettingsScreen(nav: NavController, vm: SettingsViewModel = hiltViewModel(), 
                     }
                     item {
                         SInfo(tr("Lizenz"), tr("Diese App nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der LGPL 2.1, nur Audio-Decoder. ") +
-                            "Quellcode: github.com/FFmpeg/FFmpeg (release/6.0), Einbindung: AndroidX Media3 decoder_ffmpeg (Apache 2.0).")
+                            tr("Der vollständige Quellcode der eingebauten Version liegt jeder Version bei: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ") +
+                            tr("Einbindung: AndroidX Media3 decoder_ffmpeg (Apache 2.0)."))
+                    }
+                    item {
+                        var open by remember { mutableStateOf(false) }
+                        val ctx = androidx.compose.ui.platform.LocalContext.current
+                        val text = remember(open) { if (!open) "" else runCatching { ctx.assets.open("licenses/LGPL-2.1_FFmpeg.txt").bufferedReader().use { it.readText() } }.getOrDefault("") }
+                        Column {
+                            SRow(tr("Lizenztext LGPL 2.1 (FFmpeg)"), if (open) tr("ausblenden") else tr("anzeigen")) { open = !open }
+                            // Absatzweise fokussierbar, damit sich der Text mit der Fernbedienung durchblättern lässt
+                            if (open) text.split(Regex("\\n\\s*\\n")).filter { it.isNotBlank() }.forEach { para ->
+                                Text(para.trim(), color = LocalUltraTheme.current.palette.textDim, fontSize = 11.sp,
+                                    modifier = Modifier.focusable().padding(horizontal = 14.dp, vertical = 4.dp))
+                            }
+                        }
                     }
                     item { SHeader(tr("Fehler")) }
                     item {
@@ -591,39 +602,6 @@ private fun LazyListScope.generalPage(vm: SettingsViewModel, s: AppSettings) {
     }
 }
 
-private fun LazyListScope.homePage(vm: SettingsViewModel, s: AppSettings) {
-    item {
-        Column {
-            SHeader(tr("Wetter"))
-            SSwitch(tr("Wetter anzeigen"), s.weatherEnabled, subtitle = tr("Wetterleiste und Wettersymbol oben neben „ULTRA IPTV“")) { vm.set(Keys.WEATHER_ENABLED, it) }
-            var place by remember { mutableStateOf(s.weatherPlace.substringBefore(",")) }
-            var msg by remember { mutableStateOf<String?>(null) }
-            TvTextField(place, { place = it }, "Ort (z. B. Berlin oder 10115) – leer = kein Wetter",
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp))
-            SRow(tr("Ort speichern"), msg ?: s.weatherPlace.ifBlank { tr("Kein Ort – Wetter ausgeblendet") }) {
-                msg = tr("Suche …")
-                vm.viewModelScope.launch {
-                    msg = vm.weather.setPlace(place).fold({ if (it.isBlank()) tr("Wetter ausgeblendet") else "✓ $it" }, { it.message ?: tr("Fehler") })
-                }
-            }
-            SHeader(tr("Nachrichten-Laufschrift"))
-            SSwitch(tr("Nachrichten-Laufschrift anzeigen"), s.newsEnabled) {
-                vm.set(Keys.NEWS_ENABLED, it); if (it && s.newsSource == "off") vm.set(Keys.NEWS_SOURCE, "auto")
-            }
-            run {
-                val ids = de.ostlertekker.ultraiptv.core.news.NewsSources.choices.map { it.first }
-                SRow(tr("Quelle"), de.ostlertekker.ultraiptv.core.news.NewsSources.label(s.newsSource) +
-                    if (s.newsSource == "auto") tr(" – passend zu Land und Sprache des Wetter-Orts") else "") {
-                    vm.set(Keys.NEWS_SOURCE, ids[(ids.indexOf(s.newsSource).coerceAtLeast(0) + 1) % ids.size])
-                }
-            }
-            SSwitch(tr("Lokalnachrichten einmischen"), s.newsLocal,
-                subtitle = tr("tagesschau aus deinem Bundesland (nur Deutschland)"),
-                enabled = s.newsEnabled) { vm.set(Keys.NEWS_LOCAL, it) }
-        }
-    }
-}
-
 @Composable
 private fun ParentalSection(vm: SettingsViewModel, s: AppSettings) {
     val p = LocalUltraTheme.current.palette
@@ -692,8 +670,6 @@ private fun errorEntries(context: android.content.Context, vm: SettingsViewModel
     return listOfNotNull(
         g.lastCrash(context)?.let { "ABSTURZ" to it },
         g.lastFreeze(context)?.let { tr("HÄNGER") to it },
-        vm.weather.lastError?.let { "WETTER" to it },
-        vm.news.lastError?.let { "NACHRICHTEN" to it },
         st.lastError?.let { tr("LETZTER WIEDERGABEFEHLER") to (it + "\nFehler / Wiederherstellungen in der Sitzung: ${st.errors} / ${st.recoveries}") },
     )
 }

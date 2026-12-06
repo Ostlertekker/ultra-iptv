@@ -77,11 +77,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import de.ostlertekker.ultraiptv.core.data.Keys
 import de.ostlertekker.ultraiptv.core.data.SettingsRepository
 import de.ostlertekker.ultraiptv.core.jellyfin.JellyfinRepository
-import de.ostlertekker.ultraiptv.core.news.NewsSources
 import de.ostlertekker.ultraiptv.core.seerr.SeerrRepository
 import de.ostlertekker.ultraiptv.core.ui.TvChip
 import de.ostlertekker.ultraiptv.core.ui.TvTextField
-import de.ostlertekker.ultraiptv.core.weather.WeatherRepository
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -95,13 +93,12 @@ import kotlin.math.sin
 /** Wie sich Ulli (das Fernseher-Maskottchen) in einem Schritt verhält. */
 internal enum class Mood { WAVE, TALK, POINT, THINK, CHEER }
 
-private enum class WStep { WELCOME, IPTV, JELLYFIN, SEERR, WEATHER, NEWS, DONE }
+private enum class WStep { WELCOME, IPTV, JELLYFIN, SEERR, DONE }
 
 @HiltViewModel
 class SetupWizardViewModel @Inject constructor(
     val jellyfin: JellyfinRepository,
     val seerr: SeerrRepository,
-    val weather: WeatherRepository,
     val settingsRepo: SettingsRepository,
 ) : ViewModel() {
     val settings = settingsRepo.settings.stateIn(viewModelScope, SharingStarted.Eagerly, null)
@@ -126,15 +123,6 @@ class SetupWizardViewModel @Inject constructor(
     fun seerrLogin(server: String, user: String, pw: String) = run {
         val name = seerr.login(server, user, pw); settingsRepo.set(Keys.SEERR_ENABLED, true); trf("Angemeldet als {0}", name)
     }
-    fun setPlace(place: String) = run {
-        val r = weather.setPlace(place).getOrThrow()
-        settingsRepo.set(Keys.WEATHER_ENABLED, r.isNotBlank()); if (r.isBlank()) tr("Wetter ausgeblendet") else trf("Wetter für {0}", r)
-    }
-    fun news(source: String?) = viewModelScope.launch {
-        if (source == null) settingsRepo.set(Keys.NEWS_ENABLED, false)
-        else { settingsRepo.set(Keys.NEWS_SOURCE, source); settingsRepo.set(Keys.NEWS_ENABLED, true) }
-    }
-    fun newsLocal(on: Boolean) = viewModelScope.launch { settingsRepo.set(Keys.NEWS_LOCAL, on) }
 }
 
 private fun speechOf(st: WStep, hasProvider: Boolean, ok: Boolean) = when (st) {
@@ -142,8 +130,6 @@ private fun speechOf(st: WStep, hasProvider: Boolean, ok: Boolean) = when (st) {
     WStep.IPTV -> if (hasProvider) tr("Super, dein IPTV-Anbieter ist schon eingerichtet!") else tr("Zuerst dein IPTV-Anbieter. Die Zugangsdaten bekommst du von ihm – Xtream-Zugang oder M3U-Link.")
     WStep.JELLYFIN -> if (ok) tr("Klasse, Jellyfin ist verbunden!") else tr("Hast du einen eigenen Jellyfin-Server? Dann verbinden wir ihn jetzt. Sonst einfach überspringen.")
     WStep.SEERR -> if (ok) tr("Perfekt, Seerr ist angemeldet!") else tr("Mit Seerr kannst du Filme und Serien anfragen, die noch fehlen. Angemeldet wird mit deinem Jellyfin-Konto.")
-    WStep.WEATHER -> if (ok) tr("Wetter läuft! Das siehst du oben neben dem Logo.") else tr("Für welchen Ort soll ich dir das Wetter anzeigen? Stadt oder Postleitzahl reicht.")
-    WStep.NEWS -> tr("Möchtest du unten eine Nachrichten-Laufschrift? Such dir eine Quelle aus – oder lass sie aus.")
     WStep.DONE -> tr("Fertig! Alles Weitere findest du jederzeit in den Einstellungen. Viel Spaß!")
 }
 
@@ -151,13 +137,13 @@ private fun moodOf(st: WStep, ok: Boolean) = when {
     ok -> Mood.CHEER
     st == WStep.WELCOME -> Mood.WAVE
     st == WStep.DONE -> Mood.CHEER
-    st == WStep.IPTV || st == WStep.WEATHER -> Mood.POINT
+    st == WStep.IPTV -> Mood.POINT
     st == WStep.SEERR -> Mood.THINK
     else -> Mood.TALK
 }
 
 /**
- * Einrichtungsassistent beim ersten Start: Ulli führt durch die Anmeldung – IPTV-Anbieter, Jellyfin, Seerr, Wetter, Nachrichten.
+ * Einrichtungsassistent beim ersten Start: Ulli führt durch die Anmeldung – IPTV-Anbieter, Jellyfin, Seerr.
  * Jeder Schritt außer dem Anbieter ist freiwillig; „Überspringen“ beendet den Assistenten. [onDone] beim Abschluss/Überspringen.
  */
 @Composable
@@ -221,8 +207,6 @@ fun SetupWizard(hasProvider: Boolean, onDone: () -> Unit, vm: SetupWizardViewMod
                         WStep.IPTV -> IptvPane(providerNow, onSaved = { providerNow = true; go(1) }, onNext = { go(1) }, onBack = { go(-1) })
                         WStep.JELLYFIN -> JellyfinPane(vm, onNext = { go(1) }, onBack = { go(-1) })
                         WStep.SEERR -> SeerrPane(vm, onNext = { go(1) }, onBack = { go(-1) })
-                        WStep.WEATHER -> WeatherPane(vm, onNext = { go(1) }, onBack = { go(-1) })
-                        WStep.NEWS -> NewsPane(vm, onNext = { go(1) }, onBack = { go(-1) })
                         WStep.DONE -> DonePane(providerNow, onDone)
                     }
                 }
@@ -281,7 +265,7 @@ private fun WelcomePane(onStart: () -> Unit, onSkip: () -> Unit) {
         Text(tr("WILLKOMMEN BEI"), color = p.textDim, fontSize = 13.sp, letterSpacing = 4.sp)
         Text(tr("ULTRA IPTV"), color = p.text, fontSize = 52.sp, fontWeight = FontWeight.ExtraBold, fontFamily = theme.spec.fontFamily)
         Spacer(Modifier.height(10.dp))
-        listOf("📺" to tr("IPTV-Anbieter"), "🟣" to tr("Jellyfin (optional)"), "🎟" to tr("Seerr (optional)"), "⛅" to tr("Wetter"), "📰" to tr("Nachrichten-Laufschrift"))
+        listOf("📺" to tr("IPTV-Anbieter"), "🟣" to tr("Jellyfin (optional)"), "🎟" to tr("Seerr (optional)"))
             .forEachIndexed { i, (ic, t) ->
                 val a = remember { Animatable(0f) }
                 LaunchedEffect(Unit) { delay(150L + i * 90L); a.animateTo(1f, tween(260)) }
@@ -374,47 +358,6 @@ private fun SeerrPane(vm: SetupWizardViewModel, onNext: () -> Unit, onBack: () -
             if (!ok) TvButton(if (busy) tr("Anmelden …") else tr("Anmelden"), primary = true,
                 onClick = { if (!busy && server.isNotBlank() && user.isNotBlank()) vm.seerrLogin(server, user, pw) })
         })
-    }
-}
-
-@Composable
-private fun WeatherPane(vm: SetupWizardViewModel, onNext: () -> Unit, onBack: () -> Unit) {
-    val s by vm.settings.collectAsStateWithLifecycle()
-    var place by remember { mutableStateOf(s?.weatherPlace?.substringBefore(",") ?: "") }
-    val busy by vm.busy.collectAsStateWithLifecycle()
-    val ok by vm.ok.collectAsStateWithLifecycle()
-    val f = remember { FocusRequester() }; val next = remember { FocusRequester() }
-    AutoFocus(f)
-    LaunchedEffect(ok) { if (ok) { delay(100); runCatching { next.requestFocus() } } }
-    Column {
-        PaneTitle("⛅", tr("Wetter"), tr("Das Wetter erscheint oben neben „ULTRA IPTV“. Der Ort bestimmt auch die passenden Nachrichten."))
-        TvTextField(place, { place = it }, tr("Ort oder Postleitzahl (z. B. Berlin oder 10115)"), modifier = Modifier.fillMaxWidth(), focusRequester = f)
-        Status(vm)
-        NavRow(onBack, onNext, done = ok, nextFocus = next, extra = {
-            if (!ok) TvButton(if (busy) tr("Suche …") else tr("Ort übernehmen"), primary = true, onClick = { if (!busy && place.isNotBlank()) vm.setPlace(place) })
-        })
-    }
-}
-
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-@Composable
-private fun NewsPane(vm: SetupWizardViewModel, onNext: () -> Unit, onBack: () -> Unit) {
-    val p = LocalUltraTheme.current.palette
-    val s by vm.settings.collectAsStateWithLifecycle()
-    val st = s ?: return
-    val f = remember { FocusRequester() }
-    AutoFocus(f)
-    Column(Modifier.verticalScroll(rememberScrollState())) {
-        PaneTitle("📰", tr("Nachrichten-Laufschrift"), tr("Eine Zeile mit aktuellen Schlagzeilen am unteren Rand. Quelle wählen oder ausschalten."))
-        val on = st.newsEnabled
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            TvChip(tr("Aus"), !on, { vm.news(null) }, modifier = Modifier.focusRequester(f))
-            NewsSources.choices.filter { it.first != "off" }.forEach { (id, label) -> TvChip(label, on && st.newsSource == id, { vm.news(id) }) }
-        }
-        Spacer(Modifier.height(12.dp))
-        TvChip(if (st.newsLocal) tr("✓ Lokalnachrichten einmischen") else tr("Lokalnachrichten einmischen"), st.newsLocal, { vm.newsLocal(!st.newsLocal) })
-        Text(tr("„Automatisch“ wählt passend zu Land und Sprache deines Wetter-Orts."), color = p.textDim, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
-        NavRow(onBack, onNext, done = true)
     }
 }
 
