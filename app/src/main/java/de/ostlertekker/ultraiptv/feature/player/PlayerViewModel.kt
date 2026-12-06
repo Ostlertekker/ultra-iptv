@@ -92,8 +92,6 @@ data class PlayerUi(
     /** Einzelbild-Modus aktiv. */
     val frameStep: Boolean = false,
     /** Live-Spielstand zur laufenden Sendung (echte Daten, falls zuordenbar). */
-    val score: de.ostlertekker.ultraiptv.core.discover.ScoreEvent? = null,
-    val scoreFlash: String? = null,
 )
 
 val aspectModes = listOf(AspectRatioFrameLayout.RESIZE_MODE_FIT, AspectRatioFrameLayout.RESIZE_MODE_FILL, AspectRatioFrameLayout.RESIZE_MODE_ZOOM, AspectRatioFrameLayout.RESIZE_MODE_FIXED_WIDTH)
@@ -116,7 +114,6 @@ class PlayerViewModel @Inject constructor(
     private val device: DeviceCapabilityManager,
     private val extras: ExtrasDao,
     private val discover: de.ostlertekker.ultraiptv.core.discover.DiscoverRepository,
-    private val sports: de.ostlertekker.ultraiptv.core.discover.SportsRepository,
     private val jellyfin: de.ostlertekker.ultraiptv.core.jellyfin.JellyfinRepository,
 ) : ViewModel() {
 
@@ -152,7 +149,6 @@ class PlayerViewModel @Inject constructor(
     private var countdownCancelled = false
     private var lastSave = 0L
     private var lastEpg = 0L
-    private var lastScoreTitle: String? = null
     private var started = false
 
     /** true = Engine nach dem Schließen weiterlaufen lassen (Mini-Player / Hintergrund-Audio). */
@@ -350,7 +346,7 @@ class PlayerViewModel @Inject constructor(
         watchStart = System.currentTimeMillis()
         liveChannel = ch; shiftStartWall = 0L; livePausedAt = 0L
         logName = ch.name; logCategory = ch.category
-        _ui.update { it.copy(shiftBehindMs = 0, livePaused = false, canTimeshift = ch.archiveDays > 0, score = null, scoreFlash = null) }
+        _ui.update { it.copy(shiftBehindMs = 0, livePaused = false, canTimeshift = ch.archiveDays > 0) }
         itemId = ch.id; image = ch.logo
         showChannelInfo(ch)
         play(ch.streamUrl, 0)
@@ -374,7 +370,6 @@ class PlayerViewModel @Inject constructor(
                 programProgress = cur?.let { c -> ((now - c.startMs).toFloat() / (c.endMs - c.startMs)).coerceIn(0f, 1f) },
             )
         }
-        if (cur?.title != lastScoreTitle) { lastScoreTitle = cur?.title; watchScores(cur?.title?.let { t -> t + " " + (cur.description ?: "") }) }
     }
 
     private suspend fun playEpisode(ep: EpisodeEntity, start: Long) {
@@ -600,30 +595,6 @@ class PlayerViewModel @Inject constructor(
         val cat = logCategory
         watchStart = System.currentTimeMillis()
         viewModelScope.launch { runCatching { discover.logWatch(kind, id, name, cat, started, dur) } }
-    }
-
-    // ---------------------------------------------------- Live-Spielstände (Universal Sports Mode / Auto Event Detection)
-
-    private var scoreJob: Job? = null
-    private fun watchScores(programTitle: String?) {
-        scoreJob?.cancel()
-        if (programTitle == null || de.ostlertekker.ultraiptv.core.discover.Sport.detect(programTitle) == null) return
-        scoreJob = viewModelScope.launch {
-            var lastLine: String? = null
-            while (true) {
-                val leagues = de.ostlertekker.ultraiptv.core.discover.League.entries
-                val board = runCatching { sports.scoreboard(leagues) }.getOrNull()
-                val ev = board?.let { sports.matchProgram(programTitle, it.events) }
-                if (ev != null) {
-                    val line = ev.scoreLine
-                    val flash = if (lastLine != null && line != lastLine && settings.scoreAlerts) "${ev.league.sport.emoji} $line" else null
-                    lastLine = line
-                    _ui.update { it.copy(score = ev, scoreFlash = flash ?: it.scoreFlash) }
-                    if (flash != null) { delay(8_000); _ui.update { it.copy(scoreFlash = null) } }
-                }
-                delay(if (ev?.live == true) 30_000 else 120_000)
-            }
-        }
     }
 
     fun seekTo(positionMs: Long) {

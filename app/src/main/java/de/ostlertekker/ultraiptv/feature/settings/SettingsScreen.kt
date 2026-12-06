@@ -618,10 +618,8 @@ private fun LazyListScope.homePage(vm: SettingsViewModel, s: AppSettings) {
                 }
             }
             SSwitch(tr("Lokalnachrichten einmischen"), s.newsLocal,
-                subtitle = tr("Deutschland: tagesschau aus deinem Bundesland · weltweit: Google News zu deinem Ort"),
+                subtitle = tr("tagesschau aus deinem Bundesland (nur Deutschland)"),
                 enabled = s.newsEnabled) { vm.set(Keys.NEWS_LOCAL, it) }
-            SHeader(tr("Sport-Ticker"))
-            SSwitch(tr("Sport-Ticker anzeigen"), s.sportTickerEnabled, subtitle = tr("Nur Spiele, die gerade live laufen")) { vm.set(Keys.SPORT_TICKER_ENABLED, it) }
         }
     }
 }

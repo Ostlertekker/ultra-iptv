@@ -16,10 +16,6 @@ import de.ostlertekker.ultraiptv.core.model.ContentKind
 import de.ostlertekker.ultraiptv.core.model.ProviderConfig
 import de.ostlertekker.ultraiptv.core.model.ProviderType
 import de.ostlertekker.ultraiptv.ui.Routes
-import de.ostlertekker.ultraiptv.core.discover.League
-import de.ostlertekker.ultraiptv.core.discover.ScoreCompetitor
-import de.ostlertekker.ultraiptv.core.discover.ScoreEvent
-import de.ostlertekker.ultraiptv.core.discover.SetScore
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.flow.first
 import okhttp3.mockwebserver.Dispatcher
@@ -60,7 +56,7 @@ class UiSmokeTest {
         StabilityGuard.clear(context)
         // Laufschriften im Test aus: auf dem langsamen Emulator wird der Hauptthread sonst nie „ruhig“
         // und ActivityScenario.close() wartet endlos (auf echten Geräten kein Problem)
-        runBlocking { hooks.settings().set(Keys.NEWS_ENABLED, false); hooks.settings().set(Keys.SPORT_TICKER_ENABLED, false) }
+        runBlocking { hooks.settings().set(Keys.NEWS_ENABLED, false) }
         if (seeded) return
         seeded = true
         server = MockWebServer()
@@ -298,7 +294,7 @@ class UiSmokeTest {
     @Test fun d_discoverScreens() {
         // Neue Entdecken-Funktionen: jede Seite öffnen, bedienen, Aktion auslösen
         val past = System.currentTimeMillis() - 2 * 3_600_000L
-        for (route in listOf(Routes.EXPLORE, Routes.SPORTS, Routes.RADIO)) {
+        for (route in listOf(Routes.EXPLORE, Routes.RADIO)) {
             val name = route.substringBefore('?')
             openRoute(route).use {
                 Thread.sleep(1500)
@@ -323,25 +319,6 @@ class UiSmokeTest {
             st.set(de.ostlertekker.ultraiptv.core.data.Keys.WEATHER_LON, "13.41053")
         }
         openRoute(Routes.HOME).use { Thread.sleep(9000); shot("wetter_start") }
-        finish()
-    }
-
-    @Test fun e_sportTicker() {
-        // Sport-Ticker mit zwei kurzen Tennis-Einträgen: Fotoserie, um das Durchlaufen zu prüfen
-        fun c(n: String, g: List<Int>) = ScoreCompetitor(n, null, null, null, null, false, null, g.map { SetScore(it, null) })
-        de.ostlertekker.ultraiptv.feature.home.HomeViewModel.testSportEvents = listOf(
-            ScoreEvent("t1", League.ATP, "Sinner – Alcaraz", System.currentTimeMillis(), "in", "", null, listOf(c("J. Sinner", listOf(6, 3)), c("C. Alcaraz", listOf(4, 2))), null),
-            ScoreEvent("t2", League.WTA, "Swiatek – Gauff", System.currentTimeMillis(), "in", "", null, listOf(c("I. Swiatek", listOf(2)), c("C. Gauff", listOf(5))), null),
-        )
-        runBlocking { hooks.settings().set(Keys.SPORT_TICKER_ENABLED, true) }
-        val sc = openRoute(Routes.HOME)
-        Thread.sleep(2500)
-        repeat(14) { i -> shot("sportticker_%02d".format(i)); Thread.sleep(700) }
-        // Ticker vor dem Schließen abschalten, damit der Test das Fenster schließen kann
-        runBlocking { hooks.settings().set(Keys.SPORT_TICKER_ENABLED, false) }
-        Thread.sleep(1500)
-        sc.close()
-        de.ostlertekker.ultraiptv.feature.home.HomeViewModel.testSportEvents = null
         finish()
     }
 
@@ -370,21 +347,6 @@ class UiSmokeTest {
             n.updatePopup.value = de.ostlertekker.ultraiptv.core.update.UpdateState.Available("9.9.9", 99999, "- Neue Einblendungen im App-Stil", "https://example.invalid", 14_000_000)
             Thread.sleep(2500); shot("popup_update")
             n.updatePopup.value = null
-        }
-        finish()
-    }
-
-    @Test fun e_matchCenter() {
-        // Sport → zweites Live-Spiel wählen → OK nochmal = Match-Center im Vollbild, Reiter durchschalten
-        openRoute(Routes.SPORTS).use {
-            Thread.sleep(4000)
-            keys("Spiel wählen", D, D, OK, pauseMs = 700); Thread.sleep(2500); shot("sport_gewaehlt")
-            keys("Match-Center öffnen", OK); Thread.sleep(7000); shot("match_center")
-            keys("Reiter 2", R); Thread.sleep(2500); shot("match_center_reiter2")
-            keys("Reiter 3", R); Thread.sleep(2500); shot("match_center_reiter3")
-            keys("Inhalt + Reiter 4", D, R, pauseMs = 600); Thread.sleep(2500); shot("match_center_reiter4")
-            keys("Reiter 5", R); Thread.sleep(2500); shot("match_center_reiter5")
-            keys("Schließen", BACK); Thread.sleep(2000); assertResponsive("Match-Center geschlossen")
         }
         finish()
     }

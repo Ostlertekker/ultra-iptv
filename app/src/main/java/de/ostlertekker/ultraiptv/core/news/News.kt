@@ -46,7 +46,6 @@ object NewsSources {
         "france24" to "France 24",
         "aljazeera" to "Al Jazeera",
         "euronews" to "Euronews",
-        "google" to "Google News",
     )
     fun label(id: String) = choices.firstOrNull { it.first == id }?.second ?: "Automatisch"
 
@@ -98,7 +97,6 @@ object NewsSources {
                 val host = when (lang) { "de" -> "de"; "fr" -> "fr"; "es" -> "es"; "it" -> "it"; "pt" -> "pt"; "ru" -> "ru"; "tr" -> "tr"; "el" -> "gr"; "hu" -> "hu"; "fa" -> "per"; "ar" -> "arabic"; else -> "www" }
                 Feed("https://$host.euronews.com/rss", "Euronews")
             }
-            "google" -> googleTop(cc, lang)
             else -> null
         }
     }
@@ -128,20 +126,9 @@ object NewsSources {
     private fun tagesschauRegional(slug: String) =
         Feed("https://www.tagesschau.de/inland/regional/$slug/index~rss2.xml", "tagesschau ${BUNDESLAND[slug]}")
 
-    private fun googleParams(cc: String, lang: String): String {
-        val c = cc.uppercase().ifBlank { "US" }; val l = lang.ifBlank { "en" }
-        return "hl=$l-$c&gl=$c&ceid=$c:$l"
-    }
-    fun googleTop(cc: String, lang: String) = Feed("https://news.google.com/rss?" + googleParams(cc, lang), "Google News")
-    fun googleCity(city: String, cc: String, lang: String) =
-        Feed("https://news.google.com/rss/search?q=" + URLEncoder.encode("\"$city\"", "UTF-8") + "&" + googleParams(cc, lang), "Google News")
-
-    /** Lokaler Feed: Deutschland → tagesschau-Bundesland, sonst Google-News-Suche nach der Stadt. */
-    fun local(city: String, region: String, cc: String, lang: String): Feed? = when {
-        cc.equals("DE", true) -> bundeslandSlug(region)?.let { tagesschauRegional(it) }
-        city.isNotBlank() -> googleCity(city, cc, lang)
-        else -> null
-    }
+    /** Lokaler Feed: Deutschland → tagesschau-Bundesland; außerhalb Deutschlands gibt es keine Lokalquelle. */
+    fun local(city: String, region: String, cc: String, lang: String): Feed? =
+        if (cc.equals("DE", true)) bundeslandSlug(region)?.let { tagesschauRegional(it) } else null
 }
 
 /**
@@ -173,7 +160,7 @@ class NewsRepository @Inject constructor(private val http: OkHttpClient, private
                     region = runCatching { lookupRegion(city) }.getOrNull().orEmpty()
                     if (region.isNotBlank()) { settings.set(Keys.WEATHER_REGION, region); return@collectLatest }
                 }
-                val national = if (c.source == "auto") NewsSources.autoNational(cc, lang) else NewsSources.national(c.source, cc, lang)
+                val national = (if (c.source == "auto") null else NewsSources.national(c.source, cc, lang)) ?: NewsSources.autoNational(cc, lang)
                 val local = if (c.local) NewsSources.local(city, region, cc, lang) else null
                 var backoff = 15 * 60_000L
                 while (true) {

@@ -105,7 +105,6 @@ object Routes {
     const val JF_SEARCH = "jfSearch"
     const val WHATSON = "whatson"
     const val EVENTS = "events"
-    const val SPORTS = "sports"
     const val RADIO = "radio"
     const val MYTV = "mytv"
     const val LISTS = "lists"
@@ -116,7 +115,7 @@ object Routes {
 /** Abschaltbare Bereiche der Menüzeile (Route/Kennung → Name). */
 val MENU_SECTIONS = listOf(
     Routes.LIVE to tr("Live-TV"), Routes.MOVIES to tr("Filme"), Routes.SERIES to tr("Serien"), Routes.RADIO to tr("Radio"),
-    Routes.JELLYFIN to tr("Jellyfin"), "app:YOUTUBE" to tr("YouTube"), "app:BROWSER" to tr("Browser"), Routes.EXPLORE to tr("Tools"),
+    Routes.JELLYFIN to tr("Jellyfin"), "app:BROWSER" to tr("Browser"), Routes.EXPLORE to tr("Tools"),
 )
 
 private enum class Phase { INTRO, WIZARD, SETUP, PROFILES, MAIN }
@@ -176,7 +175,6 @@ private fun railRouteFor(route: String): String = when {
     route.startsWith("seriesDetail/") -> Routes.SERIES
     route.startsWith(Routes.EPG) -> Routes.LIVE
     route.startsWith("jf") || route.startsWith(Routes.JELLYFIN) -> Routes.JELLYFIN
-    route.startsWith(Routes.SPORTS) -> Routes.SPORTS
     route.startsWith(Routes.SETUP) -> Routes.SETTINGS
     route.startsWith(Routes.SETUP_NEW) -> Routes.SETTINGS
     else -> route
@@ -265,7 +263,6 @@ private fun MainScaffold(customBackground: String, vm: RootViewModel, startRoute
                     composable(Routes.SETTINGS) { SettingsScreen(nav) }
                     // „Mehr“: Werkzeuge (Netzwerk)
                     composable(Routes.EXPLORE) { de.ostlertekker.ultraiptv.feature.tools.ToolsScreen() }
-                    composable(Routes.SPORTS) { de.ostlertekker.ultraiptv.feature.discover.SportsScreen(nav) }
                     composable(Routes.RADIO) { de.ostlertekker.ultraiptv.feature.radio.RadioScreen() }
                     composable(Routes.JELLYFIN) { de.ostlertekker.ultraiptv.feature.jellyfin.JellyfinScreen(nav) }
                     composable(Routes.JF_SEARCH + "?q={q}", arguments = listOf(navArgument("q") { type = NavType.StringType; defaultValue = "" })) {
@@ -288,9 +285,7 @@ private fun MainScaffold(customBackground: String, vm: RootViewModel, startRoute
         }
         val ctx = androidx.compose.ui.platform.LocalContext.current
         TopNavBar(items, utility, railRouteFor(route), onSelect = { r ->
-            // YouTube läuft als eingebettete Weboberfläche im eigenen Vollbild – keine externe App
             if (r == "app:BROWSER") de.ostlertekker.ultraiptv.feature.web.BrowserActivity.open(ctx)
-            else if (r.startsWith("app:")) de.ostlertekker.ultraiptv.feature.web.WebAppActivity.open(ctx, de.ostlertekker.ultraiptv.feature.web.WebApp.valueOf(r.removePrefix("app:")))
             else navigateTop(nav, r)
             sounds?.transition()
         }, firstFocus = railFocus,

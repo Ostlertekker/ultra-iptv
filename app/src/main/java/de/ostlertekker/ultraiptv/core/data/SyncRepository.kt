@@ -85,7 +85,7 @@ class SyncRepository @Inject constructor(
     private val creds: CredentialStore,
     private val settings: SettingsRepository,
 ) {
-    /** YouTube-Trailer laut Anbieter (Film-/Serien-ID → Video-ID oder Link), wird beim Öffnen der Details geladen. */
+    /** Trailer laut Anbieter (Film-/Serien-ID → YouTube-Video-ID oder Link), wird beim Öffnen der Details geladen. */
     val trailers = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     private val _accountInfo = MutableStateFlow<AccountInfo?>(null)

@@ -587,7 +587,7 @@ class BrowserActivity : ComponentActivity() {
     }
 }
 
-/** Werbe-/Tracking-Server für den Browser (allgemeine Liste, zusätzlich zu den YouTube-Regeln). */
+/** Werbe-/Tracking-Server für den Browser (allgemeine Liste). */
 internal object BrowserAdBlock {
     private val hosts = listOf(
         "doubleclick.net", "googlesyndication.com", "googleadservices.com", "googletagservices.com", "adservice.google.com",
@@ -598,6 +598,6 @@ internal object BrowserAdBlock {
     )
     fun isAd(url: android.net.Uri): Boolean {
         val h = url.host ?: return false
-        return hosts.any { h == it || h.endsWith(".$it") } || AdBlock.isAd(url)
+        return hosts.any { h == it || h.endsWith(".$it") }
     }
 }
