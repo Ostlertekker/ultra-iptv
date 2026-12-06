@@ -952,7 +952,7 @@ fun initialsOf(name: String): String {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TopNavBar(items: List<NavItem>, utility: List<NavItem>, selectedRoute: String, onSelect: (String) -> Unit, firstFocus: FocusRequester,
-              modifier: Modifier = Modifier, weatherCode: Int? = null, weatherTemp: Int? = null) {
+              modifier: Modifier = Modifier) {
     val theme = LocalUltraTheme.current
     val p = theme.palette
     // Links/Rechts in der Menüzeile fest verdrahtet (nicht über die automatische Fokussuche): so bleibt die Zeile
@@ -973,12 +973,6 @@ fun TopNavBar(items: List<NavItem>, utility: List<NavItem>, selectedRoute: Strin
             .padding(start = 22.dp, end = 18.dp, top = 14.dp, bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Animiertes Wetter links neben dem Schriftzug (Ort in Einstellungen › Allgemein)
-        if (weatherCode != null && weatherTemp != null) {
-            de.ostlertekker.ultraiptv.core.weather.AnimatedWeatherIcon(weatherCode, 30.dp)
-            Text("$weatherTemp°", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false,
-                modifier = Modifier.padding(start = 4.dp, end = 12.dp))
-        }
         Text(tr("ULTRA IPTV"), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp,
             fontFamily = de.ostlertekker.ultraiptv.core.design.AppFonts.Inter, maxLines = 1)
         ProBadge(Modifier.padding(start = 3.dp))

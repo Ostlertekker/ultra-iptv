@@ -42,7 +42,6 @@ import de.ostlertekker.ultraiptv.core.database.ContentDao
 import de.ostlertekker.ultraiptv.core.database.ExtrasDao
 import de.ostlertekker.ultraiptv.core.design.LocalUltraTheme
 import de.ostlertekker.ultraiptv.core.diagnostics.NetworkDiagnostics
-import de.ostlertekker.ultraiptv.core.diagnostics.SpeedTestState
 import de.ostlertekker.ultraiptv.core.model.InfoEntry
 import de.ostlertekker.ultraiptv.core.notify.NotificationCenter
 import de.ostlertekker.ultraiptv.core.security.CredentialStore
@@ -79,7 +78,6 @@ class SettingsExtrasViewModel @Inject constructor(
     private val resolver: StreamResolver,
     val system: de.ostlertekker.ultraiptv.core.sysupdate.AutoUpdateManager,
 ) : ViewModel() {
-    val connection = MutableStateFlow<List<InfoEntry>?>(null)
     val connectionRunning = MutableStateFlow(false)
     val message = MutableStateFlow<String?>(null)
     val backups = MutableStateFlow(backup.listBackups())
@@ -91,15 +89,6 @@ class SettingsExtrasViewModel @Inject constructor(
 
     fun checkUpdate() = viewModelScope.launch { updates.check(); settings.set(Keys.LAST_UPDATE_CHECK, System.currentTimeMillis()) }
     fun downloadUpdate(a: UpdateState.Available) = viewModelScope.launch { updates.download(a) }
-
-    fun runSpeedTest(includeProvider: Boolean) = viewModelScope.launch {
-        var url: String? = null
-        if (includeProvider) {
-            val first: ChannelEntity? = content.channelsAllOnce(false, 1).firstOrNull()
-            url = first?.let { runCatching { resolver.resolve(it.streamUrl, settings.current().liveFormat) }.getOrNull() }
-        }
-        net.runSpeedTest(url)
-    }
 
     fun exportBackup(withAccounts: Boolean) = viewModelScope.launch {
         message.value = runCatching { tr("Gespeichert: ") + backup.exportToFile(withAccounts).absolutePath }.getOrElse { trf("Fehler: {0}", it.message) }

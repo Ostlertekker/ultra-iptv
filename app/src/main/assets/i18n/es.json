@@ -1167,5 +1167,22 @@
 "Dieser Trailer ist nicht mehr verfügbar.": "Este tráiler ya no está disponible.",
 "Der Trailer konnte nicht abgespielt werden.": "No se pudo reproducir el tráiler.",
 "Zurück: schließen": "Atrás: cerrar",
-"tagesschau aus deinem Bundesland (nur Deutschland)": "tagesschau de tu estado federado (solo Alemania)"
+"tagesschau aus deinem Bundesland (nur Deutschland)": "tagesschau de tu estado federado (solo Alemania)",
+"Messserver wird gesucht …": "Buscando servidor de prueba …",
+"M-Lab: Tageslimit für Messungen erreicht – bitte später erneut versuchen": "M-Lab: se alcanzó el límite diario de pruebas; inténtalo más tarde",
+"Keine Netzwerkverbindung": "Sin conexión de red",
+"vom System bestätigt": "confirmado por el sistema",
+"Netzwerk verbunden, aber kein Internet bestätigt": "Red conectada, pero sin internet confirmado",
+"Messung über Measurement Lab (M-Lab)": "Medición a través de Measurement Lab (M-Lab)",
+"Der Speedtest nutzt die offenen Messserver von Measurement Lab (measurementlab.net). M-Lab veröffentlicht jedes Messergebnis zusammen mit deiner öffentlichen IP-Adresse als offene Forschungsdaten. Datenschutz: measurementlab.net/privacy": "La prueba de velocidad usa los servidores abiertos de Measurement Lab (measurementlab.net). M-Lab publica cada resultado junto con tu dirección IP pública como datos de investigación abiertos. Privacidad: measurementlab.net/privacy",
+"Zustimmen und testen": "Aceptar y probar",
+"Messserver: Measurement Lab (M-Lab), nächstgelegener Server, je ca. 10 Sekunden Download und Upload über eine Verbindung. „Mit Anbieter-Stream“ misst zusätzlich 5 Sekunden einen Sender deines Anbieters.": "Servidor: Measurement Lab (M-Lab), el más cercano, unos 10 segundos de descarga y de subida por una conexión. «Con stream del proveedor» mide además 5 segundos un canal de tu proveedor.",
+"Zustimmung zu M-Lab widerrufen": "Retirar el consentimiento a M-Lab",
+"Für Filmbilder in Seerr unter Einstellungen → Allgemein „Bilder zwischenspeichern“ einschalten.": "Para las imágenes, activa «Cachear imágenes» en Seerr, en Ajustes → General.",
+"Der vollständige Quellcode der eingebauten Version liegt jeder Version bei: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ": "El código fuente completo de la versión incluida se adjunta a cada versión: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ",
+"Einbindung: AndroidX Media3 decoder_ffmpeg (Apache 2.0).": "Integración: AndroidX Media3 decoder_ffmpeg (Apache 2.0).",
+"Lizenztext LGPL 2.1 (FFmpeg)": "Texto de licencia LGPL 2.1 (FFmpeg)",
+"ausblenden": "ocultar",
+"anzeigen": "mostrar",
+"M-Lab: kein Messserver verfügbar": "M-Lab: no hay servidor de prueba disponible"
 }

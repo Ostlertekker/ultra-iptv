@@ -64,18 +64,6 @@ data class AppSettings(
     val epgUrlOverride: String = "",
     /** EPG-Adresse aus dem Kopf der M3U-Playlist (für die EPG-Prüfung der System-Updates). */
     val m3uHeaderEpg: String = "",
-    /** Wetter: Ort (Anzeigename) und Koordinaten aus der Ortssuche. */
-    val weatherPlace: String = "",
-    val weatherLat: String = "",
-    val weatherLon: String = "",
-    /** Bundesland/Region des Wetter-Orts (für Lokalnachrichten). */
-    val weatherRegion: String = "",
-    /** Nachrichten-Laufschrift: "auto", "off" oder eine Quellen-ID (siehe NewsSources). */
-    val newsSource: String = "auto",
-    val newsLocal: Boolean = true,
-    /** Startseite: Wetter und Nachrichten-Laufschrift einzeln an/aus. */
-    val weatherEnabled: Boolean = true,
-    val newsEnabled: Boolean = true,
     /** „PRO“-Abzeichen neben ULTRA IPTV: Stil (0 = aus), Größe, Position (0 = hochgestellt, 1 = mittig). */
     val proStyle: Int = 1,
     val proSize: Int = 0,
@@ -201,14 +189,6 @@ object Keys {
     val OUTRO_MODE = stringPreferencesKey("outro_mode")
     val UPSCALING = booleanPreferencesKey("upscaling")
     val EPG_URL = stringPreferencesKey("epg_url")
-    val WEATHER_PLACE = stringPreferencesKey("weather_place")
-    val WEATHER_LAT = stringPreferencesKey("weather_lat")
-    val WEATHER_LON = stringPreferencesKey("weather_lon")
-    val WEATHER_REGION = stringPreferencesKey("weather_region")
-    val NEWS_SOURCE = stringPreferencesKey("news_source")
-    val NEWS_LOCAL = booleanPreferencesKey("news_local")
-    val WEATHER_ENABLED = booleanPreferencesKey("weather_enabled")
-    val NEWS_ENABLED = booleanPreferencesKey("news_enabled")
     val PRO_STYLE = intPreferencesKey("pro_style")
     val PRO_SIZE = intPreferencesKey("pro_size")
     val PRO_POSITION = intPreferencesKey("pro_position")
@@ -326,14 +306,6 @@ fun Preferences.toSettings(): AppSettings {
         upscalingRequested = this[Keys.UPSCALING] ?: d.upscalingRequested,
         epgUrlOverride = this[Keys.EPG_URL] ?: d.epgUrlOverride,
         m3uHeaderEpg = this[Keys.M3U_HEADER_EPG] ?: d.m3uHeaderEpg,
-        weatherPlace = this[Keys.WEATHER_PLACE] ?: "",
-        weatherLat = this[Keys.WEATHER_LAT] ?: "",
-        weatherLon = this[Keys.WEATHER_LON] ?: "",
-        weatherRegion = this[Keys.WEATHER_REGION] ?: "",
-        newsSource = this[Keys.NEWS_SOURCE] ?: d.newsSource,
-        newsLocal = this[Keys.NEWS_LOCAL] ?: d.newsLocal,
-        weatherEnabled = this[Keys.WEATHER_ENABLED] ?: d.weatherEnabled,
-        newsEnabled = (this[Keys.NEWS_ENABLED] ?: d.newsEnabled) && this[Keys.NEWS_SOURCE] != "off",
         proStyle = this[Keys.PRO_STYLE] ?: d.proStyle,
         proSize = this[Keys.PRO_SIZE] ?: d.proSize,
         proPosition = this[Keys.PRO_POSITION] ?: d.proPosition,

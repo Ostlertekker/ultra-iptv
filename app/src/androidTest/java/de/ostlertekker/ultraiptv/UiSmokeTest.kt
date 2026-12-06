@@ -54,9 +54,6 @@ class UiSmokeTest {
 
     @Before fun setUp() {
         StabilityGuard.clear(context)
-        // Laufschriften im Test aus: auf dem langsamen Emulator wird der Hauptthread sonst nie „ruhig“
-        // und ActivityScenario.close() wartet endlos (auf echten Geräten kein Problem)
-        runBlocking { hooks.settings().set(Keys.NEWS_ENABLED, false) }
         if (seeded) return
         seeded = true
         server = MockWebServer()
@@ -307,18 +304,6 @@ class UiSmokeTest {
                 keys("$name nach Zurück", D, U)
             }
         }
-        finish()
-    }
-
-    @Test fun e_weather() {
-        // Wetter: Ort setzen (Berlin) → animiertes Symbol links neben dem Schriftzug + Wetterleiste auf der Startseite
-        kotlinx.coroutines.runBlocking {
-            val st = hooks.settings()
-            st.set(de.ostlertekker.ultraiptv.core.data.Keys.WEATHER_PLACE, "Berlin, DE")
-            st.set(de.ostlertekker.ultraiptv.core.data.Keys.WEATHER_LAT, "52.52437")
-            st.set(de.ostlertekker.ultraiptv.core.data.Keys.WEATHER_LON, "13.41053")
-        }
-        openRoute(Routes.HOME).use { Thread.sleep(9000); shot("wetter_start") }
         finish()
     }
 

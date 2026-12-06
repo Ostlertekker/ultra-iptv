@@ -1167,5 +1167,22 @@
 "Dieser Trailer ist nicht mehr verfügbar.": "Bu fragman artık mevcut değil.",
 "Der Trailer konnte nicht abgespielt werden.": "Fragman oynatılamadı.",
 "Zurück: schließen": "Geri: kapat",
-"tagesschau aus deinem Bundesland (nur Deutschland)": "Eyaletinden tagesschau (yalnızca Almanya)"
+"tagesschau aus deinem Bundesland (nur Deutschland)": "Eyaletinden tagesschau (yalnızca Almanya)",
+"Messserver wird gesucht …": "Test sunucusu aranıyor …",
+"M-Lab: Tageslimit für Messungen erreicht – bitte später erneut versuchen": "M-Lab: günlük ölçüm sınırına ulaşıldı – lütfen daha sonra tekrar deneyin",
+"Keine Netzwerkverbindung": "Ağ bağlantısı yok",
+"vom System bestätigt": "sistem tarafından doğrulandı",
+"Netzwerk verbunden, aber kein Internet bestätigt": "Ağa bağlı ancak internet doğrulanmadı",
+"Messung über Measurement Lab (M-Lab)": "Measurement Lab (M-Lab) üzerinden ölçüm",
+"Der Speedtest nutzt die offenen Messserver von Measurement Lab (measurementlab.net). M-Lab veröffentlicht jedes Messergebnis zusammen mit deiner öffentlichen IP-Adresse als offene Forschungsdaten. Datenschutz: measurementlab.net/privacy": "Hız testi, Measurement Lab'in (measurementlab.net) açık test sunucularını kullanır. M-Lab her sonucu genel IP adresinle birlikte açık araştırma verisi olarak yayımlar. Gizlilik: measurementlab.net/privacy",
+"Zustimmen und testen": "Kabul et ve test et",
+"Messserver: Measurement Lab (M-Lab), nächstgelegener Server, je ca. 10 Sekunden Download und Upload über eine Verbindung. „Mit Anbieter-Stream“ misst zusätzlich 5 Sekunden einen Sender deines Anbieters.": "Test sunucusu: Measurement Lab (M-Lab), en yakın sunucu, tek bağlantı üzerinden yaklaşık 10'ar saniye indirme ve yükleme. “Sağlayıcı yayını ile” ayrıca sağlayıcının bir kanalını 5 saniye ölçer.",
+"Zustimmung zu M-Lab widerrufen": "M-Lab onayını geri al",
+"Für Filmbilder in Seerr unter Einstellungen → Allgemein „Bilder zwischenspeichern“ einschalten.": "Film görselleri için Seerr'de Ayarlar → Genel altında “Görselleri önbelleğe al” seçeneğini aç.",
+"Der vollständige Quellcode der eingebauten Version liegt jeder Version bei: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ": "Dahil edilen sürümün tam kaynak kodu her sürüme eklenmiştir: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ",
+"Einbindung: AndroidX Media3 decoder_ffmpeg (Apache 2.0).": "Entegrasyon: AndroidX Media3 decoder_ffmpeg (Apache 2.0).",
+"Lizenztext LGPL 2.1 (FFmpeg)": "LGPL 2.1 lisans metni (FFmpeg)",
+"ausblenden": "gizle",
+"anzeigen": "göster",
+"M-Lab: kein Messserver verfügbar": "M-Lab: kullanılabilir test sunucusu yok"
 }
