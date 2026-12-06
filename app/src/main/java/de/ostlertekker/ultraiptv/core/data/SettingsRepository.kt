@@ -73,10 +73,9 @@ data class AppSettings(
     /** Nachrichten-Laufschrift: "auto", "off" oder eine Quellen-ID (siehe NewsSources). */
     val newsSource: String = "auto",
     val newsLocal: Boolean = true,
-    /** Startseite: Wetter, Nachrichten-Laufschrift und Sport-Ticker einzeln an/aus. */
+    /** Startseite: Wetter und Nachrichten-Laufschrift einzeln an/aus. */
     val weatherEnabled: Boolean = true,
     val newsEnabled: Boolean = true,
-    val sportTickerEnabled: Boolean = true,
     /** „PRO“-Abzeichen neben ULTRA IPTV: Stil (0 = aus), Größe, Position (0 = hochgestellt, 1 = mittig). */
     val proStyle: Int = 1,
     val proSize: Int = 0,
@@ -130,8 +129,6 @@ data class AppSettings(
     val picBrightness: Int = 100,
     val picContrast: Int = 100,
     val picSaturation: Int = 100,
-    val sportsLeagues: String = "",
-    val scoreAlerts: Boolean = true,
     val liveReconnect: Boolean = true,
     val stallTimeoutSec: Int = 8,
     val ignoreAudioFocus: Boolean = false,
@@ -212,7 +209,6 @@ object Keys {
     val NEWS_LOCAL = booleanPreferencesKey("news_local")
     val WEATHER_ENABLED = booleanPreferencesKey("weather_enabled")
     val NEWS_ENABLED = booleanPreferencesKey("news_enabled")
-    val SPORT_TICKER_ENABLED = booleanPreferencesKey("sport_ticker_enabled")
     val PRO_STYLE = intPreferencesKey("pro_style")
     val PRO_SIZE = intPreferencesKey("pro_size")
     val PRO_POSITION = intPreferencesKey("pro_position")
@@ -257,8 +253,6 @@ object Keys {
     val PIC_BRIGHTNESS = intPreferencesKey("pic_brightness")
     val PIC_CONTRAST = intPreferencesKey("pic_contrast")
     val PIC_SATURATION = intPreferencesKey("pic_saturation")
-    val SPORTS_LEAGUES = stringPreferencesKey("sports_leagues")
-    val SCORE_ALERTS = booleanPreferencesKey("score_alerts")
     val LIVE_RECONNECT = booleanPreferencesKey("live_reconnect")
     val STALL_TIMEOUT = intPreferencesKey("stall_timeout")
     val IGNORE_FOCUS = booleanPreferencesKey("ignore_focus")
@@ -340,7 +334,6 @@ fun Preferences.toSettings(): AppSettings {
         newsLocal = this[Keys.NEWS_LOCAL] ?: d.newsLocal,
         weatherEnabled = this[Keys.WEATHER_ENABLED] ?: d.weatherEnabled,
         newsEnabled = (this[Keys.NEWS_ENABLED] ?: d.newsEnabled) && this[Keys.NEWS_SOURCE] != "off",
-        sportTickerEnabled = this[Keys.SPORT_TICKER_ENABLED] ?: d.sportTickerEnabled,
         proStyle = this[Keys.PRO_STYLE] ?: d.proStyle,
         proSize = this[Keys.PRO_SIZE] ?: d.proSize,
         proPosition = this[Keys.PRO_POSITION] ?: d.proPosition,
@@ -384,8 +377,6 @@ fun Preferences.toSettings(): AppSettings {
         picBrightness = this[Keys.PIC_BRIGHTNESS] ?: d.picBrightness,
         picContrast = this[Keys.PIC_CONTRAST] ?: d.picContrast,
         picSaturation = this[Keys.PIC_SATURATION] ?: d.picSaturation,
-        sportsLeagues = this[Keys.SPORTS_LEAGUES] ?: d.sportsLeagues,
-        scoreAlerts = this[Keys.SCORE_ALERTS] ?: d.scoreAlerts,
         liveReconnect = this[Keys.LIVE_RECONNECT] ?: d.liveReconnect,
         stallTimeoutSec = this[Keys.STALL_TIMEOUT] ?: d.stallTimeoutSec,
         ignoreAudioFocus = this[Keys.IGNORE_FOCUS] ?: d.ignoreAudioFocus,

@@ -218,7 +218,7 @@ class SeriesDetailViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             loadFailed.value = !sync.loadSeriesEpisodes(id)
-            trailer.value = sync.trailers[id]
+            trailer.value = sync.trailers[id]?.let { de.ostlertekker.ultraiptv.feature.trailer.YouTubeId.parse(it) }
             content.seriesOnce(id)?.let { similar.value = search.similarSeries(it) }
             loading.value = false
         }
@@ -280,8 +280,8 @@ fun SeriesDetailScreen(nav: NavController, vm: SeriesDetailViewModel = hiltViewM
                     TvButton(if (pr != null && pr.positionMs > 30_000) trf("▶ Weiter: S{0} E{1}", resume.season, resume.episode) else trf("▶ S{0} E{1} abspielen", resume.season, resume.episode),
                         onClick = { context.openPlayer(ContentKind.EPISODE, resume.id, pr?.positionMs ?: 0) }, primary = true)
                 }
-                val trailerState by vm.trailer.collectAsStateWithLifecycle()
-                TvButton(tr("Trailer"), onClick = { de.ostlertekker.ultraiptv.feature.web.WebAppActivity.openTrailer(context, trailerState, series.name) })
+                val trailerId by vm.trailer.collectAsStateWithLifecycle()
+                trailerId?.let { t -> TvButton(tr("Trailer"), onClick = { de.ostlertekker.ultraiptv.feature.trailer.TrailerActivity.open(context, t) }) }
                 TvButton(if (fav) tr("✓ Auf Merkliste") else tr("+ Merkliste"), onClick = { vm.toggleFavorite() })
                 Text(tr("Lange OK auf einer Folge: als gesehen markieren"), color = p.textDim, fontSize = 12.sp, modifier = Modifier.align(Alignment.CenterVertically))
             }

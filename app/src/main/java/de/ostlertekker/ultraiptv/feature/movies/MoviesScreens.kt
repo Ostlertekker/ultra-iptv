@@ -229,7 +229,7 @@ class MovieDetailViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             sync.loadMovieDetails(id)
-            trailer.value = sync.trailers[id]
+            trailer.value = sync.trailers[id]?.let { de.ostlertekker.ultraiptv.feature.trailer.YouTubeId.parse(it) }
             content.movieOnce(id)?.let { similar.value = search.similarMovies(it) }
         }
         refreshProgress()
@@ -288,8 +288,8 @@ fun MovieDetailScreen(nav: NavController, vm: MovieDetailViewModel = hiltViewMod
                     } else {
                         TvButton(tr("▶ Abspielen"), onClick = { context.openPlayer(ContentKind.MOVIE, m.id, 0) }, primary = true, focusRequester = playFocus)
                     }
-                    val trailerState by vm.trailer.collectAsStateWithLifecycle()
-                    TvButton(tr("Trailer"), onClick = { de.ostlertekker.ultraiptv.feature.web.WebAppActivity.openTrailer(context, trailerState, m.name) })
+                    val trailerId by vm.trailer.collectAsStateWithLifecycle()
+                    trailerId?.let { t -> TvButton(tr("Trailer"), onClick = { de.ostlertekker.ultraiptv.feature.trailer.TrailerActivity.open(context, t) }) }
                     TvButton(if (fav) tr("✓ Auf Merkliste") else tr("+ Merkliste"), onClick = { vm.toggleFavorite() })
                 }
             }

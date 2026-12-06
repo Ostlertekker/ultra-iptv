@@ -17,7 +17,6 @@ sealed class RemoteCommand {
 enum class Section(val words: List<String>) {
     FAVORITES(listOf("favoriten", "lieblings")), SETTINGS(listOf("einstellung", "settings", "optionen")), MOVIES(listOf("filme", "film-bereich")),
     SERIES(listOf("serien")), GUIDE(listOf("tv-guide", "tv guide", "programmführer", "epg", "fernsehprogramm")), WORLD(listOf("weltkarte", "länder")),
-    SPORTS(listOf("sport-dashboard", "sportmodus", "sport modus", "spielstände", "live-ergebnisse", "ergebnisse")),
     STATS(listOf("statistik", "mein tv", "sehgewohnheiten")), TIME_MACHINE(listOf("zeitreise", "time machine", "catch-up", "verpasst", "mediathek")),
     UNIVERSE(listOf("universum", "channel universe")), LIVE(listOf("live-tv", "live tv", "senderliste")), HOME(listOf("startseite", "home"));
 }

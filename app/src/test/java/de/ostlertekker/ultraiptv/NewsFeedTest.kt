@@ -70,9 +70,6 @@ class NewsFeedLiveTest {
             if (!netGlitch && (r.isFailure || r.getOrNull().isNullOrEmpty())) bad++
             report.appendLine(line)
         }
-        // Google News nur zur Info (Rechenzentrums-IPs werden dort oft geblockt)
-        for (g in listOf(NewsSources.googleTop("KE", "en"), NewsSources.googleCity("Nairobi", "KE", "en"), NewsSources.googleCity("Berlin", "DE", "de")))
-            report.appendLine("INFO " + runCatching { "OK ${RssParser.parse(fetch(g), g.label, true).size} ${g.url}" }.getOrElse { "FEHLER ${g.url} $it" })
         println(report)
         assertEquals("Fehlerhafte Feeds:\n$report", 0, bad)
     }

@@ -312,8 +312,6 @@ fun PlayerScreen(
                     .padding(horizontal = 26.dp, vertical = 10.dp))
         }
         if (!inPip) {
-            // Bei geöffneter Info-Leiste zeigt die Zeitleiste den Versatz – Abzeichen würden den Titel überdecken
-            if (!overlay) ScoreChip(ui, Modifier.align(Alignment.TopStart).padding(top = 30.dp, start = 36.dp))
             FrameStepHint(ui, Modifier.align(Alignment.TopCenter).padding(top = 30.dp))
             if (health) HealthMonitor(vm, Modifier.align(Alignment.Center).fillMaxWidth(0.86f))
         }

@@ -498,7 +498,7 @@ fun JellyfinMovieScreen(nav: NavController, vm: JellyfinItemViewModel = hiltView
                         TvButton(tr("▶ Abspielen"), onClick = { context.openPlayer(ContentKind.MOVIE, JF_PREFIX + m.id, 0) }, primary = true, focusRequester = playFocus)
                     }
                     val scope = androidx.compose.runtime.rememberCoroutineScope()
-                    TvButton(tr("Trailer"), onClick = { scope.launch { openJfTrailer(context, vm.repo, m) } })
+                    if (m.localTrailers > 0 || de.ostlertekker.ultraiptv.feature.trailer.YouTubeId.parse(m.remoteTrailer) != null) TvButton(tr("Trailer"), onClick = { scope.launch { openJfTrailer(context, vm.repo, m) } })
                     TvButton(if (m.favorite) tr("♥ Favorit") else tr("♡ Favorit"), onClick = { vm.toggleFavorite() })
                     TvButton(if (m.played) tr("Ungesehen") else tr("✓ Gesehen"), onClick = { vm.togglePlayed(m) })
                 }
@@ -554,7 +554,7 @@ fun JellyfinSeriesScreen(nav: NavController, vm: JellyfinItemViewModel = hiltVie
                     onClick = { context.openPlayer(ContentKind.EPISODE, JF_PREFIX + resume.id, if (resume.played) 0 else resume.positionMs) }, primary = true)
                 TvButton(if (s.favorite) tr("♥ Favorit") else tr("♡ Favorit"), onClick = { vm.toggleFavorite() })
                 val scope = androidx.compose.runtime.rememberCoroutineScope()
-                TvButton(tr("Trailer"), onClick = { scope.launch { openJfTrailer(context, vm.repo, s) } })
+                if (s.localTrailers > 0 || de.ostlertekker.ultraiptv.feature.trailer.YouTubeId.parse(s.remoteTrailer) != null) TvButton(tr("Trailer"), onClick = { scope.launch { openJfTrailer(context, vm.repo, s) } })
                 Text("Lange OK auf einer Folge: gesehen / ungesehen", color = p.textDim, fontSize = 12.sp)
             }
             error?.let { Text("⚠ $it", color = Color(0xFFFF8A80), fontSize = 13.sp) }
@@ -608,9 +608,9 @@ private fun JfEpisodeRow(ep: JfItem, image: String?, onLongClick: () -> Unit, on
 }
 
 
-/** Trailer: lokale Trailer-Datei vom Jellyfin-Server, sonst hinterlegter Online-Trailer, sonst YouTube-Suche – alles in der App. */
+/** Trailer: lokale Trailer-Datei vom Jellyfin-Server, sonst hinterlegter YouTube-Trailer im offiziellen eingebetteten Player. */
 private suspend fun openJfTrailer(context: android.content.Context, repo: de.ostlertekker.ultraiptv.core.jellyfin.JellyfinRepository, item: de.ostlertekker.ultraiptv.core.jellyfin.JfItem) {
     val local = if (item.localTrailers > 0) runCatching { repo.localTrailerId(item.id) }.getOrNull() else null
     if (local != null) context.openPlayer(ContentKind.MOVIE, JF_PREFIX + local, 0)
-    else de.ostlertekker.ultraiptv.feature.web.WebAppActivity.openTrailer(context, item.remoteTrailer, item.name)
+    else de.ostlertekker.ultraiptv.feature.trailer.TrailerActivity.open(context, item.remoteTrailer)
 }

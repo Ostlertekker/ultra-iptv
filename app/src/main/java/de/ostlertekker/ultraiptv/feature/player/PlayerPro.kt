@@ -231,26 +231,6 @@ private fun Text2(text: String, color: Color, size: Int, bold: Boolean) {
     androidx.compose.material3.Text(text, color = color, fontSize = size.sp, fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal, maxLines = 2)
 }
 
-/** Kleine Spielstand-Anzeige (echte Daten) + Torblitz bei Änderungen. */
-@Composable
-fun ScoreChip(ui: PlayerUi, modifier: Modifier) {
-    val ev = ui.score ?: return
-    val p = LocalUltraTheme.current.palette
-    Column(modifier) {
-        Row(Modifier.background(Color.Black.copy(alpha = 0.72f), RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            if (ev.live) androidx.compose.material3.Text("● ", color = Color(0xFFFF4040), fontSize = 12.sp)
-            androidx.compose.material3.Text(ev.scoreLine, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            androidx.compose.material3.Text("  ${ev.clock?.takeIf { ev.live } ?: ev.detail}", color = p.textDim, fontSize = 12.sp)
-        }
-        androidx.compose.material3.Text(tr("Daten: ESPN"), color = Color.White.copy(alpha = 0.4f), fontSize = 9.sp, modifier = Modifier.padding(start = 6.dp, top = 2.dp))
-        ui.scoreFlash?.let {
-            androidx.compose.material3.Text(it, color = Color.Black, fontSize = 22.sp, fontWeight = FontWeight.Black, fontFamily = FontFamily.SansSerif,
-                modifier = Modifier.padding(top = 8.dp).background(p.primary, RoundedCornerShape(12.dp)).padding(horizontal = 16.dp, vertical = 8.dp))
-        }
-    }
-}
-
 /** Einzelbild-Hinweis mit aktueller Position. */
 @Composable
 fun FrameStepHint(ui: PlayerUi, modifier: Modifier) {
