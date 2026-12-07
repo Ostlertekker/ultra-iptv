@@ -1209,5 +1209,11 @@
 "ja": "evet",
 "nein": "hayır",
 "an": "açık",
-"aus": "kapalı"
+"aus": "kapalı",
+"▶ Im ULTRA-Player": "▶ ULTRA oynatıcıda",
+"Video erkannt – „▶ Im ULTRA-Player“ oben spielt es flüssiger ab": "Video algılandı – üstteki “▶ ULTRA oynatıcıda” daha akıcı oynatır",
+"Dieses Video ist kopiergeschützt und läuft nur im Browser": "Bu video kopya korumalı ve yalnızca tarayıcıda oynatılır",
+"Video aus dem Browser": "Tarayıcıdan video",
+"Aus dem Browser": "Tarayıcıdan",
+"Video nicht mehr verfügbar": "Video artık mevcut değil"
 }

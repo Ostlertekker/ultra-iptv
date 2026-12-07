@@ -477,7 +477,7 @@ class PlayerEngine @Inject constructor(
             // Eigener FFmpeg-Tondecoder als Rückfallebene: zuerst Gerätedecoder bzw. Durchreichen an den Receiver,
             // nur wenn das Gerät ein Tonformat (z. B. DTS-HD MA, TrueHD) nicht kann, dekodiert die App selbst
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
-        val http = DefaultHttpDataSource.Factory()
+        val http = DefaultHttpDataSource.Factory().also { httpFactory = it }
             .setUserAgent(de.ostlertekker.ultraiptv.core.sysupdate.RemotePlayerConfig.current.userAgent.ifBlank { USER_AGENT })
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(de.ostlertekker.ultraiptv.core.sysupdate.RemotePlayerConfig.current.connectTimeoutMs)
@@ -510,8 +510,11 @@ class PlayerEngine @Inject constructor(
         return p
     }
 
+    /** HTTP-Quelle des Players (für zusätzliche Kopfzeilen wie Referer/Cookie bei Videos aus dem Browser). */
+    private var httpFactory: DefaultHttpDataSource.Factory? = null
+
     fun play(url: String, startMs: Long, profile: BufferProfile, who: String = "player", isLive: Boolean = false,
-             subtitles: List<ExternalSubtitle> = emptyList()) {
+             subtitles: List<ExternalSubtitle> = emptyList(), headers: Map<String, String> = emptyMap()) {
         beforePlay?.invoke() // z. B. Radio stoppen
         owner = who
         live = isLive
@@ -526,6 +529,8 @@ class PlayerEngine @Inject constructor(
         currentUrl = url
         fpsLastCount = -1; wasReady = false
         val p = obtain(profile)
+        // Kopfzeilen gelten nur für diesen Stream (leer = Standard für IPTV/Jellyfin)
+        httpFactory?.setDefaultRequestProperties(headers)
         retryJob?.cancel()
         retries = 0
         consecutiveReconnects = 0
@@ -652,6 +657,7 @@ class PlayerEngine @Inject constructor(
         return when {
             path.endsWith(".m3u8") || path.contains("/hls/") -> MimeTypes.APPLICATION_M3U8
             path.endsWith(".mpd") -> MimeTypes.APPLICATION_MPD
+            path.endsWith(".mp4") || path.endsWith(".m4v") -> MimeTypes.VIDEO_MP4
             else -> null
         }
     }

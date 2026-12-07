@@ -44,6 +44,7 @@ import de.ostlertekker.ultraiptv.core.player.PlayerEngine
 import org.json.JSONArray
 import org.json.JSONObject
 import javax.inject.Inject
+import de.ostlertekker.ultraiptv.openPlayer
 
 /**
  * Eingebauter Webbrowser für die Fernbedienung: Mauszeiger per Pfeiltasten (OK = Klick, am Rand wird gescrollt),
@@ -80,6 +81,9 @@ class BrowserActivity : ComponentActivity() {
          */
         private val FPS_SCRIPT = """
 (function(){ if (window.__ultraFps) return; window.__ultraFps = 1;
+  // Kopierschutz (EME/DRM) erkennen: solche Videos werden nicht an den eigenen Player übergeben
+  try{ if(navigator.requestMediaKeySystemAccess){ var rk=navigator.requestMediaKeySystemAccess.bind(navigator);
+    navigator.requestMediaKeySystemAccess=function(){ try{UltraFps.drm();}catch(e){} return rk.apply(null,arguments); }; } }catch(e){}
   var RATES=[23.976,24,25,29.97,30,48,50,59.94,60], last=-1, watching=new WeakSet();
   function snap(f){ var b=0,d=1e9; for(var i=0;i<RATES.length;i++){var x=Math.abs(RATES[i]-f)/RATES[i]; if(x<d){d=x;b=RATES[i];}} return d<0.03?b:0; }
   function send(f){ if(f!==last){ last=f; try{ UltraFps.report(f); }catch(e){} } }
@@ -126,6 +130,13 @@ class BrowserActivity : ComponentActivity() {
     private lateinit var url: EditText
     private lateinit var star: TextView
     private lateinit var adBtn: TextView
+    /** „Im ULTRA-Player“: erscheint, sobald die Seite einen frei abrufbaren Videostream lädt. */
+    private lateinit var playerBtn: TextView
+    /** Erkannter Stream der aktuellen Seite (Manifest bevorzugt) und ob die Seite Kopierschutz (DRM) nutzt. */
+    @Volatile private var streamUrl: String? = null
+    @Volatile private var streamKind = 0
+    @Volatile private var pageDrm = false
+    private var streamHinted = false
     private lateinit var cursor: CursorView
     private var fullView: View? = null
     private var fullCallback: WebChromeClient.CustomViewCallback? = null
@@ -207,6 +218,11 @@ class BrowserActivity : ComponentActivity() {
         }
         add(url, 1f)
         star = pill("☆") { toggleBookmark() }; add(star)
+        playerBtn = pill(tr("▶ Im ULTRA-Player")) { openInPlayer() }.apply {
+            visibility = View.GONE
+            background = GradientDrawable().apply { cornerRadius = 50 * dp; setColor(Color.rgb(41, 121, 255)) }
+        }
+        add(playerBtn)
         add(pill("A−") { zoom(-10) })
         add(pill("A+") { zoom(10) })
         adBtn = pill("") {
@@ -253,6 +269,7 @@ class BrowserActivity : ComponentActivity() {
                 return false
             }
             override fun onPageStarted(view: WebView, u: String?, favicon: android.graphics.Bitmap?) {
+                streamUrl = null; streamKind = 0; pageDrm = false; streamHinted = false; playerBtn.visibility = View.GONE
                 showUrl(u)
                 val host = runCatching { android.net.Uri.parse(u).host?.lowercase() }.getOrNull()
                 pageHost = host
@@ -264,8 +281,10 @@ class BrowserActivity : ComponentActivity() {
                 showUrl(u); CookieManager.getInstance().flush()
                 if (u != null && !u.startsWith(START) && u.startsWith("http")) addHistory(view.title ?: u, u)
             }
-            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
-                runCatching { interceptAd(request) }.getOrNull()   // ein Fehler im Filter darf nie die Seite blockieren
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                runCatching { detectStream(request) }
+                return runCatching { interceptAd(request) }.getOrNull()   // ein Fehler im Filter darf nie die Seite blockieren
+            }
         }
         // Pop-ups/Pop-unders: nur nach echtem Klick, und nie zu Werbe-/Schadseiten; erlaubte Fenster öffnen im selben Browser
         settings.setSupportMultipleWindows(true)
@@ -629,6 +648,42 @@ class BrowserActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) { super.onSaveInstanceState(outState); web.saveState(outState) }
     override fun onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); applyVideoFps(0f) }
 
+    /** Videostream der Seite merken (HLS/DASH-Manifest bevorzugt, sonst MP4-Datei); Werbe-Server ausgenommen. */
+    private fun detectStream(r: WebResourceRequest) {
+        if (r.isForMainFrame) return
+        val u = r.url
+        if (u.scheme != "http" && u.scheme != "https") return
+        val host = u.host?.lowercase() ?: return
+        val k = de.ostlertekker.ultraiptv.core.player.WebStreams.kind(u.toString(), host)
+        if (k == 0 || k < streamKind || (k == streamKind && streamUrl != null)) return
+        if (BrowserAdBlock.isAd(u) || runCatching { adblocker.engine.value?.shouldBlock(u.toString(), host,
+                de.ostlertekker.ultraiptv.feature.web.adblock.FilterEngine.Type.MEDIA, pageHost) == true }.getOrDefault(false)) return
+        streamUrl = u.toString(); streamKind = k
+        runOnUiThread {
+            if (pageDrm) return@runOnUiThread
+            playerBtn.visibility = View.VISIBLE
+            if (!streamHinted) { streamHinted = true; toastOnce(tr("Video erkannt – „▶ Im ULTRA-Player“ oben spielt es flüssiger ab")) }
+        }
+    }
+
+    /** Erkanntes Video im eigenen Player öffnen (mit Referer/Cookie der Seite); das Seitenvideo wird angehalten. */
+    private fun openInPlayer() {
+        val s = streamUrl ?: return
+        if (pageDrm) { Toast.makeText(this, tr("Dieses Video ist kopiergeschützt und läuft nur im Browser"), Toast.LENGTH_LONG).show(); return }
+        val page = web.url ?: ""
+        val origin = runCatching { android.net.Uri.parse(page).let { "${it.scheme}://${it.host}" } }.getOrDefault("")
+        val headers = buildMap {
+            if (page.startsWith("http")) put("Referer", page)
+            if (origin.startsWith("http")) put("Origin", origin)
+            CookieManager.getInstance().getCookie(s)?.takeIf { it.isNotBlank() }?.let { put("Cookie", it) }
+        }
+        fullView?.let { web.webChromeClient?.onHideCustomView() }
+        web.evaluateJavascript("document.querySelectorAll('video').forEach(function(v){try{v.pause()}catch(e){}})", null)
+        de.ostlertekker.ultraiptv.core.player.WebStreams.pending =
+            de.ostlertekker.ultraiptv.core.player.WebStream(s, web.title?.takeIf { it.isNotBlank() } ?: tr("Video aus dem Browser"), headers)
+        openPlayer(de.ostlertekker.ultraiptv.core.model.ContentKind.MOVIE, de.ostlertekker.ultraiptv.core.player.WebStreams.PREFIX + System.currentTimeMillis())
+    }
+
     /** Meldungen des Bildraten-Skripts (aus allen Frames der Seite). */
     private inner class FpsBridge {
         @android.webkit.JavascriptInterface fun report(fps: Float) = runOnUiThread {
@@ -636,6 +691,7 @@ class BrowserActivity : ComponentActivity() {
             if (fps <= 1f) bigVideo = false
             if (fullView != null || bigVideo || fps <= 1f) applyVideoFps(fps)
         }
+        @android.webkit.JavascriptInterface fun drm() = runOnUiThread { pageDrm = true; playerBtn.visibility = View.GONE }
         @android.webkit.JavascriptInterface fun stats(json: String) = runOnUiThread {
             val o = runCatching { JSONObject(json) }.getOrNull() ?: return@runOnUiThread
             lastStats = o
