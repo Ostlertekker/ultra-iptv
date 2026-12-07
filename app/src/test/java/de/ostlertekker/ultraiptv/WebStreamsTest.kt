@@ -12,6 +12,9 @@ class WebStreamsTest {
         assertEquals(1, WebStreams.kind("https://cdn.example.org/clip.mp4#t=3", "cdn.example.org"))
         assertEquals(0, WebStreams.kind("https://cdn.example.org/seg/0001.ts", "cdn.example.org"))
         assertEquals(0, WebStreams.kind("https://cdn.example.org/player.js", "cdn.example.org"))
+        assertEquals(2, WebStreams.kind("https://cdn.example.org/v/master.m3u8/token/abc", "cdn.example.org"))
+        assertEquals(2, WebStreams.kind("https://cdn.example.org/play?id=1&format=m3u8", "cdn.example.org"))
+        assertEquals(2, WebStreams.kind("https://cdn.example.org/a.ism/manifest(format=mpd-time-cmaf)", "cdn.example.org"))
     }
     @Test fun excludedServices() {
         assertEquals(0, WebStreams.kind("https://usher.ttvnw.net/api/channel/hls/x.m3u8", "usher.ttvnw.net"))

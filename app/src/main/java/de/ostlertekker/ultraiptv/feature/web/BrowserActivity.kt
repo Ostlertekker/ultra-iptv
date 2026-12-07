@@ -88,7 +88,10 @@ class BrowserActivity : ComponentActivity() {
   // Rückfallebene zur Netzwerkerkennung: geladene Manifeste und direkte Videodateien aus der Ressourcenliste der Seite melden
   var sentSrc={};
   function streamOut(u){ if(!u||sentSrc[u]||!/^https?:/i.test(u)) return; var p=u.split('?')[0].split('#')[0].toLowerCase();
-    if(/\.(m3u8|mpd|mp4|m4v)$/.test(p)){ sentSrc[u]=1; try{UltraFps.stream(u);}catch(e){} } }
+    if(/\.(m3u8|mpd|mp4|m4v|ts|m4s)$/.test(p)||/\.m3u8|\.mpd|format=m3u8|format=mpd|manifest\(format=/i.test(u)){ sentSrc[u]=1; try{UltraFps.stream(u);}catch(e){} } }
+  // Ressourcenliste ist standardmäßig auf 250 Einträge begrenzt – auf großen Seiten kommt das Video sonst nie an
+  try{ performance.setResourceTimingBufferSize(20000); }catch(e){}
+  try{ new PerformanceObserver(function(l){ l.getEntries().forEach(function(e){ streamOut(e.name); }); }).observe({type:'resource', buffered:true}); }catch(e){}
   setInterval(function(){ try{ var es=performance.getEntriesByType('resource'); for(var i=0;i<es.length;i++) streamOut(es[i].name);
     var vs=document.querySelectorAll('video'); for(var j=0;j<vs.length;j++) streamOut(vs[j].currentSrc); }catch(e){} }, 2500);
   var RATES=[23.976,24,25,29.97,30,48,50,59.94,60], last=-1, watching=new WeakSet();
@@ -287,7 +290,7 @@ class BrowserActivity : ComponentActivity() {
                 return false
             }
             override fun onPageStarted(view: WebView, u: String?, favicon: android.graphics.Bitmap?) {
-                streamUrl = null; streamKind = 0; pageDrm = false; streamHinted = false; updatePlayerButtons()
+                streamUrl = null; streamKind = 0; pageDrm = false; streamHinted = false; lastMediaHint = null; updatePlayerButtons()
                 showUrl(u)
                 val host = runCatching { android.net.Uri.parse(u).host?.lowercase() }.getOrNull()
                 pageHost = host
@@ -674,9 +677,13 @@ class BrowserActivity : ComponentActivity() {
         offerStream(r.url)
     }
 
+    @Volatile private var lastMediaHint: String? = null
+
     private fun offerStream(u: android.net.Uri) {
         if (u.scheme != "http" && u.scheme != "https") return
         val host = u.host?.lowercase() ?: return
+        if (de.ostlertekker.ultraiptv.core.player.WebStreams.looksLikeMedia(u.toString()))
+            lastMediaHint = host + "/…" + (u.path ?: "").takeLast(40)
         val k = de.ostlertekker.ultraiptv.core.player.WebStreams.kind(u.toString(), host)
         if (k == 0 || k < streamKind || (k == streamKind && streamUrl != null)) return
         if (BrowserAdBlock.isAd(u) || runCatching { adblocker.engine.value?.shouldBlock(u.toString(), host,
@@ -792,6 +799,7 @@ class BrowserActivity : ComponentActivity() {
         lines += trf("Anzeige: {0}", mode?.let { "${it.physicalWidth}×${it.physicalHeight} @ ${"%.2f".format(it.refreshRate)} Hz" } ?: "?")
         lines += trf("Stream für ULTRA-Player: {0} · Kopierschutz: {1}",
             when (streamKind) { 2 -> "HLS/DASH"; 1 -> "MP4"; else -> tr("nicht gefunden") }, if (pageDrm) tr("ja") else tr("nein"))
+        lastMediaHint?.let { lines += trf("Letzter Videoabruf: {0}", it) }
         lines += trf("Vollbild: {0} · großes Video: {1} · Anpassung: {2}",
             if (fullView != null) tr("ja") else tr("nein"), if (bigVideo) tr("ja") else tr("nein"), if (matchFps) tr("an") else tr("aus"))
         t.text = lines.joinToString("\n")
