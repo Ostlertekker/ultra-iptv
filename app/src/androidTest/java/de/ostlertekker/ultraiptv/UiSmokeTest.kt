@@ -351,7 +351,12 @@ class UiSmokeTest {
             keys("Datenschutz blättern", *IntArray(12) { D }, pauseMs = 250); Thread.sleep(600); shot("datenschutz_2")
             keys("zurück zur Übersicht", BACK, pauseMs = 900); shot("rechtliches_zurueck")
             assertResponsive("Rechtliches")
-            keys("zur Leiste und zu den Lizenzen", L, R, *IntArray(10) { D }, U, U, U, U, pauseMs = 400)
+        }
+        // Lizenzen in einer frischen Sitzung (gleicher fester Weg, unabhängig vom Fokus nach „Zurück“)
+        openRoute(Routes.SETTINGS).use {
+            keys("Einstellungen betreten", D)
+            keys("zu Rechtliches", *IntArray(18) { D }, U, pauseMs = 450)
+            keys("zu den Lizenzen", R, *IntArray(10) { D }, U, U, U, U, pauseMs = 400)
             keys("Lizenzen öffnen", OK, pauseMs = 600); Thread.sleep(1200); shot("lizenzen_1")
             assertTrue("Lizenzseite angezeigt", device.hasObject(androidx.test.uiautomator.By.textContains("full text")) || device.hasObject(androidx.test.uiautomator.By.textContains("Volltext")))
             keys("Lizenzen blättern", *IntArray(14) { D }, pauseMs = 250); Thread.sleep(600); shot("lizenzen_2")
