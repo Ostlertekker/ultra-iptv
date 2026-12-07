@@ -731,7 +731,10 @@ class BrowserActivity : ComponentActivity() {
             if (fps <= 1f) bigVideo = false
             if (fullView != null || bigVideo || fps <= 1f) applyVideoFps(fps)
         }
-        @android.webkit.JavascriptInterface fun drm() = runOnUiThread { pageDrm = true; updatePlayerButtons() }
+        @android.webkit.JavascriptInterface fun drm() = runOnUiThread {
+            if (!pageDrm) toastOnce(tr("Dieses Video ist kopiergeschützt und läuft nur im Browser"))
+            pageDrm = true; updatePlayerButtons(); updateInfo()
+        }
         @android.webkit.JavascriptInterface fun stream(u: String) {
             val uri = runCatching { android.net.Uri.parse(u) }.getOrNull() ?: return
             offerStream(uri)
@@ -787,6 +790,8 @@ class BrowserActivity : ComponentActivity() {
             if (total > 0) lines += trf("Verworfene Bilder: {0} von {1}", dropped, total)
         }
         lines += trf("Anzeige: {0}", mode?.let { "${it.physicalWidth}×${it.physicalHeight} @ ${"%.2f".format(it.refreshRate)} Hz" } ?: "?")
+        lines += trf("Stream für ULTRA-Player: {0} · Kopierschutz: {1}",
+            when (streamKind) { 2 -> "HLS/DASH"; 1 -> "MP4"; else -> tr("nicht gefunden") }, if (pageDrm) tr("ja") else tr("nein"))
         lines += trf("Vollbild: {0} · großes Video: {1} · Anpassung: {2}",
             if (fullView != null) tr("ja") else tr("nein"), if (bigVideo) tr("ja") else tr("nein"), if (matchFps) tr("an") else tr("aus"))
         t.text = lines.joinToString("\n")

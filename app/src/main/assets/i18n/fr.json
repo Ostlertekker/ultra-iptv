@@ -1215,5 +1215,7 @@
 "Dieses Video ist kopiergeschützt und läuft nur im Browser": "Cette vidéo est protégée et ne se lit que dans le navigateur",
 "Video aus dem Browser": "Vidéo du navigateur",
 "Aus dem Browser": "Du navigateur",
-"Video nicht mehr verfügbar": "Vidéo plus disponible"
+"Video nicht mehr verfügbar": "Vidéo plus disponible",
+"Stream für ULTRA-Player: {0} · Kopierschutz: {1}": "Flux pour le lecteur ULTRA : {0} · protection : {1}",
+"nicht gefunden": "introuvable"
 }

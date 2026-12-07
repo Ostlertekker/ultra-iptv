@@ -1215,5 +1215,7 @@
 "Dieses Video ist kopiergeschützt und läuft nur im Browser": "Bu video kopya korumalı ve yalnızca tarayıcıda oynatılır",
 "Video aus dem Browser": "Tarayıcıdan video",
 "Aus dem Browser": "Tarayıcıdan",
-"Video nicht mehr verfügbar": "Video artık mevcut değil"
+"Video nicht mehr verfügbar": "Video artık mevcut değil",
+"Stream für ULTRA-Player: {0} · Kopierschutz: {1}": "ULTRA oynatıcı için akış: {0} · kopya koruması: {1}",
+"nicht gefunden": "bulunamadı"
 }
