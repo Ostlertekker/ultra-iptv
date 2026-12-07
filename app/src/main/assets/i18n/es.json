@@ -1218,5 +1218,12 @@
 "Video nicht mehr verfügbar": "El vídeo ya no está disponible",
 "Stream für ULTRA-Player: {0} · Kopierschutz: {1}": "Stream para el reproductor ULTRA: {0} · protección: {1}",
 "nicht gefunden": "no encontrado",
-"Letzter Videoabruf: {0}": "Última petición de vídeo: {0}"
+"Letzter Videoabruf: {0}": "Última petición de vídeo: {0}",
+"Anpassung in den Einstellungen aus": "Ajuste desactivado en los ajustes",
+"kein Video – Standardmodus": "sin vídeo – modo predeterminado",
+"Anzeige nicht ermittelbar": "Pantalla desconocida",
+"kein passender Modus für {0} fps": "ningún modo adecuado para {0} fps",
+"{0} Hz angefordert": "{0} Hz solicitados",
+"Mögliche Bildraten: {0}": "Frecuencias disponibles: {0}",
+"Umschaltung: {0}": "Cambio: {0}"
 }

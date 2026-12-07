@@ -1218,5 +1218,12 @@
 "Video nicht mehr verfügbar": "Wideo nie jest już dostępne",
 "Stream für ULTRA-Player: {0} · Kopierschutz: {1}": "Strumień dla odtwarzacza ULTRA: {0} · ochrona: {1}",
 "nicht gefunden": "nie znaleziono",
-"Letzter Videoabruf: {0}": "Ostatnie żądanie wideo: {0}"
+"Letzter Videoabruf: {0}": "Ostatnie żądanie wideo: {0}",
+"Anpassung in den Einstellungen aus": "Dopasowanie wyłączone w ustawieniach",
+"kein Video – Standardmodus": "brak wideo – tryb domyślny",
+"Anzeige nicht ermittelbar": "Nie można ustalić ekranu",
+"kein passender Modus für {0} fps": "brak pasującego trybu dla {0} fps",
+"{0} Hz angefordert": "zażądano {0} Hz",
+"Mögliche Bildraten: {0}": "Dostępne częstotliwości: {0}",
+"Umschaltung: {0}": "Przełączanie: {0}"
 }

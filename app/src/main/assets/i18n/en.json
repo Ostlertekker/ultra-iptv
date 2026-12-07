@@ -1218,5 +1218,12 @@
 "Video nicht mehr verfügbar": "Video no longer available",
 "Stream für ULTRA-Player: {0} · Kopierschutz: {1}": "Stream for ULTRA player: {0} · copy protection: {1}",
 "nicht gefunden": "not found",
-"Letzter Videoabruf: {0}": "Last video request: {0}"
+"Letzter Videoabruf: {0}": "Last video request: {0}",
+"Anpassung in den Einstellungen aus": "Matching turned off in settings",
+"kein Video – Standardmodus": "no video – default mode",
+"Anzeige nicht ermittelbar": "Display unknown",
+"kein passender Modus für {0} fps": "no matching mode for {0} fps",
+"{0} Hz angefordert": "{0} Hz requested",
+"Mögliche Bildraten: {0}": "Available refresh rates: {0}",
+"Umschaltung: {0}": "Switching: {0}"
 }

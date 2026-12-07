@@ -1218,5 +1218,12 @@
 "Video nicht mehr verfügbar": "Vidéo plus disponible",
 "Stream für ULTRA-Player: {0} · Kopierschutz: {1}": "Flux pour le lecteur ULTRA : {0} · protection : {1}",
 "nicht gefunden": "introuvable",
-"Letzter Videoabruf: {0}": "Dernière requête vidéo : {0}"
+"Letzter Videoabruf: {0}": "Dernière requête vidéo : {0}",
+"Anpassung in den Einstellungen aus": "Adaptation désactivée dans les paramètres",
+"kein Video – Standardmodus": "pas de vidéo – mode par défaut",
+"Anzeige nicht ermittelbar": "Affichage inconnu",
+"kein passender Modus für {0} fps": "aucun mode adapté pour {0} fps",
+"{0} Hz angefordert": "{0} Hz demandés",
+"Mögliche Bildraten: {0}": "Fréquences disponibles : {0}",
+"Umschaltung: {0}": "Basculement : {0}"
 }

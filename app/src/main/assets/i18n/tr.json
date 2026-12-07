@@ -1218,5 +1218,12 @@
 "Video nicht mehr verfügbar": "Video artık mevcut değil",
 "Stream für ULTRA-Player: {0} · Kopierschutz: {1}": "ULTRA oynatıcı için akış: {0} · kopya koruması: {1}",
 "nicht gefunden": "bulunamadı",
-"Letzter Videoabruf: {0}": "Son video isteği: {0}"
+"Letzter Videoabruf: {0}": "Son video isteği: {0}",
+"Anpassung in den Einstellungen aus": "Uyarlama ayarlarda kapalı",
+"kein Video – Standardmodus": "video yok – varsayılan mod",
+"Anzeige nicht ermittelbar": "Ekran belirlenemedi",
+"kein passender Modus für {0} fps": "{0} fps için uygun mod yok",
+"{0} Hz angefordert": "{0} Hz istendi",
+"Mögliche Bildraten: {0}": "Kullanılabilir yenileme hızları: {0}",
+"Umschaltung: {0}": "Geçiş: {0}"
 }
