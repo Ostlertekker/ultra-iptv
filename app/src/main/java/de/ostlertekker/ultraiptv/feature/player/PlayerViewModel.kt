@@ -214,6 +214,7 @@ class PlayerViewModel @Inject constructor(
 
     private suspend fun loadAndPlay(start: Long) {
         if (itemId.startsWith(JF)) { loadJellyfin(start); return }
+        if (itemId.startsWith(de.ostlertekker.ultraiptv.core.player.WebStreams.PREFIX)) { playWeb(); return }
         when (kind) {
             ContentKind.LIVE -> {
                 val ch = content.channel(itemId) ?: return fail(tr("Sender nicht gefunden"))
@@ -328,6 +329,16 @@ class PlayerViewModel @Inject constructor(
     }
 
     private fun fail(msg: String) { _ui.update { it.copy(error = msg, buffering = false) } }
+
+    /** Video aus dem Browser im eigenen Player (Hardware-Dekodierung, angepasste Bildwiederholrate). */
+    private fun playWeb() {
+        val w = de.ostlertekker.ultraiptv.core.player.WebStreams.pending ?: return fail(tr("Video nicht mehr verfügbar"))
+        logName = w.title; logCategory = tr("Browser")
+        _ui.update { it.copy(title = w.title, subtitle = tr("Aus dem Browser")) }
+        currentStreamUrl = w.url
+        engine.play(w.url, 0, settings.bufferProfile, isLive = false, headers = w.headers)
+        viewModelScope.launch { applyQuality() }
+    }
 
     private fun play(raw: String, start: Long, live: Boolean = kind == ContentKind.LIVE) {
         currentStreamUrl = raw

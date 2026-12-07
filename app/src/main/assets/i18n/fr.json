@@ -1209,5 +1209,11 @@
 "ja": "oui",
 "nein": "non",
 "an": "activé",
-"aus": "désactivé"
+"aus": "désactivé",
+"▶ Im ULTRA-Player": "▶ Dans le lecteur ULTRA",
+"Video erkannt – „▶ Im ULTRA-Player“ oben spielt es flüssiger ab": "Vidéo détectée – « ▶ Dans le lecteur ULTRA » en haut la lit plus fluidement",
+"Dieses Video ist kopiergeschützt und läuft nur im Browser": "Cette vidéo est protégée et ne se lit que dans le navigateur",
+"Video aus dem Browser": "Vidéo du navigateur",
+"Aus dem Browser": "Du navigateur",
+"Video nicht mehr verfügbar": "Vidéo plus disponible"
 }
