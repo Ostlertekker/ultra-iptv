@@ -64,6 +64,8 @@ class BrowserActivity : ComponentActivity() {
         fun open(context: Context) = context.startActivity(Intent(context, BrowserActivity::class.java))
         private const val START = "https://ultra.start/"
         private const val SEARCH = "https://duckduckgo.com/?q="
+        /** Dateiendungen von Video-/Audio-Teilstücken (HLS/DASH), die nicht gefiltert werden. */
+        private val MEDIA_SEGMENTS = setOf("ts", "m4s", "m4a", "m4v", "aac", "mp4", "cmfv", "cmfa", "webm", "mp3")
         private val DEFAULTS = listOf(
             tr("ARD Mediathek") to "https://www.ardmediathek.de/",
             "ZDF" to "https://www.zdf.de/",
@@ -102,8 +104,10 @@ class BrowserActivity : ComponentActivity() {
         column.addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (52 * dp).toInt()))
         column.addView(web, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         root.addView(column, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-        cursor = CursorView(this).apply { setLayerType(View.LAYER_TYPE_HARDWARE, null) }
-        root.addView(cursor, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        // Zeiger als kleine Ansicht, die nur verschoben wird: eine bildschirmfüllende Ebene über dem Webinhalt
+        // zwingt das System, jedes Videobild zusätzlich zusammenzusetzen (Ruckeln bei Videos)
+        cursor = CursorView(this)
+        root.addView(cursor, FrameLayout.LayoutParams(cursor.sizePx, cursor.sizePx))
         setContentView(root)
         root.post { cursor.x0 = root.width / 2f; cursor.y0 = root.height / 2f; cursor.invalidate() }
 
@@ -176,8 +180,8 @@ class BrowserActivity : ComponentActivity() {
         settings.textZoom = prefs.getInt("zoom", 100)
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
-        // Leistung: Seitenbereiche außerhalb des Bildes vorab zeichnen (flüssigeres Scrollen), Renderer mit hoher Priorität
-        settings.offscreenPreRaster = true
+        // Leistung: kein Vorab-Zeichnen unsichtbarer Bereiche (bremst Videos auf schwächeren Geräten), Renderer mit hoher Priorität
+        settings.offscreenPreRaster = false
         if (android.os.Build.VERSION.SDK_INT >= 26) setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)
         // Desktop-ähnliche Ansicht wie auf großen Bildschirmen (viele Seiten zeigen sonst die Handy-Version)
         settings.userAgentString = settings.userAgentString.replace("; wv", "").replace("Mobile ", "")
@@ -242,6 +246,7 @@ class BrowserActivity : ComponentActivity() {
                 fullView = view; fullCallback = callback
                 root.addView(view, root.indexOfChild(cursor), FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
                 bar.visibility = View.GONE
+                cursor.visibility = View.GONE   // erscheint wieder bei der nächsten Pfeiltaste
             }
             override fun onHideCustomView() {
                 fullView?.let { root.removeView(it) }
@@ -354,6 +359,9 @@ class BrowserActivity : ComponentActivity() {
         val scheme = u.scheme ?: return null
         if (scheme != "http" && scheme != "https") return null
         val host = u.host?.lowercase() ?: return null
+        // Video-/Audio-Teilstücke laufen ungefiltert durch: das hält die Wiedergabe flüssig, Werbung wird schon an den Werbe-Servern gesperrt
+        val ext = (u.lastPathSegment ?: "").substringAfterLast('.', "").lowercase()
+        if (ext in MEDIA_SEGMENTS && !BrowserAdBlock.isAd(u)) return null
         val url = u.toString()
         val e = adblocker.engine.value
         val blocked = if (e != null) e.shouldBlock(url, host, typeOf(request, url), pageHost) else BrowserAdBlock.isAd(u)
@@ -490,6 +498,7 @@ class BrowserActivity : ComponentActivity() {
         // Schneller Zeiger: zügiger Start, beschleunigt beim Halten deutlich
         val step = (12 + repeat * 6).coerceAtMost(80) * dp / 2f
         val w = root.width.toFloat(); val h = root.height.toFloat(); val edge = 8 * dp
+        cursor.visibility = View.VISIBLE
         when (code) {
             KeyEvent.KEYCODE_DPAD_LEFT -> if (cursor.x0 <= edge) scroll(0, -step.toInt() * 3) else cursor.x0 = (cursor.x0 - step).coerceAtLeast(0f)
             KeyEvent.KEYCODE_DPAD_RIGHT -> if (cursor.x0 >= w - edge) scroll(0, step.toInt() * 3) else cursor.x0 = (cursor.x0 + step).coerceAtMost(w - 1)
@@ -570,8 +579,13 @@ class BrowserActivity : ComponentActivity() {
 
     /** Mauszeiger (Pfeil mit Schatten). */
     private class CursorView(context: Context) : View(context) {
-        var x0 = 0f; var y0 = 0f
         private val d = context.resources.displayMetrics.density
+        val sizePx = (34 * d).toInt()
+        /** Spitze des Zeigers in Bildschirmkoordinaten; bewegt die Ansicht selbst. */
+        var x0 = 0f
+            set(v) { field = v; translationX = v; visibility = VISIBLE }
+        var y0 = 0f
+            set(v) { field = v; translationY = v; visibility = VISIBLE }
         private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; style = Paint.Style.FILL }
         private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.BLACK; style = Paint.Style.STROKE; strokeWidth = 1.5f * d }
         private val shadow = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(90, 0, 0, 0); style = Paint.Style.FILL }
@@ -579,6 +593,7 @@ class BrowserActivity : ComponentActivity() {
         override fun onDraw(c: Canvas) {
             val s = d * 1.3f
             path.reset()
+            val x0 = 1f; val y0 = 1f   // Zeichnung relativ zur kleinen Ansicht
             path.moveTo(x0, y0); path.lineTo(x0, y0 + 18 * s); path.lineTo(x0 + 4.5f * s, y0 + 14 * s)
             path.lineTo(x0 + 8 * s, y0 + 21 * s); path.lineTo(x0 + 11 * s, y0 + 19.5f * s); path.lineTo(x0 + 7.5f * s, y0 + 12.8f * s)
             path.lineTo(x0 + 13 * s, y0 + 12.8f * s); path.close()

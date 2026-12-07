@@ -607,37 +607,8 @@ private fun SpeedPane(vm: NetworkToolsViewModel) {
     val upC = countUp(s.upMbps)
     val inDown = s.downMbps == null && s.phase == tr("Download wird gemessen …")
     val inUp = s.upMbps == null && s.phase == tr("Upload wird gemessen …")
+    // Bedienung oben (Fokus bleibt dort), Ergebnisse darunter; Ergebnisblock fokussierbar, damit ▲/▼ den ganzen Bereich erreicht
     Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(bottom = 40.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Stat(tr("Ping"), fmt(pingC, 0), "ms", Modifier.width(200.dp))
-            Stat("Download", fmt(if (inDown) s.live else downC), "Mbit/s", Modifier.width(260.dp))
-            Stat("Upload", fmt(if (inUp) s.live else upC), "Mbit/s", Modifier.width(260.dp))
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
-            val gaugeVal = when { inDown || inUp -> s.live ?: 0.0; s.running -> 0.0; else -> s.upMbps?.let { s.downMbps } ?: s.downMbps ?: 0.0 }
-            SpeedGauge(gaugeVal, when { inDown -> tr("Download"); inUp -> tr("Upload"); s.downMbps != null -> tr("Download"); else -> "Mbit/s" })
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                PhaseSteps(s)
-                if (s.samples.size >= 2 || inDown || inUp) Sparkline(s.samples)
-                val sub = listOfNotNull(s.phase.ifBlank { null }, s.jitterMs?.let { trf("Jitter {0} ms", (fmt(it, 0))) }, s.server?.let { trf("Messserver: {0}", it) }).joinToString(" · ")
-                if (sub.isNotBlank()) Text(sub, color = p.textDim, fontSize = 14.sp)
-            }
-        }
-        // (5) Bewertung gleitet mit farbigem Rand ein
-        AnimatedVisibility(visible = s.downMbps != null,
-            enter = if (ok) fadeIn(tween(350)) + slideInVertically(tween(350)) { it / 2 } else EnterTransition.None,
-            exit = if (ok) fadeOut(tween(200)) else ExitTransition.None) {
-            val d = s.downMbps ?: 0.0
-            Text(streamRating(d), color = p.text, fontSize = 19.sp, fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(top = 10.dp).clip(RoundedCornerShape(12.dp))
-                    .border(2.dp, ratingColor(d), RoundedCornerShape(12.dp))
-                    .background(ratingColor(d).copy(alpha = 0.12f)).padding(horizontal = 16.dp, vertical = 8.dp))
-        }
-        s.error?.let { Text("⚠ $it", color = Color(0xFFFF8A80), fontSize = 15.sp, modifier = Modifier.padding(top = 8.dp)) }
-        Spacer(Modifier.height(14.dp))
-        s.providerMbps?.let { Text("Durchsatz eines Anbieter-Streams: ${fmt(it)} Mbit/s (die Stream-Bitrate begrenzt den Wert)", color = p.text, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp)) }
-        s.providerNote?.let { Text(it, color = p.textDim, fontSize = 14.sp, modifier = Modifier.padding(bottom = 8.dp)) }
         val consent by vm.mlabConsent.collectAsStateWithLifecycle()
         var pending by remember { mutableStateOf<Boolean?>(null) }
         if (pending != null && !consent) {
@@ -658,10 +629,43 @@ private fun SpeedPane(vm: NetworkToolsViewModel) {
             TvButton(if (s.running) tr("Test läuft …") else if (s.downMbps != null) tr("Erneut testen") else tr("Test starten"),
                 onClick = { start(false) }, primary = true)
             TvButton(tr("Mit Anbieter-Stream"), onClick = { start(true) })
+            if (consent && !s.running) TvButton(tr("Zustimmung zu M-Lab widerrufen"), onClick = { vm.setMlabConsent(false) })
         }
         Text(tr("Messserver: Measurement Lab (M-Lab), nächstgelegener Server, je ca. 10 Sekunden Download und Upload über eine Verbindung. „Mit Anbieter-Stream“ misst zusätzlich 5 Sekunden einen Sender deines Anbieters."),
             color = p.textDim.copy(alpha = 0.8f), fontSize = 12.sp, modifier = Modifier.padding(top = 10.dp))
-        if (consent) TvButton(tr("Zustimmung zu M-Lab widerrufen"), onClick = { vm.setMlabConsent(false) }, modifier = Modifier.padding(top = 8.dp))
+        Spacer(Modifier.height(14.dp))
+        Column(Modifier.fillMaxWidth().tvFocusable(RoundedCornerShape(12.dp), {}, scaleOnFocus = false).padding(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Stat(tr("Ping"), fmt(pingC, 0), "ms", Modifier.width(200.dp))
+                Stat("Download", fmt(if (inDown) s.live else downC), "Mbit/s", Modifier.width(260.dp))
+                Stat("Upload", fmt(if (inUp) s.live else upC), "Mbit/s", Modifier.width(260.dp))
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
+                val gaugeVal = when { inDown || inUp -> s.live ?: 0.0; s.running -> 0.0; else -> s.upMbps?.let { s.downMbps } ?: s.downMbps ?: 0.0 }
+                SpeedGauge(gaugeVal, when { inDown -> tr("Download"); inUp -> tr("Upload"); s.downMbps != null -> tr("Download"); else -> "Mbit/s" })
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    PhaseSteps(s)
+                    if (s.samples.size >= 2 || inDown || inUp) Sparkline(s.samples)
+                    val sub = listOfNotNull(s.phase.ifBlank { null }, s.jitterMs?.let { trf("Jitter {0} ms", (fmt(it, 0))) }, s.server?.let { trf("Messserver: {0}", it) }).joinToString(" · ")
+                    if (sub.isNotBlank()) Text(sub, color = p.textDim, fontSize = 14.sp)
+                }
+            }
+            // (5) Bewertung gleitet mit farbigem Rand ein
+            AnimatedVisibility(visible = s.downMbps != null,
+                enter = if (ok) fadeIn(tween(350)) + slideInVertically(tween(350)) { it / 2 } else EnterTransition.None,
+                exit = if (ok) fadeOut(tween(200)) else ExitTransition.None) {
+                val d = s.downMbps ?: 0.0
+                Text(streamRating(d), color = p.text, fontSize = 19.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 10.dp).clip(RoundedCornerShape(12.dp))
+                        .border(2.dp, ratingColor(d), RoundedCornerShape(12.dp))
+                        .background(ratingColor(d).copy(alpha = 0.12f)).padding(horizontal = 16.dp, vertical = 8.dp))
+            }
+            s.error?.let { Text("⚠ $it", color = Color(0xFFFF8A80), fontSize = 15.sp, modifier = Modifier.padding(top = 8.dp)) }
+            Spacer(Modifier.height(14.dp))
+            s.providerMbps?.let { Text("Durchsatz eines Anbieter-Streams: ${fmt(it)} Mbit/s (die Stream-Bitrate begrenzt den Wert)", color = p.text, fontSize = 15.sp, modifier = Modifier.padding(bottom = 8.dp)) }
+            s.providerNote?.let { Text(it, color = p.textDim, fontSize = 14.sp, modifier = Modifier.padding(bottom = 8.dp)) }
+        }
     }
 }
 
