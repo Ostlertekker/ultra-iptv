@@ -1,0 +1,43 @@
+## Open-Source-Lizenzen
+
+ULTRA IPTV verwendet die folgenden Programmbibliotheken, Schriften und Daten anderer Urheber. Wir danken allen Beteiligten. Die vollständigen Lizenztexte lassen sich unten auf dieser Seite einzeln anzeigen.
+
+## Apache License 2.0
+
+AndroidX (Core, Activity, Lifecycle, Navigation, Compose UI/Foundation/Animation/Material 3, Material Icons, Room, DataStore, WorkManager, Security Crypto, WebKit, ProfileInstaller, Hilt Navigation, Annotation) – Copyright The Android Open Source Project
+
+AndroidX Media3 (ExoPlayer, HLS, DASH, UI, Session, Decoder, decoder_ffmpeg) – Copyright The Android Open Source Project
+
+Dagger / Hilt – Copyright The Dagger Authors
+
+Google Tink (über Security Crypto) – Copyright Google LLC
+
+Kotlin Standardbibliothek, kotlinx.coroutines, kotlinx.serialization – Copyright JetBrains s.r.o. and Kotlin Programming Language contributors
+
+OkHttp und Okio – Copyright Square, Inc.
+
+Coil – Copyright Coil Contributors
+
+Die Apache License 2.0 erlaubt die Nutzung auch in kommerzieller Software. Änderungen an diesen Bibliotheken wurden nicht vorgenommen; die in der App enthaltene Anbindung an FFmpeg (decoder_ffmpeg) entspricht dem Quellcode im öffentlichen Projektarchiv.
+
+## GNU Lesser General Public License 2.1 – FFmpeg
+
+FFmpeg (ffmpeg.org), nur Audio-Decoder, ohne GPL- und „nonfree“-Bausteine. Die App enthält FFmpeg als eigene Bibliothek (libffmpegJNI.so), die gegen eine selbst gebaute Version ausgetauscht werden kann. Der vollständige Quellcode der eingebauten Version sowie das verwendete Bauskript liegen jeder Version bei: github.com/Ostlertekker/ultra-iptv/releases (Datei FFmpeg-source-….tar.xz).
+
+## SIL Open Font License 1.1 – Schriften
+
+Die mitgelieferten Schriften (Audiowide, Bebas Neue, Comfortaa, Exo 2, Inter, Lexend, Manrope, Montserrat, Nunito, Orbitron, Oswald, Playfair Display, Poppins, Press Start 2P, Rajdhani, Righteous, Russo One, Space Grotesk, Teko, Titillium Web) stehen unter der SIL Open Font License 1.1. Die Urheberangaben der einzelnen Schriften stehen in der Liste „Schriften – Urheber“ unten.
+
+## Filterlisten des Browser-Werbeblockers
+
+EasyList, EasyPrivacy und EasyList Germany – Copyright The EasyList authors (easylist.to). Lizenz: Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 3.0 Unported (CC BY-SA 3.0, creativecommons.org/licenses/by-sa/3.0/) oder wahlweise GNU GPL 3. Die Listen werden unverändert mitgeliefert und von der App aus den Originalquellen aktualisiert; die App wandelt sie nur intern in ein schnelleres Suchformat um.
+
+URLhaus-Filter (Schutz vor Schadsoftware-Seiten) – malware-filter (gitlab.com/malware-filter), Daten von URLhaus (urlhaus.abuse.ch). Lizenz: CC0 1.0 (gemeinfrei). Dieses Projekt wird nicht von abuse.ch unterstützt.
+
+## Daten
+
+Radiosender-Verzeichnis: Radio Browser (radio-browser.info). Die Daten sind gemeinfrei. Die Radiostreams, Sendernamen und Logos gehören den jeweiligen Sendern.
+
+## Marken
+
+Genannte Formate und Dienste (z. B. Dolby, DTS, Jellyfin, Seerr, YouTube) sind Marken ihrer jeweiligen Inhaber. Ihre Nennung dient nur der Beschreibung von Funktionen und bedeutet keine Partnerschaft.

@@ -336,17 +336,36 @@ class UiSmokeTest {
         finish()
     }
 
+    @Test fun f_legal() {
+        // Rechtliches: Datenschutzerklärung und Lizenzen öffnen und durchblättern
+        openRoute(Routes.SETTINGS).use {
+            keys("Einstellungen betreten", D)
+            keys("zu Rechtliches", *IntArray(12) { D }, pauseMs = 450)
+            Thread.sleep(800); shot("rechtliches")
+            keys("Datenschutz öffnen", R, OK, pauseMs = 600); Thread.sleep(1200); shot("datenschutz_1")
+            assertTrue("Datenschutzerklärung angezeigt", device.hasObject(androidx.test.uiautomator.By.textContains("OSTLERTEKKER & HORSTYHAZE")))
+            keys("Datenschutz blättern", *IntArray(12) { D }, pauseMs = 250); Thread.sleep(600); shot("datenschutz_2")
+            keys("zurück zur Übersicht", BACK, pauseMs = 800); shot("rechtliches_zurueck")
+            assertResponsive("Rechtliches")
+            keys("Lizenzen öffnen", D, OK, pauseMs = 600); Thread.sleep(1200); shot("lizenzen_1")
+            assertTrue("Lizenzseite angezeigt", device.hasObject(androidx.test.uiautomator.By.textContains("Apache License 2.0")))
+            keys("Lizenzen blättern", *IntArray(14) { D }, pauseMs = 250); Thread.sleep(600); shot("lizenzen_2")
+            keys("zurück", BACK, pauseMs = 800)
+        }
+        finish()
+    }
+
     @Test fun f_settingsAndIntro() {
         // Einstellungen: jede Sektion einmal rendern
         openRoute(Routes.SETTINGS).use {
             keys("Einstellungen betreten", D)
             Thread.sleep(800); shot("einstellungen_00")
             // Jede Kategorie der linken Leiste einmal anzeigen und fotografieren
-            for (i in 1 until 13) {
+            for (i in 1 until 14) {
                 keys("Kategorie $i", D, pauseMs = 700)
                 shot("einstellungen_%02d".format(i))
             }
-            keys("Kategorien zurück", *IntArray(13) { U }, pauseMs = 120)
+            keys("Kategorien zurück", *IntArray(14) { U }, pauseMs = 120)
         }
         // Volles Intro mit explodierendem Planeten
         runBlocking { hooks.settings().set(Keys.INTRO, true); hooks.settings().set(Keys.INTRO_PLAYED, false) }

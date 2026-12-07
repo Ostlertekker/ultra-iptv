@@ -1,0 +1,55 @@
+## Datenschutzerklärung
+
+Stand: Dezember 2026
+
+ULTRA IPTV ist ein Abspieler für Inhalte, die du selbst einträgst. Die App hat kein Benutzerkonto bei uns, keine Werbung, keine Analyse- oder Tracking-Werkzeuge und sendet keine Nutzungsdaten an uns. Wir betreiben keinen eigenen Server, der deine Daten empfängt.
+
+## Verantwortlich
+
+OSTLERTEKKER & HORSTYHAZE. Name und Anschrift stehen im Impressum. Kontakt für Fragen zum Datenschutz: über den Support-Discord (siehe „Über & Fehler“) oder die im Impressum genannte Adresse.
+
+## Was nur auf deinem Gerät gespeichert wird
+
+Zugangsdaten zu deinem IPTV-Anbieter, zu Jellyfin und zu Seerr – verschlüsselt im geschützten Speicher von Android. Nur wenn der Schlüsselspeicher eines Geräts nicht funktioniert, liegen sie ohne diese zusätzliche Verschlüsselung im privaten Speicher der App, auf den andere Apps keinen Zugriff haben.
+
+Senderlisten, Film- und Seriendaten, TV-Programm, Favoriten, Wiedergabefortschritt, zuletzt gesehene Sender, Profile, Kindersicherung, Erinnerungen, Einstellungen, Browser-Lesezeichen und -Verlauf.
+
+Fehlerberichte bei Abstürzen und Hängern. Sie bleiben auf dem Gerät, werden nicht verschickt und vor dem Speichern von Zugangsdaten befreit. Du siehst sie unter „Über & Fehler“.
+
+Datensicherungen entstehen nur, wenn du sie selbst anlegst. Wenn du dabei „mit Zugangsdaten“ wählst, enthält die Datei auch deine Zugangsdaten – bewahre sie entsprechend sicher auf.
+
+Löschen kannst du alles, indem du in den Android-Einstellungen die App-Daten löschst oder die App deinstallierst.
+
+## Verbindungen zu Diensten, die du selbst einträgst
+
+IPTV-Anbieter und TV-Programm (EPG): Die App ruft Senderlisten, Streams und Programmdaten von den Adressen ab, die du eingetragen hast. Dabei erhält der Anbieter deine IP-Adresse, deine Zugangsdaten und welche Inhalte du abrufst. Dafür gelten die Datenschutzbestimmungen deines Anbieters.
+
+Senderlogos und Bilder werden von den Adressen geladen, die in deiner Playlist bzw. bei deinem Anbieter hinterlegt sind.
+
+Jellyfin und Seerr: Die App verbindet sich mit deinen eigenen Servern. Jellyfin erhält dabei auch die üblichen Wiedergabemeldungen (Start, Fortschritt, Ende), damit „Weiterschauen“ funktioniert. Seerr erhält deine Anfragen und wird regelmäßig nach dem Stand deiner Anfragen gefragt. Filmbilder kommen über den Bildspeicher deines Seerr-Servers.
+
+## Verbindungen zu weiteren Diensten
+
+Radio: Senderliste und Suche über Radio Browser (radio-browser.info). Beim Abspielen eines Senders meldet die App den Aufruf an Radio Browser (Zähler für beliebte Sender); der Stream selbst kommt vom jeweiligen Radiosender. Beide erhalten deine IP-Adresse.
+
+Trailer: Trailer werden im offiziellen eingebetteten YouTube-Player abgespielt. Dabei erhält YouTube (Google Ireland Limited) deine IP-Adresse, Geräteinformationen und kann Cookies setzen. Es gelten die Datenschutzbestimmungen von Google (policies.google.com/privacy). Der Player wird erst geladen, wenn du „Trailer“ wählst.
+
+Speedtest: Erst nach deiner ausdrücklichen Zustimmung misst die App über die Server von Measurement Lab (M-Lab, measurementlab.net). M-Lab veröffentlicht jedes Messergebnis zusammen mit deiner öffentlichen IP-Adresse als offene Forschungsdaten (measurementlab.net/privacy). Die Zustimmung kannst du im Speedtest jederzeit widerrufen.
+
+Browser: Der eingebaute Browser lädt die Seiten, die du aufrufst; dafür gelten deren Datenschutzbestimmungen. Die Suche auf der Startseite läuft über DuckDuckGo. Symbole der Lesezeichen werden direkt von der jeweiligen Seite geladen. Die Filterlisten des Werbeblockers werden von easylist.to und malware-filter (GitLab, GitHub, jsDelivr) aktualisiert.
+
+App- und System-Updates: Die App fragt regelmäßig bei GitHub (github.com) nach neuen Versionen und Programmdaten-Korrekturen. GitHub erhält dabei deine IP-Adresse (docs.github.com/site-policy/privacy-policies).
+
+Spracheingabe: Wenn du die Spracheingabe nutzt, wird deine Sprache vom Spracherkennungsdienst deines Geräts verarbeitet (z. B. Google oder Amazon), nicht von uns.
+
+Kopplung im Heimnetz: Die Übertragung von Einstellungen zwischen Geräten läuft nur in deinem lokalen Netz und ist mit einem Kopplungscode geschützt. Es werden keine Daten ins Internet gesendet.
+
+## Rechtsgrundlagen
+
+Die Verarbeitung dient dazu, die Funktionen bereitzustellen, die du in der App nutzt (Art. 6 Abs. 1 lit. b DSGVO). Der Speedtest über M-Lab beruht auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Es findet keine Profilbildung und keine automatisierte Entscheidungsfindung statt.
+
+## Deine Rechte
+
+Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine Einwilligung jederzeit zu widerrufen. Da die Daten fast ausschließlich auf deinem Gerät liegen, kannst du die meisten Rechte direkt in der App bzw. durch Löschen der App-Daten ausüben. Für Daten bei den oben genannten Diensten wende dich bitte an den jeweiligen Anbieter.
+
+Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, zum Beispiel bei der Behörde deines Wohnorts.

@@ -1186,5 +1186,16 @@
 "anzeigen": "göster",
 "M-Lab: kein Messserver verfügbar": "M-Lab: kullanılabilir test sunucusu yok",
 "Sendergruppen": "Kanal grupları",
-"{0} Sender": "{0} kanal"
+"{0} Sender": "{0} kanal",
+"Rechtliches": "Yasal",
+"Datenschutzerklärung": "Gizlilik politikası",
+"Welche Daten wohin gehen": "Hangi veri nereye gidiyor",
+"Open-Source-Lizenzen": "Açık kaynak lisansları",
+"Bibliotheken, Schriften, Filterlisten, Daten": "Kütüphaneler, yazı tipleri, filtre listeleri, veriler",
+"Lizenztexte": "Lisans metinleri",
+"Schriften – Urheber": "Yazı tipleri – yazarlar",
+"Impressum": "Künye",
+"Wird ergänzt.": "Yakında eklenecek.",
+"← Zurück zur Übersicht": "← Genel bakışa dön",
+"Volltext anzeigen": "Tam metni göster"
 }

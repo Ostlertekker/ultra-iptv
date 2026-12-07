@@ -1186,5 +1186,16 @@
 "anzeigen": "pokaż",
 "M-Lab: kein Messserver verfügbar": "M-Lab: brak dostępnego serwera",
 "Sendergruppen": "Grupy kanałów",
-"{0} Sender": "{0} kanałów"
+"{0} Sender": "{0} kanałów",
+"Rechtliches": "Informacje prawne",
+"Datenschutzerklärung": "Polityka prywatności",
+"Welche Daten wohin gehen": "Jakie dane trafiają dokąd",
+"Open-Source-Lizenzen": "Licencje open source",
+"Bibliotheken, Schriften, Filterlisten, Daten": "Biblioteki, czcionki, listy filtrów, dane",
+"Lizenztexte": "Teksty licencji",
+"Schriften – Urheber": "Czcionki – autorzy",
+"Impressum": "Nota prawna",
+"Wird ergänzt.": "Wkrótce.",
+"← Zurück zur Übersicht": "← Powrót do przeglądu",
+"Volltext anzeigen": "Pokaż pełny tekst"
 }

@@ -1186,5 +1186,16 @@
 "anzeigen": "show",
 "M-Lab: kein Messserver verfügbar": "M-Lab: no test server available",
 "Sendergruppen": "Channel groups",
-"{0} Sender": "{0} channels"
+"{0} Sender": "{0} channels",
+"Rechtliches": "Legal",
+"Datenschutzerklärung": "Privacy policy",
+"Welche Daten wohin gehen": "Which data goes where",
+"Open-Source-Lizenzen": "Open source licenses",
+"Bibliotheken, Schriften, Filterlisten, Daten": "Libraries, fonts, filter lists, data",
+"Lizenztexte": "License texts",
+"Schriften – Urheber": "Fonts – authors",
+"Impressum": "Legal notice",
+"Wird ergänzt.": "Coming soon.",
+"← Zurück zur Übersicht": "← Back to overview",
+"Volltext anzeigen": "Show full text"
 }

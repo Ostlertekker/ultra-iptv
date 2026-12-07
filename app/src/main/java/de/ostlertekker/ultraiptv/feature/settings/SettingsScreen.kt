@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Lock
@@ -118,6 +119,7 @@ enum class SettingsCategory(val label: String, val icon: androidx.compose.ui.gra
     BACKUP(tr("Datensicherung"), Icons.Default.Done),
     GENERAL(tr("Allgemein"), Icons.Default.Settings),
     UPDATES(tr("App-Updates"), Icons.Default.Refresh),
+    LEGAL(tr("Rechtliches"), Icons.Default.CheckCircle),
     ABOUT(tr("Über & Fehler"), Icons.Default.Info),
 }
 
@@ -172,6 +174,11 @@ fun SettingsScreen(nav: NavController, vm: SettingsViewModel = hiltViewModel(), 
     // rememberSaveable: Kommt man aus einer Aktion zurück (z. B. Update-Installation), bleibt der gewählte Reiter erhalten
     var category by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(SettingsCategory.PLAYLISTS) }
     var errorsOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    // Rechtliches: geöffnetes Dokument (null = Übersicht); Zurück schließt erst das Dokument
+    var legalDoc by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    androidx.activity.compose.BackHandler(enabled = legalDoc != null && category == SettingsCategory.LEGAL) { legalDoc = null }
+    val legalCtx = androidx.compose.ui.platform.LocalContext.current
+    val legalParas = remember(legalDoc) { legalDoc?.let { LegalDocs.paragraphs(legalCtx, it) }.orEmpty() }
     val railFocus = remember { SettingsCategory.entries.associateWith { androidx.compose.ui.focus.FocusRequester() } }
     val railScope = androidx.compose.runtime.rememberCoroutineScope()
     androidx.activity.compose.BackHandler(enabled = errorsOpen) { errorsOpen = false }
@@ -229,6 +236,7 @@ fun SettingsScreen(nav: NavController, vm: SettingsViewModel = hiltViewModel(), 
                 SettingsCategory.BACKUP -> backupSection(x)
                 SettingsCategory.GENERAL -> generalPage(vm, s)
                 SettingsCategory.UPDATES -> updatesSection(x, s, vm)
+                SettingsCategory.LEGAL -> legalPage(legalDoc, legalParas) { legalDoc = it }
                 SettingsCategory.ABOUT -> {
                     aboutSection(vm)
                     item { SHeader(tr("Tondecoder")) }
@@ -715,5 +723,61 @@ private fun androidx.compose.foundation.layout.RowScope.ErrorLogView(vm: Setting
             Spacer(Modifier.height(10.dp))
             SRow(tr("Protokoll löschen"), tr("Löscht Absturz- und Hänger-Berichte")) { de.ostlertekker.ultraiptv.core.diagnostics.StabilityGuard.clear(context); version++ }
         }
+    }
+}
+
+
+// ------------------------------------------------------------ Rechtliches (Datenschutz, Lizenzen)
+
+/** Rechtstexte aus assets/legal und assets/licenses; Deutsch oder (alle anderen Sprachen) Englisch. */
+internal object LegalDocs {
+    fun paragraphs(ctx: android.content.Context, id: String): List<String> = runCatching {
+        val de = de.ostlertekker.ultraiptv.core.i18n.I18n.lang == "de"
+        fun asset(path: String) = ctx.assets.open(path).bufferedReader().use { it.readText() }
+        val text = when (id) {
+            "privacy" -> asset(if (de) "legal/privacy_de.txt" else "legal/privacy_en.txt")
+            "licenses" -> asset(if (de) "legal/licenses_de.txt" else "legal/licenses_en.txt")
+            "apache" -> asset("licenses/Apache-2.0.txt")
+            "lgpl" -> asset("licenses/LGPL-2.1_FFmpeg.txt")
+            // Volltext der OFL (in jeder Schriftdatei gleich, hinter den Urheberzeilen)
+            "ofl" -> asset("licenses/OFL_inter.txt").substringAfter("\n\n")
+            "fonts" -> ctx.assets.list("licenses").orEmpty().filter { it.startsWith("OFL_") }.sorted()
+                .joinToString("\n\n") { f -> asset("licenses/$f").lineSequence().first().trim() }
+            else -> ""
+        }
+        text.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() }
+    }.getOrDefault(emptyList())
+}
+
+private fun LazyListScope.legalPage(doc: String?, paras: List<String>, open: (String?) -> Unit) {
+    if (doc == null) {
+        item { SRow(tr("Datenschutzerklärung"), tr("Welche Daten wohin gehen")) { open("privacy") } }
+        item { SRow(tr("Open-Source-Lizenzen"), tr("Bibliotheken, Schriften, Filterlisten, Daten")) { open("licenses") } }
+        item { SHeader(tr("Lizenztexte")) }
+        item { SRow("Apache License 2.0") { open("apache") } }
+        item { SRow("GNU LGPL 2.1 (FFmpeg)") { open("lgpl") } }
+        item { SRow("SIL Open Font License 1.1") { open("ofl") } }
+        item { SRow(tr("Schriften – Urheber")) { open("fonts") } }
+        item { SHeader(tr("Impressum")) }
+        item { SInfo(tr("Impressum"), tr("Wird ergänzt.")) }
+        return
+    }
+    item { SRow(tr("← Zurück zur Übersicht")) { open(null) } }
+    if (doc == "licenses") item {
+        Column {
+            SRow("Apache License 2.0", tr("Volltext anzeigen")) { open("apache") }
+            SRow("GNU LGPL 2.1 (FFmpeg)", tr("Volltext anzeigen")) { open("lgpl") }
+            SRow("SIL Open Font License 1.1", tr("Volltext anzeigen")) { open("ofl") }
+            SRow(tr("Schriften – Urheber"), tr("anzeigen")) { open("fonts") }
+        }
+    }
+    // Absatzweise fokussierbar, damit sich lange Texte mit der Fernbedienung durchblättern lassen
+    items(paras.size) { i ->
+        val t = paras[i]
+        val p = LocalUltraTheme.current.palette
+        val head = t.startsWith("## ")
+        Text(if (head) t.removePrefix("## ") else t, color = if (head) p.text else p.textDim,
+            fontSize = if (head) 17.sp else 13.sp, fontWeight = if (head) FontWeight.Bold else FontWeight.Normal,
+            modifier = Modifier.fillMaxWidth().focusable().padding(horizontal = 14.dp, vertical = if (head) 8.dp else 4.dp))
     }
 }

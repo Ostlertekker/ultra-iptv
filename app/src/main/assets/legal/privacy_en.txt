@@ -1,0 +1,55 @@
+## Privacy policy
+
+Last updated: December 2026
+
+ULTRA IPTV is a player for content you add yourself. The app has no user account with us, no advertising, no analytics or tracking tools and sends no usage data to us. We do not run a server of our own that receives your data.
+
+## Controller
+
+OSTLERTEKKER & HORSTYHAZE. Name and address are given in the legal notice (Impressum). Contact for privacy questions: via the support Discord (see "About & errors") or the address given in the legal notice.
+
+## What is stored only on your device
+
+Login details for your IPTV provider, Jellyfin and Seerr – encrypted in Android's protected storage. Only if a device's key store does not work are they kept without this extra encryption in the app's private storage, which other apps cannot access.
+
+Channel lists, movie and series data, TV guide, favorites, playback progress, recently watched channels, profiles, parental controls, reminders, settings, browser bookmarks and history.
+
+Error reports for crashes and freezes. They stay on the device, are not sent anywhere and have login details removed before they are saved. You can view them under "About & errors".
+
+Backups are only created when you create them yourself. If you choose "with login details", the file also contains your login details – keep it safe.
+
+You can delete everything by clearing the app data in Android settings or by uninstalling the app.
+
+## Connections to services you add yourself
+
+IPTV provider and TV guide (EPG): The app loads channel lists, streams and guide data from the addresses you entered. The provider receives your IP address, your login details and which content you request. Your provider's privacy policy applies.
+
+Channel logos and images are loaded from the addresses stored in your playlist or by your provider.
+
+Jellyfin and Seerr: The app connects to your own servers. Jellyfin also receives the usual playback reports (start, progress, end) so that "continue watching" works. Seerr receives your requests and is checked regularly for their status. Movie images come from your Seerr server's image cache.
+
+## Connections to other services
+
+Radio: Station list and search via Radio Browser (radio-browser.info). When you play a station, the app reports the play to Radio Browser (counter for popular stations); the stream itself comes from the radio station. Both receive your IP address.
+
+Trailers: Trailers play in the official embedded YouTube player. YouTube (Google Ireland Limited) receives your IP address and device information and may set cookies. Google's privacy policy applies (policies.google.com/privacy). The player is only loaded when you select "Trailer".
+
+Speed test: Only after your explicit consent does the app measure via the servers of Measurement Lab (M-Lab, measurementlab.net). M-Lab publishes every result together with your public IP address as open research data (measurementlab.net/privacy). You can withdraw your consent in the speed test at any time.
+
+Browser: The built-in browser loads the pages you open; their privacy policies apply. Search on the start page uses DuckDuckGo. Bookmark icons are loaded directly from the respective site. The ad blocker's filter lists are updated from easylist.to and malware-filter (GitLab, GitHub, jsDelivr).
+
+App and system updates: The app regularly checks GitHub (github.com) for new versions and guide data corrections. GitHub receives your IP address (docs.github.com/site-policy/privacy-policies).
+
+Voice input: If you use voice input, your speech is processed by your device's speech recognition service (e.g. Google or Amazon), not by us.
+
+Pairing in your home network: Transferring settings between devices only works within your local network and is protected by a pairing code. No data is sent to the internet.
+
+## Legal bases
+
+Processing serves to provide the features you use in the app (Art. 6(1)(b) GDPR). The M-Lab speed test is based on your consent (Art. 6(1)(a) GDPR). There is no profiling and no automated decision-making.
+
+## Your rights
+
+You have the right of access, rectification, erasure, restriction of processing, data portability and objection, and the right to withdraw consent at any time. As the data is stored almost entirely on your device, you can exercise most rights directly in the app or by clearing the app data. For data held by the services listed above, please contact the respective provider.
+
+You also have the right to lodge a complaint with a data protection supervisory authority, for example the authority where you live.
