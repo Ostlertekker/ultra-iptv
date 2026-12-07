@@ -338,7 +338,7 @@ class UiSmokeTest {
 
     /** Fokus per ▲/▼ auf das Element mit passendem Text bringen (Reihenfolge der Rechts-Taste hängt von der Höhe ab). */
     private fun focusText(re: String): Boolean {
-        val pat = java.util.regex.Pattern.compile(re)
+        val pat = java.util.regex.Pattern.compile("(?s).*($re).*")  // ganze Beschriftung kann Titel + Untertitel enthalten
         fun hit() = device.hasObject(androidx.test.uiautomator.By.focused(true).hasDescendant(androidx.test.uiautomator.By.text(pat))) ||
             device.hasObject(androidx.test.uiautomator.By.focused(true).text(pat))
         for (dir in listOf(U, D)) repeat(10) { if (hit()) return true; keys("Fokus suchen", dir, pauseMs = 300) }
@@ -360,7 +360,7 @@ class UiSmokeTest {
             assertResponsive("Rechtliches")
             assertTrue("Eintrag Lizenzen erreichbar", focusText("Open source licenses|Open-Source-Lizenzen"))
             keys("Lizenzen öffnen", OK, pauseMs = 600); Thread.sleep(1200); shot("lizenzen_1")
-            assertTrue("Lizenzseite angezeigt", device.hasObject(androidx.test.uiautomator.By.text(java.util.regex.Pattern.compile("Show full text|Volltext anzeigen"))))
+            assertTrue("Lizenzseite angezeigt", device.hasObject(androidx.test.uiautomator.By.text(java.util.regex.Pattern.compile("(?s).*(Show full text|Volltext anzeigen).*"))))
             keys("Lizenzen blättern", *IntArray(14) { D }, pauseMs = 250); Thread.sleep(600); shot("lizenzen_2")
             keys("zurück", BACK, pauseMs = 800)
         }
