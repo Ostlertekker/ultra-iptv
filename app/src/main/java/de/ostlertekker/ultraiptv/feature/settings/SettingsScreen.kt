@@ -245,24 +245,7 @@ fun SettingsScreen(nav: NavController, vm: SettingsViewModel = hiltViewModel(), 
                         SInfo(tr("Software-Tondecoder"), if (ok) "aktiv – FFmpeg ${runCatching { androidx.media3.decoder.ffmpeg.FfmpegLibrary.getVersion() }.getOrNull() ?: ""}".trim()
                             else "nicht enthalten (Gerätedecoder/Server-Umwandlung)")
                     }
-                    item {
-                        SInfo(tr("Lizenz"), tr("Diese App nutzt Bibliotheken des FFmpeg-Projekts (ffmpeg.org) unter der LGPL 2.1, nur Audio-Decoder. ") +
-                            tr("Der vollständige Quellcode der eingebauten Version liegt jeder Version bei: github.com/Ostlertekker/ultra-iptv/releases (FFmpeg-source-….tar.xz). ") +
-                            tr("Einbindung: AndroidX Media3 decoder_ffmpeg (Apache 2.0)."))
-                    }
-                    item {
-                        var open by remember { mutableStateOf(false) }
-                        val ctx = androidx.compose.ui.platform.LocalContext.current
-                        val text = remember(open) { if (!open) "" else runCatching { ctx.assets.open("licenses/LGPL-2.1_FFmpeg.txt").bufferedReader().use { it.readText() } }.getOrDefault("") }
-                        Column {
-                            SRow(tr("Lizenztext LGPL 2.1 (FFmpeg)"), if (open) tr("ausblenden") else tr("anzeigen")) { open = !open }
-                            // Absatzweise fokussierbar, damit sich der Text mit der Fernbedienung durchblättern lässt
-                            if (open) text.split(Regex("\\n\\s*\\n")).filter { it.isNotBlank() }.forEach { para ->
-                                Text(para.trim(), color = LocalUltraTheme.current.palette.textDim, fontSize = 11.sp,
-                                    modifier = Modifier.focusable().padding(horizontal = 14.dp, vertical = 4.dp))
-                            }
-                        }
-                    }
+                    item { SInfo(tr("Lizenz"), tr("FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches")) }
                     item { SHeader(tr("Fehler")) }
                     item {
                         val ctx = androidx.compose.ui.platform.LocalContext.current
