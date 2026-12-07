@@ -1,0 +1,374 @@
+12-07 01:28:41.916   281   281 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-07 01:28:41.928   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-07 01:28:42.117     0     0 I init    : Service 'exec 14 (/system/bin/gsid run-startup-tasks)' (pid 353) exited with status 0 oneshot service took 0.094000 seconds in background
+12-07 01:28:41.937   349   349 I SurfaceFlinger: Using HWComposer service: 'default'
+12-07 01:28:41.937   349   349 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-07 01:28:41.938   349   349 I SurfaceFlinger: SurfaceFlinger is starting
+12-07 01:28:41.939   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.1::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-07 01:28:41.939   349   349 I SurfaceFlinger: Disabling blur effects, they are not supported.
+12-07 01:28:41.939   349   349 I SurfaceFlinger: Treble testing override: 'false'
+12-07 01:28:42.124     0     0 I init    : Sending signal 9 to service 'exec 14 (/system/bin/gsid run-startup-tasks)' (pid 353) process group...
+12-07 01:28:41.950   279   279 I ServiceManager: Waiting for service 'statscompanion' on '/dev/binder'...
+12-07 01:28:41.951   349   349 I SurfaceFlinger: SurfaceFlinger's main thread ready to run. Initializing graphics H/W...
+12-07 01:28:41.951   349   349 D RenderEngine: RenderEngine GLES Backend
+12-07 01:28:41.954   349   349 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-07 01:28:41.955   349   349 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-07 01:28:42.144     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 353 in 0ms
+12-07 01:28:41.956   349   349 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-07 01:28:41.963   349   349 D HostConnection: HostConnection::get() New Host Connection established 0x7de030bea9d0, tid 349
+12-07 01:28:41.965   349   349 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-07 01:28:41.968   358   358 I ServiceManager: Waiting for service 'media.metrics' on '/dev/binder'...
+12-07 01:28:41.968   349   349 I RenderEngine: EGL information:
+12-07 01:28:41.968   349   349 I RenderEngine: vendor    : Android
+12-07 01:28:41.968   349   349 I RenderEngine: version   : 1.4 Android META-EGL
+12-07 01:28:41.968   349   349 I RenderEngine: extensions: EGL_KHR_get_all_proc_addresses EGL_ANDROID_presentation_time EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_native_client_buffer EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_frame_timestamps EGL_EXT_surface_SMPTE2086_metadata EGL_EXT_surface_CTA861_3_metadata EGL_KHR_image EGL_KHR_image_base EGL_KHR_gl_texture_2D_image EGL_KHR_fence_sync EGL_KHR_create_context EGL_ANDROID_image_native_buffer EGL_ANDROID_recordable 
+12-07 01:28:41.968   349   349 I RenderEngine: Client API: OpenGL_ES
+12-07 01:28:41.968   349   349 I RenderEngine: EGLSurface: 8-8-8-8, config=0x5
+12-07 01:28:41.969   349   349 D EGL_emulation: eglCreateContext: 0x7de020be4fb0: maj 3 min 0 rcv 3
+12-07 01:28:41.970   349   349 D EGL_emulation: eglMakeCurrent: 0x7de020be4fb0: ver 3 0 (tinfo 0x7ddfc0be0670) (first time)
+12-07 01:28:42.152     0     0 I init    : Service 'boringssl_self_test_apex32' (pid 354) exited with status 0 waiting took 0.117000 seconds
+12-07 01:28:42.156     0     0 I init    : Sending signal 9 to service 'boringssl_self_test_apex32' (pid 354) process group...
+12-07 01:28:41.973   349   349 I RenderEngine: OpenGL ES informations:
+--
+12-07 01:28:42.009   281   281 I AndroidRuntime: Using default boot image
+12-07 01:28:42.009   281   281 I AndroidRuntime: Leaving lock profiling enabled
+12-07 01:28:42.019   281   281 I zygote64: option[0]=-Xzygote
+12-07 01:28:42.019   281   281 I zygote64: option[1]=exit
+12-07 01:28:42.019   281   281 I zygote64: option[2]=vfprintf
+12-07 01:28:42.019   281   281 I zygote64: option[3]=sensitiveThread
+12-07 01:28:42.019   281   281 I zygote64: option[4]=-verbose:gc
+12-07 01:28:42.019   281   281 I zygote64: option[5]=-XX:PerfettoHprof=true
+12-07 01:28:42.019   281   281 I zygote64: option[6]=-Xprimaryzygote
+12-07 01:28:42.019   281   281 I zygote64: option[7]=-Xms8m
+12-07 01:28:42.019   281   281 I zygote64: option[8]=-Xmx512m
+12-07 01:28:42.019   281   281 I zygote64: option[9]=-XX:HeapGrowthLimit=192m
+12-07 01:28:42.019   281   281 I zygote64: option[10]=-XX:HeapMinFree=512k
+12-07 01:28:42.019   281   281 I zygote64: option[11]=-XX:HeapMaxFree=8m
+12-07 01:28:42.019   281   281 I zygote64: option[12]=-XX:HeapTargetUtilization=0.75
+12-07 01:28:42.019   281   281 I zygote64: option[13]=-Xusejit:true
+12-07 01:28:42.019   281   281 I zygote64: option[14]=-Xjitsaveprofilinginfo
+12-07 01:28:42.019   281   281 I zygote64: option[15]=-XjdwpOptions:suspend=n,server=y
+12-07 01:28:42.019   281   281 I zygote64: option[16]=-XjdwpProvider:default
+12-07 01:28:42.019   281   281 I zygote64: option[17]=-Xopaque-jni-ids:swapable
+12-07 01:28:42.019   281   281 I zygote64: option[18]=-Xlockprofthreshold:500
+12-07 01:28:42.019   281   281 I zygote64: option[19]=-Xcompiler-option
+12-07 01:28:42.019   281   281 I zygote64: option[20]=--instruction-set-variant=x86_64
+12-07 01:28:42.019   281   281 I zygote64: option[21]=-Xcompiler-option
+12-07 01:28:42.019   281   281 I zygote64: option[22]=--instruction-set-features=default
+12-07 01:28:42.019   281   281 I zygote64: option[23]=-Xcompiler-option
+12-07 01:28:42.019   281   281 I zygote64: option[24]=--generate-mini-debug-info
+12-07 01:28:42.019   281   281 I zygote64: option[25]=-Ximage-compiler-option
+12-07 01:28:42.019   281   281 I zygote64: option[26]=--runtime-arg
+12-07 01:28:42.019   281   281 I zygote64: option[27]=-Ximage-compiler-option
+12-07 01:28:42.019   281   281 I zygote64: option[28]=-Xms64m
+12-07 01:28:42.019   281   281 I zygote64: option[29]=-Ximage-compiler-option
+--
+12-07 01:28:42.112   282   282 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-07 01:28:42.297     0     0 I init    : processing action (ro.debuggable=1) from (/system/etc/init/hw/init.rc:1058)
+12-07 01:28:42.326     0     0 I init    : processing action (sys.usb.config=adb && sys.usb.configfs=0) from (/system/etc/init/hw/init.usb.rc:37)
+12-07 01:28:42.152   279   279 I ServiceManager: Waiting for service 'statscompanion' on '/dev/binder'...
+12-07 01:28:42.344     0     0 I init    : Command 'write /sys/class/android_usb/android0/enable 0' action=sys.usb.config=adb && sys.usb.configfs=0 (/system/etc/init/hw/init.usb.rc:38) took 0ms and failed: Unable to write to file '/sys/class/android_usb/android0/enable': open() failed: Permission denied
+12-07 01:28:42.168   358   358 I ServiceManager: Waiting for service 'media.metrics' on '/dev/binder'...
+12-07 01:28:42.175   282   282 I AndroidRuntime: Using default boot image
+12-07 01:28:42.175   282   282 I AndroidRuntime: Leaving lock profiling enabled
+12-07 01:28:42.178   280   280 I netd    : Enabling bandwidth control: 201051us
+12-07 01:28:42.179   280   280 I netd    : Initializing RouteController: 493us
+12-07 01:28:42.179   280   280 D XfrmController: XfrmController::ipSecAddXfrmInterface, line=1377
+12-07 01:28:42.179   280   280 D XfrmController: XfrmController::ipSecRemoveTunnelInterface, line=1590
+12-07 01:28:42.179   280   280 D XfrmController: deviceName=ipsec_test
+12-07 01:28:42.181   282   282 I zygote  : option[0]=-Xzygote
+12-07 01:28:42.181   282   282 I zygote  : option[1]=exit
+12-07 01:28:42.181   282   282 I zygote  : option[2]=vfprintf
+12-07 01:28:42.181   282   282 I zygote  : option[3]=sensitiveThread
+12-07 01:28:42.181   282   282 I zygote  : option[4]=-verbose:gc
+12-07 01:28:42.181   282   282 I zygote  : option[5]=-XX:PerfettoHprof=true
+12-07 01:28:42.181   282   282 I zygote  : option[6]=-Xms8m
+12-07 01:28:42.181   282   282 I zygote  : option[7]=-Xmx512m
+12-07 01:28:42.181   282   282 I zygote  : option[8]=-XX:HeapGrowthLimit=192m
+12-07 01:28:42.181   282   282 I zygote  : option[9]=-XX:HeapMinFree=512k
+12-07 01:28:42.181   282   282 I zygote  : option[10]=-XX:HeapMaxFree=8m
+12-07 01:28:42.181   282   282 I zygote  : option[11]=-XX:HeapTargetUtilization=0.75
+12-07 01:28:42.181   282   282 I zygote  : option[12]=-Xusejit:true
+12-07 01:28:42.181   282   282 I zygote  : option[13]=-Xjitsaveprofilinginfo
+12-07 01:28:42.181   282   282 I zygote  : option[14]=-XjdwpOptions:suspend=n,server=y
+12-07 01:28:42.181   282   282 I zygote  : option[15]=-XjdwpProvider:default
+12-07 01:28:42.181   282   282 I zygote  : option[16]=-Xopaque-jni-ids:swapable
+12-07 01:28:42.181   282   282 I zygote  : option[17]=-Xlockprofthreshold:500
+12-07 01:28:42.181   282   282 I zygote  : option[18]=-Xcompiler-option
+12-07 01:28:42.181   282   282 I zygote  : option[19]=--instruction-set-variant=x86_64
+12-07 01:28:42.181   282   282 I zygote  : option[20]=-Xcompiler-option
+12-07 01:28:42.181   282   282 I zygote  : option[21]=--instruction-set-features=default
+12-07 01:28:42.181   282   282 I zygote  : option[22]=-Xcompiler-option
+12-07 01:28:42.181   282   282 I zygote  : option[23]=--generate-mini-debug-info
+12-07 01:28:42.182   282   282 I zygote  : option[24]=-Ximage-compiler-option
+--
+12-07 01:28:49.741   863   863 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 01:28:49.741   508   547 I PackageWatchdog: Saving observer state to file
+12-07 01:28:49.741   452   501 V C2Store : in init
+12-07 01:28:49.741   452   501 V C2Store : loading dll
+12-07 01:28:49.741   508   508 D SystemServerTiming: OnBootPhase_600_com.android.server.notification.NotificationManagerService took to complete: 2ms
+12-07 01:28:49.741   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.storage.DeviceStorageMonitorService
+12-07 01:28:49.741   508   508 D SystemServerTiming: OnBootPhase_600_com.android.server.storage.DeviceStorageMonitorService took to complete: 0ms
+12-07 01:28:49.741   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.location.LocationManagerService$Lifecycle
+12-07 01:28:49.742   508   508 W LocationManagerService: no network location provider found
+12-07 01:28:49.742   508   730 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-07 01:28:49.743   508   730 D CCodecConfig: read media type: audio/vorbis
+12-07 01:28:49.743   508   508 E LocationManagerService: no geocoder provider found
+12-07 01:28:49.743   508   508 E ActivityRecognitionHardware: activity_recognition HAL is deprecated. is_supported is effectively a no-op
+12-07 01:28:49.743   508   508 E LocationManagerService: unable to bind ActivityRecognitionProxy
+12-07 01:28:49.743   508   508 D GnssLocationProvider: Trying IGnss_V2_1::getService()
+12-07 01:28:49.743   159   159 I hwservicemanager: getTransport: Cannot find entry android.hardware.gnss@2.1::IGnss/default in either framework or device manifest.
+12-07 01:28:49.744   508   508 D GnssLocationProvider: gnssHal 2.1 was null, trying 2.0
+12-07 01:28:49.744   508   730 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-07 01:28:49.744   159   159 I hwservicemanager: Since android.hardware.gnss@2.0::IGnss/default is not registered, trying to start it as a lazy HAL.
+12-07 01:28:49.744   159   159 I hwservicemanager: Since android.hardware.gnss@2.0::IGnss/default is not registered, trying to start it as a lazy HAL.
+12-07 01:28:49.744   508   508 I HidlServiceManagement: getService: Trying again for android.hardware.gnss@2.0::IGnss/default...
+12-07 01:28:49.745   508   730 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-07 01:28:49.745   508   730 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-07 01:28:49.745   508   730 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-07 01:28:49.745   508   730 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-07 01:28:49.745   508   730 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-07 01:28:49.745   508   730 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-07 01:28:49.747   508   730 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+12-07 01:28:49.747   508   730 D CCodecConfig: c2 config diff is Dict {
+12-07 01:28:49.747   508   730 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-07 01:28:49.747   508   730 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+--
+12-07 01:28:49.797   873   873 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 01:28:49.800   508   690 I ActivityManager: Process WebViewLoader-x86_64 (pid 873) has died: psvc PER 
+12-07 01:28:49.800   281   281 I Zygote  : Process 873 exited cleanly (0)
+12-07 01:28:49.811   717   717 D SystemUIBootTiming: StartServicescom.android.systemui.keyguard.KeyguardViewMediator took to complete: 95ms
+12-07 01:28:49.819   917   917 I WebViewZygoteInit: Starting WebViewZygoteInit
+12-07 01:28:49.819   508   541 I IorapForwardingService: Connected to iorapd native service.
+12-07 01:28:49.825   508   730 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 01:28:49.826   452   845 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 01:28:49.826   452   845 V C2Store : in ~ComponentModule
+12-07 01:28:49.826   452   845 V C2Store : unloading dll
+12-07 01:28:49.833   508   550 I libprocessgroup: Successfully killed process cgroup uid 1037 pid 873 in 0ms
+12-07 01:28:49.836   508   935 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-07 01:28:49.837   452   931 V C2Store : in init
+12-07 01:28:49.837   452   931 V C2Store : loading dll
+12-07 01:28:49.837   508   935 I CCodec  : Created component [c2.android.vorbis.decoder]
+12-07 01:28:49.837   508   935 D CCodecConfig: read media type: audio/vorbis
+12-07 01:28:49.842   911   911 I android.hardware.gnss@2.0-service.ranchu: Registering HAL: android.hardware.gnss@2.0::IGnss with name: default
+12-07 01:28:49.843   911   911 I HidlServiceManagement: Registered android.hardware.gnss@2.0::IGnss/default (start delay of 97ms)
+12-07 01:28:49.843   911   911 I HidlServiceManagement: Removing namespace from process name android.hardware.gnss@2.0-service.ranchu to gnss@2.0-service.ranchu.
+12-07 01:28:49.843   159   159 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-07 01:28:49.844   508   935 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-07 01:28:49.844   508   935 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-07 01:28:49.844   717   937 D CCodec  : allocate(c2.android.vorbis.decoder)
+12-07 01:28:49.846   508   508 E LocationManagerService: unable to bind to GeofenceProxy
+12-07 01:28:49.846   508   508 W SystemServiceManager: Service com.android.server.location.LocationManagerService$Lifecycle took 104 ms in onBootPhase
+12-07 01:28:49.846   508   508 D SystemServerTiming: OnBootPhase_600_com.android.server.location.LocationManagerService$Lifecycle took to complete: 104ms
+12-07 01:28:49.846   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.timedetector.TimeDetectorService$Lifecycle
+12-07 01:28:49.846   508   508 D SystemServerTiming: OnBootPhase_600_com.android.server.timedetector.TimeDetectorService$Lifecycle took to complete: 0ms
+12-07 01:28:49.846   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.timezonedetector.TimeZoneDetectorService$Lifecycle
+12-07 01:28:49.846   508   508 D SystemServerTiming: OnBootPhase_600_com.android.server.timezonedetector.TimeZoneDetectorService$Lifecycle took to complete: 0ms
+12-07 01:28:49.846   508   508 I SystemServerTiming: OnBootPhase_600_com.android.server.search.SearchManagerService$Lifecycle
+--
+12-07 01:28:52.471  1311  1311 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 01:28:52.456   508   537 W ActivityTaskManager: Current config: {1.0 310mcc260mnc [en_US] ldltr sw540dp w960dp h516dp 320dpi lrg long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 1080) mAppBounds=Rect(0, 0 - 1920, 1080) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.8} unchanged for IME proc com.android.inputmethod.latin
+12-07 01:28:52.472   508   539 V PackageManager: reconcileAppsData finished 163 packages
+12-07 01:28:52.472   508   539 I ActivityManager: User 0 state changed from RUNNING_LOCKED to RUNNING_UNLOCKING
+12-07 01:28:52.472   508   539 D ActivityManager: Unlocking user 0 progress 20
+12-07 01:28:52.472   508   539 W Looper  : Slow dispatch took 863ms android.fg h=android.os.Handler c=com.android.server.am.-$$Lambda$UserController$stQk1028ON105v_u-VMykVjcxLk@bfa504b m=0
+12-07 01:28:52.472   508   539 W Looper  : Slow delivery took 876ms android.fg h=android.os.Handler c=com.android.server.am.-$$Lambda$UserController$G0WJmqt4X_QG30fRlvXobn18mrE@30d3a28 m=0
+12-07 01:28:52.472   508   548 I SystemServerTimingAsync: ssm.UnlockingUser-0
+12-07 01:28:52.472   508   548 I SystemServiceManager: Calling onUnlockingUser 0
+12-07 01:28:52.472   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.security.FileIntegrityService
+12-07 01:28:52.472   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.security.FileIntegrityService took to complete: 0ms
+12-07 01:28:52.472   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.Installer
+12-07 01:28:52.472   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.Installer took to complete: 0ms
+12-07 01:28:52.472   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.os.DeviceIdentifiersPolicyService
+12-07 01:28:52.472   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.os.DeviceIdentifiersPolicyService took to complete: 0ms
+12-07 01:28:52.472   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.uri.UriGrantsManagerService$Lifecycle
+12-07 01:28:52.472   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.uri.UriGrantsManagerService$Lifecycle took to complete: 0ms
+12-07 01:28:52.472   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+12-07 01:28:52.488   508   548 I LaunchParamsPersister: Didn't find launch param folder for user 0
+12-07 01:28:52.489   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 17ms
+12-07 01:28:52.489   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.am.ActivityManagerService$Lifecycle
+12-07 01:28:52.489   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
+12-07 01:28:52.489   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.DataLoaderManagerService
+12-07 01:28:52.489   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.DataLoaderManagerService took to complete: 0ms
+12-07 01:28:52.489   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.power.PowerManagerService
+12-07 01:28:52.489   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.power.PowerManagerService took to complete: 0ms
+12-07 01:28:52.489   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.power.ThermalManagerService
+12-07 01:28:52.489   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.power.ThermalManagerService took to complete: 0ms
+12-07 01:28:52.489   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.recoverysystem.RecoverySystemService$Lifecycle
+12-07 01:28:52.489   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.recoverysystem.RecoverySystemService$Lifecycle took to complete: 0ms
+12-07 01:28:52.489   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.lights.LightsService
+--
+12-07 01:28:52.605  1311  1311 I AndroidRuntime: Using default boot image
+12-07 01:28:52.605  1311  1311 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-07 01:28:52.605  1311  1311 I AndroidRuntime: Leaving lock profiling enabled
+12-07 01:28:52.605  1311  1311 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-07 01:28:52.617   508   539 W Looper  : Drained
+12-07 01:28:52.617   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.devicepolicy.DevicePolicyManagerService$Lifecycle took to complete: 14ms
+12-07 01:28:52.617   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.textservices.TextServicesManagerService$Lifecycle
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.textservices.TextServicesManagerService$Lifecycle took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.textclassifier.TextClassificationManagerService$Lifecycle
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.textclassifier.TextClassificationManagerService$Lifecycle took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.NetworkScoreService$Lifecycle
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.NetworkScoreService$Lifecycle took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wifi.WifiService
+12-07 01:28:52.618   508   548 D WifiService: Handle user unlock 0
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wifi.WifiService took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wifi.scanner.WifiScanningService
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wifi.scanner.WifiScanningService took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wifi.p2p.WifiP2pService
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wifi.p2p.WifiP2pService took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.notification.NotificationManagerService
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.notification.NotificationManagerService took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.storage.DeviceStorageMonitorService
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.storage.DeviceStorageMonitorService took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.location.LocationManagerService$Lifecycle
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.location.LocationManagerService$Lifecycle took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.timedetector.TimeDetectorService$Lifecycle
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.timedetector.TimeDetectorService$Lifecycle took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.timezonedetector.TimeZoneDetectorService$Lifecycle
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.timezonedetector.TimeZoneDetectorService$Lifecycle took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.search.SearchManagerService$Lifecycle
+12-07 01:28:52.618   508   548 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.search.SearchManagerService$Lifecycle took to complete: 0ms
+12-07 01:28:52.618   508   548 I SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.wallpaper.WallpaperManagerService$Lifecycle
+12-07 01:28:52.618   508   548 I WallpaperManagerService: on-unlock-user-0
+--
+12-07 01:28:53.460  1311  1311 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-07 01:28:53.468   508   518 I system_server: Background concurrent copying GC freed 100330(6100KB) AllocSpace objects, 68(2312KB) LOS objects, 49% free, 8485KB/16MB, paused 76.739ms total 674.391ms
+12-07 01:28:53.472   508   601 W InputDispatcher: Waiting because no window has focus but ActivityRecord{a27573 u0 com.android.sdksetup/.DefaultActivity t6} may eventually add a window when it finishes starting up. Will wait for 5000ms
+12-07 01:28:53.472   508   601 W InputDispatcher: Still no focused window. Will drop the event in 4999ms
+12-07 01:28:53.474  1466  1466 I ndroid.sdksetu: The ClassLoaderContext is a special shared library.
+12-07 01:28:53.475   508   601 W InputDispatcher: Still no focused window. Will drop the event in 4996ms
+12-07 01:28:53.477  1466  1466 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 01:28:53.478  1466  1466 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 01:28:53.492  1466  1524 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-07 01:28:53.493  1466  1524 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-07 01:28:53.494   508   549 W ActivityManager: Slow operation: 332ms so far, now at startProcess: done updating pids map
+12-07 01:28:53.495   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10062; state: ENABLED
+12-07 01:28:53.498  1466  1524 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-07 01:28:53.508   508   601 W InputDispatcher: Still no focused window. Will drop the event in 4963ms
+12-07 01:28:53.509   508   601 W InputDispatcher: Still no focused window. Will drop the event in 4962ms
+12-07 01:28:53.530   281   281 D Zygote  : Forked child process 1528
+12-07 01:28:53.531   700   700 D GattService: Unlocked userId 0
+12-07 01:28:53.531   700   700 D HeadsetService: Unlocked userId 0
+12-07 01:28:53.531   700   700 D A2dpService: Unlocked userId 0
+12-07 01:28:53.531   700   700 D HidHostService: Unlocked userId 0
+12-07 01:28:53.531   700   700 D PanService: Unlocked userId 0
+12-07 01:28:53.533   508   601 W InputDispatcher: Still no focused window. Will drop the event in 4939ms
+12-07 01:28:53.534  1403  1462 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 01:28:53.538   508   601 W InputDispatcher: Still no focused window. Will drop the event in 4933ms
+12-07 01:28:53.542   508   549 W ActivityManager: Slow operation: 93ms so far, now at startProcess: returned from zygote!
+12-07 01:28:53.584  1528  1528 W d.process.medi: Unexpected CPU variant for X86 using defaults: x86_64
+12-07 01:28:53.586   392   400 I adbd    : jdwp connection from 1528
+12-07 01:28:53.598   301  1325 D goldfish-address-space: claimShared: Ask to claim region [0x3fcfd2000 0x3fd7bb000]
+12-07 01:28:53.603   700   700 D BluetoothMapService: Unlocked userId 0
+12-07 01:28:53.603   700   700 D AvrcpTargetService: Unlocked userId 0
+12-07 01:28:53.603   700   700 I AvrcpTargetService: User unlocked, initializing the service
+--
+12-07 01:28:54.827  1311  1311 D AndroidRuntime: Shutting down VM
+12-07 01:28:54.827   508   690 W InputManager: Input event injection from pid 1311 failed.
+12-07 01:28:54.831   508   536 I PreBootBroadcaster: Pre-boot of {com.android.managedprovisioning/com.android.managedprovisioning.ota.PreBootListener} for user 0
+12-07 01:28:54.842   700   700 V AvrcpMediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-07 01:28:54.842   700   700 D AvrcpMediaPlayerList: Name of package changed: com.android.sdksetup
+12-07 01:28:54.845  1332  1332 D CellBroadcastReceiver: onReceive Intent { act=android.telephony.action.DEFAULT_SMS_SUBSCRIPTION_CHANGED flg=0x21000010 cmp=com.android.cellbroadcastreceiver.module/com.android.cellbroadcastreceiver.CellBroadcastReceiver (has extras) }
+12-07 01:28:54.845  1332  1332 D CellBroadcastReceiver: Start Cell Broadcast configuration.
+12-07 01:28:54.848   508   690 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10102; state: DISABLED
+12-07 01:28:54.848   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10102; state: DISABLED
+12-07 01:28:54.850   508   548 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10099; state: DISABLED
+12-07 01:28:54.851   508   539 I RoleManagerService: Granting default roles...
+12-07 01:28:54.859   508   542 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_CANCELLED
+12-07 01:28:54.859   508   542 D EventSequenceValidator: Transition from ACTIVITY_CANCELLED to INTENT_STARTED
+12-07 01:28:54.859   508   542 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-07 01:28:54.862   508   542 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10116; state: DISABLED
+12-07 01:28:54.866   508   602 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-07 01:28:54.867  1056  1056 I CallNotifier: onCallForwardingIndicatorChanged(): subId=1, visible=N
+12-07 01:28:54.867   508   508 W AppWidgetServiceImpl: Failed to read state: java.io.FileNotFoundException: /data/system/users/0/appwidgets.xml: open failed: ENOENT (No such file or directory)
+12-07 01:28:54.867   508   508 V AppWidgetServiceImpl: Upgrading widget database from 0 to 1
+12-07 01:28:54.869   508   508 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@ACo
+12-07 01:28:54.869   751   771 I PermissionControllerServiceImpl: Updating user sensitive for uid 10115
+12-07 01:28:54.870  1056  1056 D CallNotifier: updatePhoneStateListeners: update CF notifications.
+12-07 01:28:54.871  1056  1056 I NotificationMgr: updateCfi: subId= 1, visible=N
+12-07 01:28:54.872  1056  1056 I NotificationMgr: updateMwi(): subId 1 update to false
+12-07 01:28:54.876   281   281 D Zygote  : Forked child process 1683
+12-07 01:28:54.877   508   549 I ActivityManager: Start proc 1683:com.android.messaging/u0a102 for broadcast {com.android.messaging/com.android.messaging.receiver.DefaultSmsSubscriptionChangeReceiver}
+12-07 01:28:54.877   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10099; state: DISABLED
+12-07 01:28:54.879  1653  1653 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 01:28:54.880  1653  1653 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 01:28:54.880  1653  1653 D DefaultCarrierConfigService: Service created
+12-07 01:28:54.881  1056  1056 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+--
+12-07 01:29:25.277  2362  2362 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 01:29:25.279  2362  2362 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-07 01:29:25.279  2362  2362 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-07 01:29:25.279  2362  2362 I AndroidRuntime: Using default boot image
+12-07 01:29:25.279  2362  2362 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-07 01:29:25.279  2362  2362 I AndroidRuntime: Leaving lock profiling enabled
+12-07 01:29:25.279  2362  2362 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-07 01:29:25.281  2362  2362 I app_process: Core platform API reporting enabled, enforcing=false
+12-07 01:29:25.319  2362  2362 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-07 01:29:25.319  2362  2362 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-07 01:29:25.321  2362  2362 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-07 01:29:25.323  2362  2362 I app_process: The ClassLoaderContext is a special shared library.
+12-07 01:29:25.331  2362  2362 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-07 01:29:25.334  2362  2362 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-07 01:29:25.336   508  1314 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: start instr
+12-07 01:29:25.337   508  1314 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+12-07 01:29:25.338   508   549 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+12-07 01:29:25.343   281   281 D Zygote  : Forked child process 2374
+12-07 01:29:25.343   508   549 I ActivityManager: Start proc 2374:de.ostlertekker.ultraiptv.debug/u0a130 for added application de.ostlertekker.ultraiptv.debug
+12-07 01:29:25.345  2374  2374 I ultraiptv.debu: Late-enabling -Xcheck:jni
+12-07 01:29:25.352  2374  2374 I ultraiptv.debu: Unquickening 12 vdex files!
+12-07 01:29:25.354  2374  2374 W ultraiptv.debu: Unexpected CPU variant for X86 using defaults: x86_64
+12-07 01:29:25.356   392   400 I adbd    : jdwp connection from 2374
+12-07 01:29:25.369  2374  2374 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[de.ostlertekker.ultraiptv.debug]: x86_64, null instrumentation[de.ostlertekker.ultraiptv.debug.test]: null, null
+12-07 01:29:25.372  2374  2374 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 01:29:25.608   508   539 I RoleManagerService: Granting default roles...
+12-07 01:29:25.373  2374  2374 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 1 line
+12-07 01:29:25.374  2374  2374 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 01:29:25.882  2374  2374 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 01:29:25.882  2374  2374 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 01:29:25.884  2374  2374 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 01:29:25.885  2374  2374 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 01:29:25.885  2374  2374 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 01:29:25.885  2374  2374 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 01:29:25.887  2374  2374 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 2 lines
+12-07 01:29:25.887  2374  2374 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 01:29:26.389  2374  2374 W ultraiptv.debu: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-07 01:29:26.389  2374  2374 W ultraiptv.debu: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Ljava/lang/String;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-07 01:29:26.392  2374  2374 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 01:29:26.392  2374  2374 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 01:29:26.393  2374  2374 I AndroidJUnitRunner: newApplication de.ostlertekker.ultraiptv.UltraApp
+12-07 01:29:26.407  2374  2374 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-07 01:29:26.436  2374  2374 I TetheringManager: registerTetheringEventCallback:de.ostlertekker.ultraiptv.debug
+12-07 01:29:26.439   508  1109 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+--
+12-07 01:30:13.956  2362  2362 D AndroidRuntime: Shutting down VM
+12-07 01:30:13.961   508   542 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_CANCELLED
+12-07 01:30:13.985   301   325 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f87e9000]
+12-07 01:30:14.004   301   325 D goldfish-address-space: claimShared: Ask to claim region [0x3fcfd2000 0x3fd7bb000]
+12-07 01:30:14.010   301   325 D goldfish-address-space: claimShared: Ask to claim region [0x3fd7bb000 0x3fdfa4000]
+12-07 01:30:14.029   508  1552 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-07 01:30:14.090   951   963 I droid.launcher: NativeAlloc concurrent copying GC freed 74999(5090KB) AllocSpace objects, 67(3420KB) LOS objects, 49% free, 3764KB/7529KB, paused 29us total 119.090ms
+12-07 01:30:14.109   349   349 E Layer   : [Surface(name=Task=10)/@0xe84d73e - animation-leash#0] No local sync point found
+12-07 01:30:14.109   349   349 E Layer   : [Surface(name=Task=10)/@0xe84d73e - animation-leash#0] No local sync point found
+12-07 01:30:14.109   349   349 E Layer   : [Surface(name=Task=1)/@0x6d64c18 - animation-leash#0] No local sync point found
+12-07 01:30:14.370     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-07 01:30:14.372     0     0 I binder  : undelivered transaction 147719, process died.
+12-07 01:30:14.190   508  1552 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=19, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: de.ostlertekker.ultraiptv.debug] ], android.os.BinderProxy@4338bee)
+12-07 01:30:14.109   349   349 E Layer   : [Surface(name=Task=1)/@0x6d64c18 - animation-leash#0] No local sync point found
+12-07 01:30:14.194   281   281 I Zygote  : Process 2374 exited due to signal 9 (Killed)
+12-07 01:30:14.376     0     0 I binder  : undelivered transaction 147764, process died.
+12-07 01:30:14.218   508   550 I libprocessgroup: Successfully killed process cgroup uid 10130 pid 2374 in 263ms
+12-07 01:30:14.226   508   542 W ActivityManager: setHasOverlayUi called on unknown pid: 2374
+12-07 01:30:14.246   717   734 I ndroid.systemu: NativeAlloc concurrent copying GC freed 79559(4006KB) AllocSpace objects, 41(1076KB) LOS objects, 49% free, 6757KB/13MB, paused 29us total 272.587ms
+12-07 01:30:14.254   508   541 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-07 01:30:14.384     0     0 I binder  : undelivered transaction 147763, process died.
+12-07 01:30:14.337   508  2645 D HostConnection: HostConnection::get() New Host Connection established 0x7b8177260f10, tid 2645
+12-07 01:30:14.339   508  2645 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-07 01:30:14.341   508  2645 D EGL_emulation: eglCreateContext: 0x7b8167287c50: maj 3 min 0 rcv 3
+12-07 01:30:14.343   508  2645 D EGL_emulation: eglMakeCurrent: 0x7b8167287c50: ver 3 0 (tinfo 0x7b81073060d0) (first time)
+12-07 01:30:14.552  2673  2675 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-07 01:30:14.927   508   548 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=-1: deletePackageX
+12-07 01:30:14.938   508   565 I PackageManager: Removing permission de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by de.ostlertekker.ultraiptv.debug
+12-07 01:30:14.938   508   565 W PackageManager: Removing dangling permission: de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package de.ostlertekker.ultraiptv.debug
+12-07 01:30:14.938   508   565 I PackageManager: Permission ownership changed. Updating all permissions.
+12-07 01:30:14.954   427   427 I keystore: clear_uid 10130

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="de.ostlertekker.ultraiptv.UiSmokeTest" tests="1" failures="1" errors="0" skipped="0" time="48.474" timestamp="2026-12-07T01:30:15" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="f_legal" classname="de.ostlertekker.ultraiptv.UiSmokeTest" time="47.076">
+    <failure>java.lang.AssertionError: Lizenzseite angezeigt
+at org.junit.Assert.fail(Assert.java:89)
+at org.junit.Assert.assertTrue(Assert.java:42)
+at de.ostlertekker.ultraiptv.UiSmokeTest.f_legal(UiSmokeTest.kt:356)
+</failure>
+  </testcase>
+</testsuite>
