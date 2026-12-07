@@ -342,7 +342,8 @@ class UiSmokeTest {
         // („Schriften – Urheber“), von dort 5× ▲ = Datenschutzerklärung, 4× ▲ = Open-Source-Lizenzen.
         openRoute(Routes.SETTINGS).use {
             keys("Einstellungen betreten", D)
-            keys("zu Rechtliches", *IntArray(12) { D }, pauseMs = 450)
+            // Ans Ende der Leiste („Über & Fehler“), dann eins hoch = „Rechtliches“ (unabhängig vom Startfokus)
+            keys("zu Rechtliches", *IntArray(18) { D }, U, pauseMs = 450)
             Thread.sleep(800); shot("rechtliches")
             keys("zur Datenschutzerklärung", R, *IntArray(10) { D }, U, U, U, U, U, pauseMs = 400)
             keys("Datenschutz öffnen", OK, pauseMs = 600); Thread.sleep(1200); shot("datenschutz_1")
