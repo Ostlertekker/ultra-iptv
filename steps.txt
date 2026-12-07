@@ -1,0 +1,175 @@
+12-07 09:44:07.843  1347  1347 I MediaProvider: Invalidating LocalCallingIdentity cache for package de.ostlertekker.ultraiptv.debug. Reason: package android.intent.action.PACKAGE_ADDED
+12-07 09:44:07.847   693   693 D AvrcpMediaPlayerList: Name of package changed: de.ostlertekker.ultraiptv.debug
+12-07 09:44:07.847   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-07 09:44:07.847   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-07 09:44:08.076   500   557 V BackupManagerService: [UserID:0] restoreAtInstall pkg=de.ostlertekker.ultraiptv.debug.test token=2 restoreSet=0
+12-07 09:44:08.083  1347  1347 I MediaProvider: Invalidating LocalCallingIdentity cache for package de.ostlertekker.ultraiptv.debug.test. Reason: package android.intent.action.PACKAGE_ADDED
+12-07 09:44:08.085   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-07 09:44:08.085   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-07 09:44:08.091   693   693 D AvrcpMediaPlayerList: Name of package changed: de.ostlertekker.ultraiptv.debug.test
+12-07 09:44:08.458   500  1304 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: start instr
+12-07 09:44:08.464   500   541 I ActivityManager: Start proc 2369:de.ostlertekker.ultraiptv.debug/u0a130 for added application de.ostlertekker.ultraiptv.debug
+12-07 09:44:08.467  2369  2369 I ultraiptv.debu: Late-enabling -Xcheck:jni
+12-07 09:44:08.474  2369  2369 I ultraiptv.debu: Unquickening 12 vdex files!
+12-07 09:44:08.474  2369  2369 W ultraiptv.debu: Unexpected CPU variant for X86 using defaults: x86_64
+12-07 09:44:08.487  2369  2369 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[de.ostlertekker.ultraiptv.debug]: x86_64, null instrumentation[de.ostlertekker.ultraiptv.debug.test]: null, null
+12-07 09:44:08.488  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.489  2369  2369 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 1 line
+12-07 09:44:08.490  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.922  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.923  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.924  2369  2369 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 2 lines
+12-07 09:44:08.924  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:09.361  2369  2369 W ultraiptv.debu: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-07 09:44:09.361  2369  2369 W ultraiptv.debu: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Ljava/lang/String;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-07 09:44:09.364  2369  2369 I AndroidJUnitRunner: newApplication de.ostlertekker.ultraiptv.UltraApp
+12-07 09:44:09.389  2369  2369 I TetheringManager: registerTetheringEventCallback:de.ostlertekker.ultraiptv.debug
+12-07 09:44:09.569  2369  2390 I TestRunner: run started: 1 tests
+12-07 09:44:09.569  2369  2390 I TestRunner: started: b_liveTvAndPlayer(de.ostlertekker.ultraiptv.UiSmokeTest)
+12-07 09:44:12.058  2369  2380 I ultraiptv.debu: Compiler allocated 7039KB to compile de.ostlertekker.ultraiptv.core.data.AppSettings de.ostlertekker.ultraiptv.core.data.SettingsRepositoryKt.toSettings(androidx.datastore.preferences.core.Preferences)
+12-07 09:44:13.404  2369  2410 I UiSmoke : Öffne Seite: live
+12-07 09:44:13.410   500  1304 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras)} from uid 10130
+12-07 09:44:13.474  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: PRE_ON_CREATE
+12-07 09:44:13.570  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: CREATED
+12-07 09:44:13.570  2369  2369 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:44:13.571  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: STARTED
+12-07 09:44:13.571  2369  2369 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:44:13.572  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: RESUMED
+12-07 09:44:13.573  2369  2369 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:44:13.884   500   539 D ArtManagerInternalImpl: /data/misc/iorapd/de.ostlertekker.ultraiptv.debug/295/de.ostlertekker.ultraiptv.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-07 09:44:13.885   500   539 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity: +472ms
+12-07 09:44:13.919  2369  2388 I ultraiptv.debu: Waiting for a blocking GC ProfileSaver
+12-07 09:44:14.096  2369  2369 W ultraiptv.debu: Class androidx.compose.runtime.snapshots.SnapshotStateList failed lock verification and will run slower.
+12-07 09:44:14.096  2369  2369 W ultraiptv.debu: Common causes for lock verification issues are non-optimized dex code
+12-07 09:44:14.096  2369  2369 W ultraiptv.debu: and incorrect proguard optimizations.
+12-07 09:44:14.171  2369  2380 I ultraiptv.debu: Compiler allocated 4406KB to compile void de.ostlertekker.ultraiptv.core.ui.ComponentsKt.TopNavBar(java.util.List, java.util.List, java.lang.String, kotlin.jvm.functions.Function1, androidx.compose.ui.focus.FocusRequester, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-07 09:44:14.766  2369  2450 D ProfileInstaller: Installing profile for de.ostlertekker.ultraiptv.debug
+12-07 09:44:14.920  2369  2380 I ultraiptv.debu: Compiler allocated 5583KB to compile void de.ostlertekker.ultraiptv.feature.livetv.LiveTvScreenKt.LiveTvScreen(androidx.navigation.NavController, de.ostlertekker.ultraiptv.feature.livetv.LiveTvViewModel, androidx.compose.runtime.Composer, int, int)
+12-07 09:44:15.103  2369  2381 I ultraiptv.debu: Background concurrent copying GC freed 677273(31MB) AllocSpace objects, 31(2872KB) LOS objects, 49% free, 9524KB/18MB, paused 75us total 450.517ms
+12-07 09:44:17.792  2369  2410 I UiSmoke : Schritt: Live Kategorien
+12-07 09:44:18.757  2369  2369 W ultraiptv.debu: Accessing hidden method Landroid/media/AudioTrack;->getLatency()I (greylist, reflection, allowed)
+12-07 09:44:18.781   500   594 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2369 clientId=android.media.AudioManager@fbd8d5eandroidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@97c053f callingPack=de.ostlertekker.ultraiptv.debug req=1 flags=0x0 sdk=34
+12-07 09:44:18.791   500  1480 I ActivityTaskManager: START u0 {cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras)} from uid 10130
+12-07 09:44:18.884  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: PAUSED
+12-07 09:44:18.884  2369  2369 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:44:19.172  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276 in: PRE_ON_CREATE
+12-07 09:44:19.172  2369  2369 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276
+12-07 09:44:19.188  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276 in: CREATED
+12-07 09:44:19.188  2369  2369 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276
+12-07 09:44:19.211  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276 in: STARTED
+12-07 09:44:19.211  2369  2369 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276
+12-07 09:44:19.212  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276 in: RESUMED
+12-07 09:44:19.212  2369  2369 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276
+12-07 09:44:19.291   500   539 I ActivityTaskManager: Displayed de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity: +499ms
+12-07 09:44:19.393  2369  2380 I ultraiptv.debu: JIT allocated 69KB for compiled code of void de.ostlertekker.ultraiptv.feature.player.PlayerScreenKt.PlayerScreen(de.ostlertekker.ultraiptv.feature.player.PlayerViewModel, de.ostlertekker.ultraiptv.core.data.AppSettings, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, androidx.compose.runtime.Composer, int, int)
+12-07 09:44:19.393  2369  2380 I ultraiptv.debu: Compiler allocated 11MB to compile void de.ostlertekker.ultraiptv.feature.player.PlayerScreenKt.PlayerScreen(de.ostlertekker.ultraiptv.feature.player.PlayerViewModel, de.ostlertekker.ultraiptv.core.data.AppSettings, boolean, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, androidx.compose.runtime.Composer, int, int)
+12-07 09:44:19.443   693   693 D AvrcpMediaPlayerList: Name of package changed: de.ostlertekker.ultraiptv.debug
+12-07 09:44:19.676  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: STOPPED
+12-07 09:44:19.676  2369  2369 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:44:19.747  2369  2380 I ultraiptv.debu: Compiler allocated 6428KB to compile void de.ostlertekker.ultraiptv.feature.player.PlayerScreenKt.InfoPanel(de.ostlertekker.ultraiptv.feature.player.PlayerUi, de.ostlertekker.ultraiptv.core.player.PlaybackStats, de.ostlertekker.ultraiptv.core.data.AppSettings, boolean, androidx.compose.ui.focus.FocusRequester, kotlin.jvm.functions.Function1, androidx.compose.runtime.Composer, int, int)
+12-07 09:44:19.921  2369  2410 D UiDevice: Executing shell command: dumpsys gfxinfo de.ostlertekker.ultraiptv.debug reset
+12-07 09:44:19.973  2369  2410 I UiSmoke : Schritt: Live Dauer-Scrollen
+12-07 09:44:20.398  2369  2381 I ultraiptv.debu: Background young concurrent copying GC freed 104839(5723KB) AllocSpace objects, 25(1276KB) LOS objects, 36% free, 11MB/18MB, paused 188us total 151.107ms
+12-07 09:44:21.816  2369  2381 I ultraiptv.debu: Background concurrent copying GC freed 100866(5193KB) AllocSpace objects, 67(3628KB) LOS objects, 49% free, 10MB/20MB, paused 20us total 150.651ms
+12-07 09:44:23.285  2369  2410 D UiDevice: Executing shell command: dumpsys gfxinfo de.ostlertekker.ultraiptv.debug
+12-07 09:44:26.011  2369  2410 I UiSmoke : Schritt: Live hoch
+12-07 09:44:27.390  2369  2410 I UiSmoke : Schritt: Live Sender öffnen
+12-07 09:44:39.649  2369  2410 I UiSmoke : Schritt: Live zurückspulen 3× 10 s
+12-07 09:44:41.034   500  2746 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~9_mfMniX7U_brf_99i1ceg==/de.ostlertekker.ultraiptv.debug-XQUE7iaiRMWoh2ceWt9SLQ==/base.apk pkg=de.ostlertekker.ultraiptv.debug isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~9_mfMniX7U_brf_99i1ceg==/de.ostlertekker.ultraiptv.debug-XQUE7iaiRMWoh2ceWt9SLQ==/oat classLoaderContext=PCL[]{}
+12-07 09:44:41.034   432   432 V installd: DexInv: --- BEGIN '/data/app/~~9_mfMniX7U_brf_99i1ceg==/de.ostlertekker.ultraiptv.debug-XQUE7iaiRMWoh2ceWt9SLQ==/base.apk' ---
+12-07 09:44:41.041  2753  2753 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~9_mfMniX7U_brf_99i1ceg==/de.ostlertekker.ultraiptv.debug-XQUE7iaiRMWoh2ceWt9SLQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-07 09:44:42.584   432   432 V installd: DexInv: --- END '/data/app/~~9_mfMniX7U_brf_99i1ceg==/de.ostlertekker.ultraiptv.debug-XQUE7iaiRMWoh2ceWt9SLQ==/base.apk' (success) ---
+12-07 09:44:42.623   500  2746 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~PCN9QlL-OT4v8IuepC7jlQ==/de.ostlertekker.ultraiptv.debug.test-f-5KDLBO2V2NsZgTR8YO5Q==/base.apk pkg=de.ostlertekker.ultraiptv.debug.test isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~PCN9QlL-OT4v8IuepC7jlQ==/de.ostlertekker.ultraiptv.debug.test-f-5KDLBO2V2NsZgTR8YO5Q==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}}
+12-07 09:44:42.624   432   432 V installd: DexInv: --- BEGIN '/data/app/~~PCN9QlL-OT4v8IuepC7jlQ==/de.ostlertekker.ultraiptv.debug.test-f-5KDLBO2V2NsZgTR8YO5Q==/base.apk' ---
+12-07 09:44:42.631  2779  2779 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~PCN9QlL-OT4v8IuepC7jlQ==/de.ostlertekker.ultraiptv.debug.test-f-5KDLBO2V2NsZgTR8YO5Q== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}#PCL[/system/framework/android.test.runner.jar]{PCL[/system/framework/android.test.base.jar]#PCL[/system/framework/android.test.mock.jar]{PCL[/system/framework/android.test.base.jar]}}} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-07 09:44:42.718   432   432 V installd: DexInv: --- END '/data/app/~~PCN9QlL-OT4v8IuepC7jlQ==/de.ostlertekker.ultraiptv.debug.test-f-5KDLBO2V2NsZgTR8YO5Q==/base.apk' (success) ---
+12-07 09:44:42.721   500  2746 I BackgroundDexOptService: Pinning optimized code {android, de.ostlertekker.ultraiptv.debug, de.ostlertekker.ultraiptv.debug.test}
+12-07 09:44:42.722   500  2746 D IorapForwardingService: onPackagesUpdated: de.ostlertekker.ultraiptv.debug
+12-07 09:44:42.722   500  2746 D IorapForwardingService: onPackagesUpdated: de.ostlertekker.ultraiptv.debug.test
+12-07 09:44:43.240  2369  2410 I UiSmoke : Schritt: Live Rückspultaste
+12-07 09:44:46.078  2369  2410 I UiSmoke : Schritt: Live Pause
+12-07 09:44:47.289  2369  2369 I UltraZap: Wechsel Testsender 101 HD: Anfrage 2 · Antwort 10 · Daten 10 · Format -1 · Bild -1 · Ton -1 · gesamt -1 ms · Start-Puffer 700 ms · Schnellstart true · CPU 3 % · 3086 KB · Fehler 1/1
+12-07 09:44:49.336  2369  2410 I UiSmoke : Schritt: Live weiter
+12-07 09:44:51.084  2369  2410 I UiSmoke : Schritt: Live Overlay
+12-07 09:44:52.289  2369  2410 I UiSmoke : Schritt: Overlay zu
+12-07 09:44:52.546  2369  2410 I UiSmoke : Schritt: Live vorspulen
+12-07 09:44:55.738  2369  2410 I UiSmoke : Schritt: Live zappen inkl. Fehlersender
+12-07 09:45:05.998  2369  2410 I UiSmoke : Schritt: Ziffern-Direktwahl
+12-07 09:45:09.491  2369  2410 I UiSmoke : Schritt: Overlay öffnen
+12-07 09:45:10.517  2369  2410 I UiSmoke : Schritt: Overlay + Menüs
+12-07 09:45:13.015  2369  2410 I UiSmoke : Schritt: Overlay für Mehr
+12-07 09:45:13.859  2369  2410 I UiSmoke : Schritt: Zu „Mehr“
+12-07 09:45:17.104  2369  2410 I UiSmoke : Schritt: Mehr zu
+12-07 09:45:18.414  2369  2410 I UiSmoke : Schritt: Player zu
+12-07 09:45:18.510  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276 in: PAUSED
+12-07 09:45:18.510  2369  2369 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276
+12-07 09:45:18.514  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: RESTARTED
+12-07 09:45:18.514  2369  2369 V ActivityScenario: Update currentActivityStage to RESTARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:45:18.515  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: STARTED
+12-07 09:45:18.515  2369  2369 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:45:18.517  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: RESUMED
+12-07 09:45:18.517  2369  2369 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:45:18.641  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276 in: STOPPED
+12-07 09:45:18.641  2369  2369 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276
+12-07 09:45:18.645  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276 in: DESTROYED
+12-07 09:45:18.645  2369  2369 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { flg=0x10008000 cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.MainActivity (has extras) }, activity.getIntent()=Intent { cmp=de.ostlertekker.ultraiptv.debug/de.ostlertekker.ultraiptv.feature.player.PlayerActivity (has extras) }, activity=de.ostlertekker.ultraiptv.feature.player.PlayerActivity@cbba276
+12-07 09:45:18.879   500   639 I MediaFocusControl: requestAudioFocus() from uid/pid 10130/2369 clientId=android.media.AudioManager@fbd8d5eandroidx.media3.exoplayer.AudioFocusManager$AudioFocusListener@97c053f callingPack=de.ostlertekker.ultraiptv.debug req=1 flags=0x0 sdk=34
+12-07 09:45:19.019  2369  2380 I ultraiptv.debu: Compiler allocated 4401KB to compile void de.ostlertekker.ultraiptv.core.ui.ComponentsKt.TopNavBar(java.util.List, java.util.List, java.lang.String, kotlin.jvm.functions.Function1, androidx.compose.ui.focus.FocusRequester, androidx.compose.ui.Modifier, androidx.compose.runtime.Composer, int, int)
+12-07 09:45:19.242  2369  2464 W ultraiptv.debu: Long monitor contention with owner MockWebServer /127.0.0.1:54450 (2418) at java.lang.Object kotlin.SynchronizedLazyImpl.getValue()(LazyJVM.kt:69) waiters=1 in java.lang.Object kotlin.SynchronizedLazyImpl.getValue() for 163ms
+12-07 09:45:19.300  2369  2380 I ultraiptv.debu: Compiler allocated 4984KB to compile void de.ostlertekker.ultraiptv.core.ui.ComponentsKt.FocusCard-6DGJ9YU(java.lang.String, java.lang.String, float, float, kotlin.jvm.functions.Function0, androidx.compose.ui.Modifier, java.lang.String, java.lang.Float, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function1, androidx.compose.ui.layout.ContentScale, java.lang.Integer, kotlin.Pair, androidx.compose.ui.graphics.Color, boolean, androidx.compose.runtime.Composer, int, int, int)
+12-07 09:45:19.727  2369  2381 I ultraiptv.debu: NativeAlloc concurrent copying GC freed 141155(7792KB) AllocSpace objects, 29(1704KB) LOS objects, 49% free, 10MB/21MB, paused 20us total 342.300ms
+12-07 09:45:20.820   500  1006 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=de.ostlertekker.ultraiptv.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10130
+12-07 09:45:20.828  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: PAUSED
+12-07 09:45:20.828  2369  2369 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:45:20.870   500   541 I ActivityManager: Start proc 2957:de.ostlertekker.ultraiptv.debug.test/u0a131 for pre-top-activity {de.ostlertekker.ultraiptv.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}
+12-07 09:45:21.045  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: STOPPED
+12-07 09:45:21.045  2369  2369 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.ostlertekker.ultraiptv.MainActivity@ed4aa30
+12-07 09:45:21.092  2369  2369 D LifecycleMonitor: Lifecycle status change: de.ostlertekker.ultraiptv.MainActivity@ed4aa30 in: DESTROYED
+12-07 09:45:21.243  2369  2390 I TestRunner: finished: b_liveTvAndPlayer(de.ostlertekker.ultraiptv.UiSmokeTest)
+12-07 09:45:21.274  2369  2390 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-07 09:45:21.317   500   594 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: finished inst
+12-07 09:45:21.317   500   594 I ActivityManager: Killing 2369:de.ostlertekker.ultraiptv.debug/u0a130 (adj 0): stop de.ostlertekker.ultraiptv.debug due to finished inst
+12-07 09:45:21.486   500   785 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: de.ostlertekker.ultraiptv.debug] ], android.os.BinderProxy@9039684)
+12-07 09:45:22.272   500   540 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=-1: deletePackageX
+12-07 09:45:22.277   500   557 I PackageManager: Removing permission de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION that used to be declared by de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.278   500   557 W PackageManager: Removing dangling permission: de.ostlertekker.ultraiptv.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION from package de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.316   500   557 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: pkg removed
+12-07 09:45:22.321   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-07 09:45:22.321   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-07 09:45:22.321   500   605 V StorageManagerService: Package de.ostlertekker.ultraiptv.debug does not have legacy storage
+12-07 09:45:22.322  1347  1347 I MediaProvider: Invalidating LocalCallingIdentity cache for package de.ostlertekker.ultraiptv.debug. Reason: package android.intent.action.PACKAGE_REMOVED
+12-07 09:45:22.324   500   500 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.324   500   500 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.325   500   646 D WifiConfigManager: Remove all networks for app ApplicationInfo{7619713 de.ostlertekker.ultraiptv.debug}
+12-07 09:45:22.332   500   646 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.332   500   500 I ConditionProviders: Disallowing condition provider de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.333   500   588 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.345   500   500 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.345   500   500 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.345   500   646 D WifiConfigManager: Remove all networks for app ApplicationInfo{350d5f1 de.ostlertekker.ultraiptv.debug}
+12-07 09:45:22.357   500   646 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.357   907   907 D Launcher.Model: package removed received de.ostlertekker.ultraiptv.debug
+12-07 09:45:22.358   907   953 D PackageUpdatedTask: Removing app iconde.ostlertekker.ultraiptv.debug
+12-07 09:45:22.381   500   540 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug.test appid=10131 user=-1: deletePackageX
+12-07 09:45:22.381   500   540 I ActivityManager: Killing 2957:de.ostlertekker.ultraiptv.debug.test/u0a131 (adj 900): stop de.ostlertekker.ultraiptv.debug.test due to deletePackageX
+12-07 09:45:22.492   500   557 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug.test appid=10131 user=0: pkg removed
+12-07 09:45:22.496   500   605 V StorageManagerService: Package de.ostlertekker.ultraiptv.debug.test does not have legacy storage
+12-07 09:45:22.496  1347  1347 I MediaProvider: Invalidating LocalCallingIdentity cache for package de.ostlertekker.ultraiptv.debug.test. Reason: package android.intent.action.PACKAGE_REMOVED
+12-07 09:45:22.521   500   500 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.521   500   500 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.521   500   646 D WifiConfigManager: Remove all networks for app ApplicationInfo{e9881a5 de.ostlertekker.ultraiptv.debug.test}
+12-07 09:45:22.522   500   500 I ConditionProviders: Disallowing condition provider de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.523   500   588 I RollbackManager: broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.523   500   500 W WifiService: Couldn't get PackageInfo for package:de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.523   500   500 D WifiService: Remove settings for package:de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.535   907   907 D Launcher.Model: package removed received de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.535   907   953 D PackageUpdatedTask: Removing app iconde.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.578   500   646 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.578   500   646 D WifiConfigManager: Remove all networks for app ApplicationInfo{c210f1b de.ostlertekker.ultraiptv.debug.test}
+12-07 09:45:22.598   500   646 I PasspointManager: No app ops listener found for de.ostlertekker.ultraiptv.debug.test
+12-07 09:45:22.600  1347  1895 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-07 09:45:22.601  1347  1895 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-07 09:45:22.603   500   785 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-07 09:45:22.604   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-07 09:45:22.611  1347  1895 I MediaProvider: Begin Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }
+12-07 09:45:22.611  1347  1895 I MediaProvider: End Intent { act=android.intent.action.PACKAGE_FULLY_REMOVED dat=package:de.ostlertekker.ultraiptv.debug.test flg=0x5000010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService (has extras) }

@@ -1,0 +1,296 @@
+12-07 09:43:35.223   282   282 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-07 09:43:35.223   329   367 W SurfaceFlinger: Ignoring VSYNC request while display is disconnected
+12-07 09:43:35.223   329   367 W SurfaceFlinger: Ignoring VSYNC request while display is disconnected
+12-07 09:43:35.223   329   368 W SurfaceFlinger: Ignoring VSYNC request while display is disconnected
+12-07 09:43:35.223   329   329 E HWComposer: getDisplayConnectionType: getDisplayConnectionType failed for display 8141241408256768: Unsupported (8)
+12-07 09:43:35.223   329   367 W SurfaceFlinger: Ignoring VSYNC request while display is disconnected
+12-07 09:43:35.223   329   367 W SurfaceFlinger: Ignoring VSYNC request while display is disconnected
+12-07 09:43:35.224   329   329 I FramebufferSurface: framebuffer size has been limited to [1920x1080] from [1920x1080]
+12-07 09:43:35.224   329   329 W HwcComposer: getPerFrameMetadataKeys failed with 8
+12-07 09:43:35.431     0     0 I init    : processing action (sys.init.perf_lsm_hooks=1) from (/system/etc/init/hw/init.rc:1017)
+12-07 09:43:35.437     0     0 I init    : processing action (security.perf_harden=1) from (/system/etc/init/hw/init.rc:1031)
+12-07 09:43:35.440     0     0 I init    : processing action (ro.debuggable=1) from (/system/etc/init/hw/init.rc:1058)
+12-07 09:43:35.239   278   278 I netd    : Setting up StrictController hooks: 59380us
+12-07 09:43:35.239   278   278 I ClatdController: 4.9+ kernel and device shipped with Q+ - clat ebpf should work.
+12-07 09:43:35.239   278   278 I netd    : Initializing ClatdController: 67us
+12-07 09:43:35.446     0     0 I init    : processing action (sys.usb.config=adb && sys.usb.configfs=0) from (/system/etc/init/hw/init.usb.rc:37)
+12-07 09:43:35.449     0     0 I init    : Command 'write /sys/class/android_usb/android0/enable 0' action=sys.usb.config=adb && sys.usb.configfs=0 (/system/etc/init/hw/init.usb.rc:38) took 0ms and failed: Unable to write to file '/sys/class/android_usb/android0/enable': open() failed: Permission denied
+12-07 09:43:35.242   278   278 I netd    : Initializing traffic control: 2888us
+12-07 09:43:35.458     0     0 I init    : Command 'write /sys/class/android_usb/android0/idVendor 18d1' action=sys.usb.config=adb && sys.usb.configfs=0 (/system/etc/init/hw/init.usb.rc:39) took 0ms and failed: Unable to write to file '/sys/class/android_usb/android0/idVendor': open() failed: Permission denied
+12-07 09:43:35.473     0     0 I init    : Command 'write /sys/class/android_usb/android0/idProduct 4EE7' action=sys.usb.config=adb && sys.usb.configfs=0 (/system/etc/init/hw/init.usb.rc:40) took 0ms and failed: Unable to write to file '/sys/class/android_usb/android0/idProduct': open() failed: Permission denied
+12-07 09:43:35.275   359   359 W BatteryNotifier: batterystats service unavailable!
+12-07 09:43:35.489     0     0 I init    : Command 'write /sys/class/android_usb/android0/functions ${sys.usb.config}' action=sys.usb.config=adb && sys.usb.configfs=0 (/system/etc/init/hw/init.usb.rc:41) took 3ms and failed: Unable to write to file '/sys/class/android_usb/android0/functions': open() failed: Permission denied
+12-07 09:43:35.501     0     0 I init    : Command 'write /sys/class/android_usb/android0/enable 1' action=sys.usb.config=adb && sys.usb.configfs=0 (/system/etc/init/hw/init.usb.rc:42) took 2ms and failed: Unable to write to file '/sys/class/android_usb/android0/enable': open() failed: Permission denied
+12-07 09:43:35.308   282   282 I AndroidRuntime: Using default boot image
+12-07 09:43:35.308   282   282 I AndroidRuntime: Leaving lock profiling enabled
+12-07 09:43:35.315   282   282 I zygote64: option[0]=-Xzygote
+12-07 09:43:35.315   282   282 I zygote64: option[1]=exit
+12-07 09:43:35.315   282   282 I zygote64: option[2]=vfprintf
+12-07 09:43:35.315   282   282 I zygote64: option[3]=sensitiveThread
+12-07 09:43:35.315   282   282 I zygote64: option[4]=-verbose:gc
+12-07 09:43:35.315   282   282 I zygote64: option[5]=-XX:PerfettoHprof=true
+12-07 09:43:35.315   282   282 I zygote64: option[6]=-Xprimaryzygote
+12-07 09:43:35.315   282   282 I zygote64: option[7]=-Xms8m
+12-07 09:43:35.315   282   282 I zygote64: option[8]=-Xmx512m
+12-07 09:43:35.315   282   282 I zygote64: option[9]=-XX:HeapGrowthLimit=192m
+12-07 09:43:35.315   282   282 I zygote64: option[10]=-XX:HeapMinFree=512k
+12-07 09:43:35.315   282   282 I zygote64: option[11]=-XX:HeapMaxFree=8m
+12-07 09:43:35.315   282   282 I zygote64: option[12]=-XX:HeapTargetUtilization=0.75
+12-07 09:43:35.315   282   282 I zygote64: option[13]=-Xusejit:true
+12-07 09:43:35.315   282   282 I zygote64: option[14]=-Xjitsaveprofilinginfo
+12-07 09:43:35.315   282   282 I zygote64: option[15]=-XjdwpOptions:suspend=n,server=y
+12-07 09:43:35.315   282   282 I zygote64: option[16]=-XjdwpProvider:default
+12-07 09:43:35.315   282   282 I zygote64: option[17]=-Xopaque-jni-ids:swapable
+12-07 09:43:35.315   282   282 I zygote64: option[18]=-Xlockprofthreshold:500
+12-07 09:43:35.315   282   282 I zygote64: option[19]=-Xcompiler-option
+12-07 09:43:35.315   282   282 I zygote64: option[20]=--instruction-set-variant=x86_64
+12-07 09:43:35.315   282   282 I zygote64: option[21]=-Xcompiler-option
+12-07 09:43:35.315   282   282 I zygote64: option[22]=--instruction-set-features=default
+12-07 09:43:35.315   282   282 I zygote64: option[23]=-Xcompiler-option
+12-07 09:43:35.315   282   282 I zygote64: option[24]=--generate-mini-debug-info
+--
+12-07 09:43:35.346   283   283 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-07 09:43:35.559     0     0 I init    : processing action (vendor.qemu.android.bootanim=0) from (/vendor/etc/init/hw/init.ranchu.rc:102)
+12-07 09:43:35.376   283   283 I AndroidRuntime: Using default boot image
+12-07 09:43:35.376   283   283 I AndroidRuntime: Leaving lock profiling enabled
+12-07 09:43:35.574     0     0 I init    : processing action (qemu.networknamespace=ready) from (/vendor/etc/init/hw/init.ranchu.rc:109)
+12-07 09:43:35.590     0     0 I init    : starting service 'ranchu-net'...
+12-07 09:43:35.386   283   283 I zygote  : option[0]=-Xzygote
+12-07 09:43:35.386   283   283 I zygote  : option[1]=exit
+12-07 09:43:35.386   283   283 I zygote  : option[2]=vfprintf
+12-07 09:43:35.386   283   283 I zygote  : option[3]=sensitiveThread
+12-07 09:43:35.386   283   283 I zygote  : option[4]=-verbose:gc
+12-07 09:43:35.386   283   283 I zygote  : option[5]=-XX:PerfettoHprof=true
+12-07 09:43:35.386   283   283 I zygote  : option[6]=-Xms8m
+12-07 09:43:35.386   283   283 I zygote  : option[7]=-Xmx512m
+12-07 09:43:35.386   283   283 I zygote  : option[8]=-XX:HeapGrowthLimit=192m
+12-07 09:43:35.386   283   283 I zygote  : option[9]=-XX:HeapMinFree=512k
+12-07 09:43:35.386   283   283 I zygote  : option[10]=-XX:HeapMaxFree=8m
+12-07 09:43:35.386   283   283 I zygote  : option[11]=-XX:HeapTargetUtilization=0.75
+12-07 09:43:35.386   283   283 I zygote  : option[12]=-Xusejit:true
+12-07 09:43:35.386   283   283 I zygote  : option[13]=-Xjitsaveprofilinginfo
+12-07 09:43:35.386   283   283 I zygote  : option[14]=-XjdwpOptions:suspend=n,server=y
+12-07 09:43:35.386   283   283 I zygote  : option[15]=-XjdwpProvider:default
+12-07 09:43:35.386   283   283 I zygote  : option[16]=-Xopaque-jni-ids:swapable
+12-07 09:43:35.386   283   283 I zygote  : option[17]=-Xlockprofthreshold:500
+12-07 09:43:35.386   283   283 I zygote  : option[18]=-Xcompiler-option
+12-07 09:43:35.386   283   283 I zygote  : option[19]=--instruction-set-variant=x86_64
+12-07 09:43:35.386   283   283 I zygote  : option[20]=-Xcompiler-option
+12-07 09:43:35.386   283   283 I zygote  : option[21]=--instruction-set-features=default
+12-07 09:43:35.386   283   283 I zygote  : option[22]=-Xcompiler-option
+--
+12-07 09:43:41.329   812   812 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 09:43:41.330   500   500 D SystemServerTiming: MakeConnectivityServiceReady took to complete: 6ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: MakeNetworkPolicyServiceReady
+12-07 09:43:41.330   500   500 D SystemServerTiming: MakeNetworkPolicyServiceReady took to complete: 0ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: PhaseThirdPartyAppsCanStart
+12-07 09:43:41.330   500   500 I SystemServiceManager: Starting phase 600
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600_com.android.server.security.FileIntegrityService
+12-07 09:43:41.330   500   500 D SystemServerTiming: OnBootPhase_600_com.android.server.security.FileIntegrityService took to complete: 0ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600_com.android.server.pm.Installer
+12-07 09:43:41.330   500   500 D SystemServerTiming: OnBootPhase_600_com.android.server.pm.Installer took to complete: 0ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600_com.android.server.os.DeviceIdentifiersPolicyService
+12-07 09:43:41.330   500   500 D SystemServerTiming: OnBootPhase_600_com.android.server.os.DeviceIdentifiersPolicyService took to complete: 0ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600_com.android.server.uri.UriGrantsManagerService$Lifecycle
+12-07 09:43:41.330   500   500 D SystemServerTiming: OnBootPhase_600_com.android.server.uri.UriGrantsManagerService$Lifecycle took to complete: 0ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600_com.android.server.wm.ActivityTaskManagerService$Lifecycle
+12-07 09:43:41.330   500   500 D SystemServerTiming: OnBootPhase_600_com.android.server.wm.ActivityTaskManagerService$Lifecycle took to complete: 0ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600_com.android.server.am.ActivityManagerService$Lifecycle
+12-07 09:43:41.330   500   650 D ConnectivityService: NetReassign [no changes]
+12-07 09:43:41.330   500   500 I ExplicitHealthCheckController: Explicit health checks enabled.
+12-07 09:43:41.330   500   500 I PackageWatchdog: Syncing state, reason: health check state enabled
+12-07 09:43:41.330   500   500 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-07 09:43:41.330   500   500 I PackageWatchdog: Cancelling state sync, nothing to sync
+12-07 09:43:41.330   500   500 D SystemServerTiming: OnBootPhase_600_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 1ms
+12-07 09:43:41.330   500   500 I SystemServerTiming: OnBootPhase_600_com.android.server.pm.DataLoaderManagerService
+12-07 09:43:41.330   500   500 D SystemServerTiming: OnBootPhase_600_com.android.server.pm.DataLoaderManagerService took to complete: 0ms
+--
+12-07 09:43:41.335   818   818 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-07 09:43:41.337   442   848 I goldfish_vpxdec: calling destructor of GoldfishVPX
+12-07 09:43:41.337   438   470 I OMXClient: IOmx service obtained
+12-07 09:43:41.337   442   848 I OMXMaster: makeComponentInstance(OMX.google.vp8.decoder) in android.hardwar process
+12-07 09:43:41.338   500   594 I ActivityManager: Process WebViewLoader-x86_64 (pid 818) has died: psvc PER 
+12-07 09:43:41.338   282   282 I Zygote  : Process 818 exited cleanly (0)
+12-07 09:43:41.546     0     0 I init    : starting service 'vendor.gnss-2-0'...
+12-07 09:43:41.549     0     0 I init    : Control message: Processed ctl.interface_start for 'android.hardware.gnss@2.0::IGnss/default' from pid: 162 (/system/bin/hwservicemanager)
+12-07 09:43:41.338   500   542 I libprocessgroup: Successfully killed process cgroup uid 1037 pid 818 in 0ms
+12-07 09:43:41.346   874   874 I WebViewZygoteInit: Starting WebViewZygoteInit
+12-07 09:43:41.347   442   848 E OMXNodeInstance: getExtensionIndex(0xe8e41740:google.vp8.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+12-07 09:43:41.347   438   470 D MediaCodecInfo: detail feature-tunneled-playback wasn't present to remove
+12-07 09:43:41.347   442   848 E OMXNodeInstance: getExtensionIndex(0xe8e41740:google.vp8.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-07 09:43:41.350   438   470 I OMXClient: IOmx service obtained
+12-07 09:43:41.350   442   848 I OMXMaster: makeComponentInstance(OMX.android.goldfish.vp9.decoder) in android.hardwar process
+12-07 09:43:41.350   442   848 I GoldfishOMXPlugin: makeComponentInstance 'OMX.android.goldfish.vp9.decoder'
+12-07 09:43:41.350   442   848 I GoldfishOMXPlugin: Using goldfish codec for 'vpxdec'
+12-07 09:43:41.350   442   848 I goldfish_vpxdec: calling constructor of GoldfishVPX
+12-07 09:43:41.350   442   848 E OMXNodeInstance: getExtensionIndex(0xe8e41740:android.goldfish.vp9.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+12-07 09:43:41.350   438   470 D MediaCodecInfo: detail feature-tunneled-playback wasn't present to remove
+12-07 09:43:41.350   442   848 W OMXNodeInstance: [0xe8e41740:android.goldfish.vp9.decoder] component does not support metadata mode; using fallback
+12-07 09:43:41.358   442   848 I goldfish_vpxdec: calling destructor of GoldfishVPX
+12-07 09:43:41.360   438   470 I OMXClient: IOmx service obtained
+12-07 09:43:41.360   442   848 I OMXMaster: makeComponentInstance(OMX.google.vp9.decoder) in android.hardwar process
+12-07 09:43:41.360   442   848 E OMXNodeInstance: getExtensionIndex(0xe8e41740:google.vp9.decoder, OMX.google.android.index.configureVideoTunnelMode) ERROR: UnsupportedIndex(0x8000101a)
+12-07 09:43:41.360   438   470 D MediaCodecInfo: detail feature-tunneled-playback wasn't present to remove
+--
+12-07 09:43:44.915  1443  1443 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 09:43:44.916   500   541 W ActivityManager: Slow operation: 179ms so far, now at startProcess: done updating battery stats
+12-07 09:43:44.916   500   541 W ActivityManager: Slow operation: 179ms so far, now at startProcess: building log message
+12-07 09:43:44.916   500   541 I ActivityManager: Start proc 1556:android.process.media/u0a64 for content provider {com.android.providers.media/com.android.providers.media.LegacyMediaProvider}
+12-07 09:43:44.916   500   541 W ActivityManager: Slow operation: 179ms so far, now at startProcess: starting to update pids map
+12-07 09:43:44.916   500   541 W ActivityManager: Slow operation: 179ms so far, now at startProcess: done updating pids map
+12-07 09:43:44.919   500   500 W Looper  : Slow dispatch took 120ms main h=android.os.Handler c=android.database.-$$Lambda$ContentObserver$MgqiYb2qvgLhoXTioYXq9MvvpNk@90376ab m=0
+12-07 09:43:44.919   500   500 W Looper  : Slow delivery took 211ms main h=android.os.Handler c=android.database.-$$Lambda$ContentObserver$MgqiYb2qvgLhoXTioYXq9MvvpNk@7e3d108 m=0
+12-07 09:43:44.923   500   528 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.923   500   528 I chatty  : uid=1000(system) Binder:500_1 identical 3 lines
+12-07 09:43:44.923   500   528 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924  1022  1328 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924  1022  1215 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924  1022  1211 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924  1372  1441 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924   711  1396 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924   693  1241 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924   711   967 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.924  1022  1248 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.925  1022  1249 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.925  1022  1240 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.925   500   643 I NetworkPolicy: No policy for subscriber 310260...; generating default policy
+12-07 09:43:44.925  1022  1051 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.927   500   643 W BestClock: java.time.DateTimeException: Missing NTP fix
+12-07 09:43:44.932  1022  1022 D TelephonyProvider: subIdString = 1 subId = 1
+12-07 09:43:44.932   711   711 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+--
+12-07 09:43:44.946  1443  1443 I AndroidRuntime: Using default boot image
+12-07 09:43:44.946  1443  1443 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-07 09:43:44.946  1443  1443 I AndroidRuntime: Leaving lock profiling enabled
+12-07 09:43:44.946  1443  1443 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-07 09:43:44.947   500   500 W Looper  : Drained
+12-07 09:43:44.948   500   643 W BestClock: java.time.DateTimeException: Missing NTP fix
+12-07 09:43:44.948   500   643 W BestClock: java.time.DateTimeException: Missing NTP fix
+12-07 09:43:44.949  1443  1443 I app_process: Core platform API reporting enabled, enforcing=false
+12-07 09:43:44.971  1556  1556 I d.process.medi: The ClassLoaderContext is a special shared library.
+12-07 09:43:44.980  1556  1556 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 09:43:44.980  1556  1556 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-07 09:43:44.981  1556  1556 I d.process.medi: The ClassLoaderContext is a special shared library.
+12-07 09:43:44.987   500   535 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+12-07 09:43:44.987   500   535 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+12-07 09:43:44.988   500  1480 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988   500  1480 I chatty  : uid=1000(system) Binder:500_10 identical 2 lines
+12-07 09:43:44.988   500  1480 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988   711   998 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988   500  1480 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988   711   967 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988  1022  1576 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988   693  1241 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988  1022  1049 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988  1022  1240 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988  1022  1249 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988  1022  1051 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988  1022  1211 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+12-07 09:43:44.988  1022  1215 D TelephonyRegistryManager: onSubscriptionsChangedListener callback received.
+--
+12-07 09:43:45.500  1443  1443 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-07 09:43:45.502   500   595 I InputDispatcher: Dropping KEY event because there is no focused window or focused application in display 0.
+12-07 09:43:45.494   500  1004 W StorageManagerService: Reporting emulated;0 unmounted due to system locked
+12-07 09:43:45.502   500   528 W InputManager: Input event injection from pid 1443 failed.
+12-07 09:43:45.505   375   388 I adbd    : jdwp connection from 1627
+12-07 09:43:45.506  1022  1022 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+12-07 09:43:45.506  1022  1022 I chatty  : uid=1001(radio) com.android.phone identical 2 lines
+12-07 09:43:45.506  1022  1022 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+12-07 09:43:45.509   711   711 V KeyguardUpdateMonitor: action android.intent.action.SIM_STATE_CHANGED state: LOADED slotId: 0 subid: 1
+12-07 09:43:45.509   711   711 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-07 09:43:45.509  1022  1022 I PhoneGlobals: Dismissing depersonal panel
+12-07 09:43:45.510   500   595 I InputDispatcher: Dropping KEY event because there is no focused window or focused application in display 0.
+12-07 09:43:45.510  1443  1443 D AndroidRuntime: Shutting down VM
+12-07 09:43:45.512   711   711 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=Android carrierName=No service nameSource=0 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@f6b104 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-07 09:43:45.514   711   711 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-07 09:43:45.514   711   711 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=Android carrierName=No service nameSource=0 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@10c6ed mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-07 09:43:45.514   711   711 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-07 09:43:45.514   711   711 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=Android carrierName=No service nameSource=0 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@c0f1922 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-07 09:43:45.515   500   542 I libprocessgroup: Successfully killed process cgroup uid 10115 pid 1488 in 42ms
+12-07 09:43:45.515   711   711 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-07 09:43:45.515   711   711 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=Android carrierName=No service nameSource=0 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@9bfe4e9 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-07 09:43:45.522   711   711 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-07 09:43:45.522   711   711 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=Android carrierName=No service nameSource=0 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@2b5e32 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-07 09:43:45.523   711   711 D KeyguardUpdateMonitor: handleSimStateChange(subId=1, slotId=0, state=5)
+12-07 09:43:45.526  1022  1022 I Telephony: handleVideoCapabilitesChanged. Video capability - false
+12-07 09:43:45.526  1022  1022 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-07 09:43:45.526  1022  1022 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-07 09:43:45.526  1022  1022 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=19, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 1001 AdministratorUids: [] RequestorUid: 1001 RequestorPackageName: com.android.phone] ] with score 0 and providerId 0
+12-07 09:43:45.527   282   282 D Zygote  : Forked child process 1649
+12-07 09:43:45.527   282   282 I Zygote  : Process 1488 exited due to signal 9 (Killed)
+12-07 09:43:45.510   500   528 W InputManager: Input event injection from pid 1443 failed.
+12-07 09:43:45.528   500   541 W ActivityManager: Slow operation: 122ms so far, now at startProcess: returned from zygote!
+12-07 09:43:45.528   500   541 W ActivityManager: Slow operation: 122ms so far, now at startProcess: done updating battery stats
+12-07 09:43:45.528   500   541 W ActivityManager: Slow operation: 122ms so far, now at startProcess: building log message
+12-07 09:43:45.528   500   541 I ActivityManager: Start proc 1649:com.android.dialer/u0a99 for broadcast {com.android.dialer/com.android.dialer.app.voicemail.LegacyVoicemailNotificationReceiver}
+12-07 09:43:45.528   500   541 W ActivityManager: Slow operation: 122ms so far, now at startProcess: starting to update pids map
+12-07 09:43:45.529   500   541 W ActivityManager: Slow operation: 122ms so far, now at startProcess: done updating pids map
+12-07 09:43:45.529   500   541 W ActivityManager: Slow operation: 108ms so far, now at startProcess: asking zygote to start proc
+--
+12-07 09:44:08.412  2357  2357 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-07 09:44:08.414  2357  2357 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+12-07 09:44:08.414  2357  2357 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-07 09:44:08.414  2357  2357 I AndroidRuntime: Using default boot image
+12-07 09:44:08.414  2357  2357 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-07 09:44:08.414  2357  2357 I AndroidRuntime: Leaving lock profiling enabled
+12-07 09:44:08.414  2357  2357 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-07 09:44:08.415  2357  2357 I app_process: Core platform API reporting enabled, enforcing=false
+12-07 09:44:08.445  2357  2357 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-07 09:44:08.445  2357  2357 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-07 09:44:08.447  2357  2357 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-07 09:44:08.448  2357  2357 I app_process: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.454  2357  2357 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-07 09:44:08.456  2357  2357 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-07 09:44:08.458   500  1304 I ActivityManager: Force stopping de.ostlertekker.ultraiptv.debug appid=10130 user=0: start instr
+12-07 09:44:08.459   500  1304 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+12-07 09:44:08.459   500   541 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+12-07 09:44:08.464   282   282 D Zygote  : Forked child process 2369
+12-07 09:44:08.464   500   541 I ActivityManager: Start proc 2369:de.ostlertekker.ultraiptv.debug/u0a130 for added application de.ostlertekker.ultraiptv.debug
+12-07 09:44:08.467  2369  2369 I ultraiptv.debu: Late-enabling -Xcheck:jni
+12-07 09:44:08.474  2369  2369 I ultraiptv.debu: Unquickening 12 vdex files!
+12-07 09:44:08.474  2369  2369 W ultraiptv.debu: Unexpected CPU variant for X86 using defaults: x86_64
+12-07 09:44:08.476   375   388 I adbd    : jdwp connection from 2369
+12-07 09:44:08.487  2369  2369 W ActivityThread: Package uses different ABI(s) than its instrumentation: package[de.ostlertekker.ultraiptv.debug]: x86_64, null instrumentation[de.ostlertekker.ultraiptv.debug.test]: null, null
+12-07 09:44:08.488  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.842   500   531 I RoleManagerService: Granting default roles...
+12-07 09:44:08.489  2369  2369 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 1 line
+12-07 09:44:08.490  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.921  2369  2369 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 09:44:08.921  2369  2369 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 09:44:08.922  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.923  2369  2369 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 09:44:08.923  2369  2369 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-07 09:44:08.923  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:08.924  2369  2369 I chatty  : uid=10130(u0_a130) de.ostlertekker.ultraiptv.debug identical 2 lines
+12-07 09:44:08.924  2369  2369 I ultraiptv.debu: The ClassLoaderContext is a special shared library.
+12-07 09:44:09.361  2369  2369 W ultraiptv.debu: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Landroid/app/Activity;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-07 09:44:09.361  2369  2369 W ultraiptv.debu: Accessing hidden method Landroid/app/Instrumentation;->execStartActivity(Landroid/content/Context;Landroid/os/IBinder;Landroid/os/IBinder;Ljava/lang/String;Landroid/content/Intent;ILandroid/os/Bundle;)Landroid/app/Instrumentation$ActivityResult; (greylist, linking, allowed)
+12-07 09:44:09.363  2369  2369 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+--
+12-07 09:45:21.350  2357  2357 D AndroidRuntime: Shutting down VM
+12-07 09:45:21.383   299  1534 D goldfish-address-space: claimShared: Ask to claim region [0x3fac6b000 0x3fb454000]
+12-07 09:45:21.401   299  1534 D goldfish-address-space: claimShared: Ask to claim region [0x3fc7e9000 0x3fcfd2000]
+12-07 09:45:21.402   299  1534 D goldfish-address-space: claimShared: Ask to claim region [0x3fcfd2000 0x3fd7bb000]
+12-07 09:45:21.468   711   726 I ndroid.systemu: NativeAlloc concurrent copying GC freed 4062(279KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6391KB/12MB, paused 19us total 154.773ms
+12-07 09:45:21.678     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-07 09:45:21.680     0     0 I binder  : undelivered transaction 151098, process died.
+12-07 09:45:21.486   500   785 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ LISTEN id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&FOREGROUND Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: de.ostlertekker.ultraiptv.debug] ], android.os.BinderProxy@9039684)
+12-07 09:45:21.487   329   329 E Layer   : [Surface(name=Task=1)/@0xbca9b75 - animation-leash#0] No local sync point found
+12-07 09:45:21.487   329   329 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-07 09:45:21.487   329   329 E Layer   : [Surface(name=Task=1)/@0xbca9b75 - animation-leash#0] No local sync point found
+12-07 09:45:21.487   329   329 E Layer   : [Surface(name=Task=10)/@0xb05faf9 - animation-leash#0] No local sync point found
+12-07 09:45:21.693     0     0 I binder  : undelivered transaction 151110, process died.
+12-07 09:45:21.755     0     0 I binder  : undelivered transaction 151226, process died.
+12-07 09:45:21.759     0     0 I binder  : undelivered transaction 151104, process died.
+12-07 09:45:21.763     0     0 I binder  : undelivered transaction 151225, process died.
+12-07 09:45:21.487   329   329 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-07 09:45:21.487   329   329 E Layer   : [Surface(name=Task=10)/@0xb05faf9 - animation-leash#0] No local sync point found
+12-07 09:45:21.579   500  2931 D HostConnection: HostConnection::get() New Host Connection established 0x70fa698ebdd0, tid 2931
+12-07 09:45:21.590   500   534 W ActivityManager: setHasOverlayUi called on unknown pid: 2369
+12-07 09:45:21.600   282   282 I Zygote  : Process 2369 exited due to signal 9 (Killed)
+12-07 09:45:21.607   500   542 I libprocessgroup: Successfully killed process cgroup uid 10130 pid 2369 in 289ms
+12-07 09:45:21.608   500  2931 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-07 09:45:21.707   500  2931 D EGL_emulation: eglCreateContext: 0x70fa599a3a60: maj 3 min 0 rcv 3
+12-07 09:45:21.739   500  2931 D EGL_emulation: eglMakeCurrent: 0x70fa599a3a60: ver 3 0 (tinfo 0x70f9f99a1230) (first time)
+12-07 09:45:21.870   329   329 E Layer   : [Surface(name=Task=1)/@0xbca9b75 - animation-leash#0] No local sync point found

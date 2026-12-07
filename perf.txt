@@ -1,0 +1,1 @@
+Live-TV Senderliste scrollen | Frames 69 | Ruckler 69 (100.00%) | p50 42ms | p90 73ms | p99 89ms | langsamer UI-Thread 41
