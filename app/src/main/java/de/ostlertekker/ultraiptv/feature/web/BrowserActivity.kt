@@ -54,6 +54,11 @@ import javax.inject.Inject
 class BrowserActivity : ComponentActivity() {
     @Inject lateinit var engine: PlayerEngine
     @Inject lateinit var adblocker: de.ostlertekker.ultraiptv.feature.web.adblock.AdblockManager
+    @Inject lateinit var settingsRepo: de.ostlertekker.ultraiptv.core.data.SettingsRepository
+    /** Bildwiederholrate an Videos anpassen (wie im Player): Einstellung, ursprünglicher Modus, zuletzt gemeldete Video-Bildrate. */
+    @Volatile private var matchFps = true
+    private var originalModeId = 0
+    private var videoFps = 0f
     /** Host und Ausnahmen der gerade angezeigten Seite (für Drittanbieter-Erkennung und Seiten-Ausnahmen). */
     @Volatile private var pageHost: String? = null
     @Volatile private var pageFlags: de.ostlertekker.ultraiptv.feature.web.adblock.FilterEngine.PageFlags? = null
@@ -64,6 +69,30 @@ class BrowserActivity : ComponentActivity() {
         fun open(context: Context) = context.startActivity(Intent(context, BrowserActivity::class.java))
         private const val START = "https://ultra.start/"
         private const val SEARCH = "https://duckduckgo.com/?q="
+        /**
+         * Misst die Bildrate laufender Videos über requestVideoFrameCallback (Abstand der Medienzeit zwischen Bildern, Median)
+         * und meldet sie auf eine Standardrate gerundet; 0, wenn kein Video mehr läuft.
+         */
+        private val FPS_SCRIPT = """
+(function(){ if (window.__ultraFps) return; window.__ultraFps = 1;
+  var RATES=[23.976,24,25,29.97,30,48,50,59.94,60], last=-1, watching=new WeakSet();
+  function snap(f){ var b=0,d=1e9; for(var i=0;i<RATES.length;i++){var x=Math.abs(RATES[i]-f)/RATES[i]; if(x<d){d=x;b=RATES[i];}} return d<0.03?b:0; }
+  function send(f){ if(f!==last){ last=f; try{ UltraFps.report(f); }catch(e){} } }
+  function watch(v){ if(watching.has(v)||!v.requestVideoFrameCallback) return; watching.add(v);
+    var prev=null, d=[];
+    function cb(now, m){ if(prev!==null){ var dt=m.mediaTime-prev; if(dt>0.005&&dt<0.2) d.push(dt); }
+      prev=m.mediaTime;
+      if(d.length>=40){ var s=d.slice().sort(function(a,b){return a-b;}); var f=snap(1/s[Math.floor(s.length/2)]); if(f) send(f); d=[]; }
+      if(!v.paused&&!v.ended) v.requestVideoFrameCallback(cb); else { prev=null; d=[]; watching.delete(v); }
+    }
+    v.requestVideoFrameCallback(cb);
+  }
+  document.addEventListener('playing', function(e){ if(e.target&&e.target.tagName==='VIDEO') watch(e.target); }, true);
+  function idle(){ var vs=document.querySelectorAll('video'), any=false; for(var i=0;i<vs.length;i++){ if(!vs[i].paused&&!vs[i].ended) any=true; } if(!any) send(0); }
+  document.addEventListener('pause', function(){ setTimeout(idle, 4000); }, true);
+  document.addEventListener('ended', function(){ setTimeout(idle, 1000); }, true);
+})();
+""".trimIndent()
         /** Dateiendungen von Video-/Audio-Teilstücken (HLS/DASH), die nicht gefiltert werden. */
         private val MEDIA_SEGMENTS = setOf("ts", "m4s", "m4a", "m4v", "aac", "mp4", "cmfv", "cmfa", "webm", "mp3")
         private val DEFAULTS = listOf(
@@ -119,6 +148,15 @@ class BrowserActivity : ComponentActivity() {
                 androidx.webkit.WebViewCompat.addDocumentStartJavaScript(web, de.ostlertekker.ultraiptv.feature.web.adblock.AdblockScripts.ANTI_ADBLOCK, setOf("*"))
         }
         lifecycleScope.launch { adblocker.engine.collect { e -> registerGenericCss(e) } }
+        // Bildrate laufender Videos messen (z. B. 50 fps bei ZDF/ARD) und im Vollbild den passenden Anzeigemodus wählen –
+        // 50-fps-Video auf einem 60-Hz-Bild ruckelt sonst gleichmäßig („Mikroruckler“)
+        originalModeId = window.attributes.preferredDisplayModeId
+        lifecycleScope.launch { matchFps = runCatching { settingsRepo.current().matchFrameRate }.getOrDefault(true) }
+        web.addJavascriptInterface(FpsBridge(), "UltraFps")
+        runCatching {
+            if (androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.DOCUMENT_START_SCRIPT))
+                androidx.webkit.WebViewCompat.addDocumentStartJavaScript(web, FPS_SCRIPT, setOf("*"))
+        }
         if (savedInstanceState != null) web.restoreState(savedInstanceState) else showStart()
         Toast.makeText(this, tr("Pfeiltasten: Zeiger · OK: Klick · Zurück lang: ULTRA IPTV"), Toast.LENGTH_LONG).show()
     }
@@ -247,8 +285,10 @@ class BrowserActivity : ComponentActivity() {
                 root.addView(view, root.indexOfChild(cursor), FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
                 bar.visibility = View.GONE
                 cursor.visibility = View.GONE   // erscheint wieder bei der nächsten Pfeiltaste
+                applyVideoFps(videoFps)
             }
             override fun onHideCustomView() {
+                applyVideoFps(0f)
                 fullView?.let { root.removeView(it) }
                 fullView = null; fullCallback?.onCustomViewHidden(); fullCallback = null
                 bar.visibility = View.VISIBLE
@@ -570,8 +610,31 @@ class BrowserActivity : ComponentActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) { super.onSaveInstanceState(outState); web.saveState(outState) }
-    override fun onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause() }
-    override fun onResume() { super.onResume(); web.onResume() }
+    override fun onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); applyVideoFps(0f) }
+
+    /** Meldungen des Bildraten-Skripts (aus allen Frames der Seite). */
+    private inner class FpsBridge {
+        @android.webkit.JavascriptInterface fun report(fps: Float) = runOnUiThread {
+            videoFps = fps
+            if (fullView != null) applyVideoFps(fps)
+        }
+    }
+
+    /** Anzeigemodus mit passender Bildwiederholrate wählen (nur bei exakt passendem Modus); 0 = ursprünglichen Modus wiederherstellen. */
+    private fun applyVideoFps(fps: Float) {
+        runCatching {
+            val attrs = window.attributes
+            val target = if (fps <= 1f || !matchFps) originalModeId else {
+                val display = window.decorView.display ?: return
+                val cur = display.mode
+                val modes = display.supportedModes.map { de.ostlertekker.ultraiptv.core.player.DisplayModeInfo(it.modeId, it.physicalWidth, it.physicalHeight, it.refreshRate) }
+                de.ostlertekker.ultraiptv.core.player.UltraQualityEngine.pickDisplayMode(modes,
+                    de.ostlertekker.ultraiptv.core.player.DisplayModeInfo(cur.modeId, cur.physicalWidth, cur.physicalHeight, cur.refreshRate), fps)?.id ?: return
+            }
+            if (attrs.preferredDisplayModeId != target) { attrs.preferredDisplayModeId = target; window.attributes = attrs }
+        }
+    }
+    override fun onResume() { super.onResume(); web.onResume(); if (fullView != null) applyVideoFps(videoFps) }
     override fun onDestroy() {
         runCatching { (web.parent as? ViewGroup)?.removeView(web); web.stopLoading(); web.destroy() }
         super.onDestroy()
