@@ -1,6 +1,6 @@
 ## Open-Source-Lizenzen
 
-ULTRA IPTV verwendet die folgenden Programmbibliotheken, Schriften und Daten anderer Urheber. Wir danken allen Beteiligten. Die vollständigen Lizenztexte lassen sich unten auf dieser Seite einzeln anzeigen.
+ULTRA IPTV verwendet die folgenden Programmbibliotheken, Schriften und Daten anderer Urheber. Wir danken allen Beteiligten. Die vollständigen Lizenztexte lassen sich oben auf dieser Seite einzeln anzeigen.
 
 ## Apache License 2.0
 
@@ -26,7 +26,7 @@ FFmpeg (ffmpeg.org), nur Audio-Decoder, ohne GPL- und „nonfree“-Bausteine. D
 
 ## SIL Open Font License 1.1 – Schriften
 
-Die mitgelieferten Schriften (Audiowide, Bebas Neue, Comfortaa, Exo 2, Inter, Lexend, Manrope, Montserrat, Nunito, Orbitron, Oswald, Playfair Display, Poppins, Press Start 2P, Rajdhani, Righteous, Russo One, Space Grotesk, Teko, Titillium Web) stehen unter der SIL Open Font License 1.1. Die Urheberangaben der einzelnen Schriften stehen in der Liste „Schriften – Urheber“ unten.
+Die mitgelieferten Schriften (Audiowide, Bebas Neue, Comfortaa, Exo 2, Inter, Lexend, Manrope, Montserrat, Nunito, Orbitron, Oswald, Playfair Display, Poppins, Press Start 2P, Rajdhani, Righteous, Russo One, Space Grotesk, Teko, Titillium Web) stehen unter der SIL Open Font License 1.1. Die Urheberangaben der einzelnen Schriften stehen in der Liste „Schriften – Urheber“ oben.
 
 ## Filterlisten des Browser-Werbeblockers
 
