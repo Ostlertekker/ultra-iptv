@@ -1225,5 +1225,7 @@
 "kein passender Modus für {0} fps": "{0} fps için uygun mod yok",
 "{0} Hz angefordert": "{0} Hz istendi",
 "Mögliche Bildraten: {0}": "Kullanılabilir yenileme hızları: {0}",
-"Umschaltung: {0}": "Geçiş: {0}"
+"Umschaltung: {0}": "Geçiş: {0}",
+"keiner": "yok",
+"Abrufe der Seite gesehen: {0}": "Görülen sayfa istekleri: {0}"
 }

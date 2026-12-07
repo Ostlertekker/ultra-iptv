@@ -14,7 +14,21 @@ object WebStreams {
     private val MANIFEST = Regex("""\.(m3u8|mpd)$""")
     private val PROGRESSIVE = Regex("""\.(mp4|m4v)$""")
     /** Dienste, deren Videos nicht aus der Seite gelöst werden (Nutzungsbedingungen bzw. technische Sperren). */
-    private val EXCLUDED = listOf("youtube.com", "googlevideo.com", "ytimg.com", "twitch.tv", "ttvnw.net", "jtvnw.net")
+    /** Am Inhaltstyp erkannte Manifeste (Adresse ohne Endung): URL → "hls"/"dash". */
+    val typeHints = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    /** "hls", "dash" oder null – auch für Adressen wie „…/master.m3u8/token“ oder „?format=mpd“. */
+    fun manifestType(url: String): String? {
+        typeHints[url]?.let { return it }
+        val l = url.lowercase()
+        return when {
+            Regex("""\.m3u8|format=m3u8""").containsMatchIn(l) -> "hls"
+            Regex("""\.mpd|format=mpd|manifest\(format=mpd""").containsMatchIn(l) -> "dash"
+            else -> null
+        }
+    }
+
+    val EXCLUDED = listOf("youtube.com", "googlevideo.com", "ytimg.com", "twitch.tv", "ttvnw.net", "jtvnw.net")
 
     /** Manifest-Hinweise irgendwo in der Adresse (z. B. „…/master.m3u8/…“, „?format=m3u8“, „manifest(format=mpd-…)“). */
     private val MANIFEST_ANYWHERE = Regex("""\.m3u8|\.mpd|format=m3u8|format=mpd|manifest\(format=""")

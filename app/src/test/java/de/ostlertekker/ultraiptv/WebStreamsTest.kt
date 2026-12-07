@@ -21,4 +21,12 @@ class WebStreamsTest {
         assertEquals(0, WebStreams.kind("https://rr1---sn.googlevideo.com/videoplayback/x.mp4", "rr1---sn.googlevideo.com"))
         assertEquals(0, WebStreams.kind("https://www.youtube.com/a.m3u8", "www.youtube.com"))
     }
+
+    @org.junit.Test fun manifestTypeErkennung() {
+        org.junit.Assert.assertEquals("hls", WebStreams.manifestType("https://a.akamaized.net/x/master.m3u8/t=1"))
+        org.junit.Assert.assertEquals("dash", WebStreams.manifestType("https://c.net/v.ism/manifest(format=mpd-time-csf)"))
+        org.junit.Assert.assertNull(WebStreams.manifestType("https://c.net/video/abc"))
+        WebStreams.typeHints["https://c.net/video/abc"] = "hls"
+        org.junit.Assert.assertEquals("hls", WebStreams.manifestType("https://c.net/video/abc"))
+    }
 }
