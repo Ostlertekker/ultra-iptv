@@ -338,19 +338,19 @@ class UiSmokeTest {
 
     @Test fun f_legal() {
         // Rechtliches: Datenschutzerklärung und Lizenzen öffnen und durchblättern.
-        // ▶ aus der linken Leiste landet auf Höhe von „Rechtliches“ beim untersten Eintrag („Schriften – Urheber“);
-        // von dort 5× ▲ = Datenschutzerklärung, 4× ▲ = Open-Source-Lizenzen.
+        // ▶ aus der linken Leiste landet je nach Höhe auf irgendeinem Eintrag; darum erst ganz nach unten
+        // („Schriften – Urheber“), von dort 5× ▲ = Datenschutzerklärung, 4× ▲ = Open-Source-Lizenzen.
         openRoute(Routes.SETTINGS).use {
             keys("Einstellungen betreten", D)
             keys("zu Rechtliches", *IntArray(12) { D }, pauseMs = 450)
             Thread.sleep(800); shot("rechtliches")
-            keys("zur Datenschutzerklärung", R, U, U, U, U, U, pauseMs = 450)
+            keys("zur Datenschutzerklärung", R, *IntArray(10) { D }, U, U, U, U, U, pauseMs = 400)
             keys("Datenschutz öffnen", OK, pauseMs = 600); Thread.sleep(1200); shot("datenschutz_1")
             assertTrue("Datenschutzerklärung angezeigt", device.hasObject(androidx.test.uiautomator.By.textContains("OSTLERTEKKER & HORSTYHAZE")))
             keys("Datenschutz blättern", *IntArray(12) { D }, pauseMs = 250); Thread.sleep(600); shot("datenschutz_2")
             keys("zurück zur Übersicht", BACK, pauseMs = 900); shot("rechtliches_zurueck")
             assertResponsive("Rechtliches")
-            keys("zur Leiste und zu den Lizenzen", L, R, U, U, U, U, pauseMs = 450)
+            keys("zur Leiste und zu den Lizenzen", L, R, *IntArray(10) { D }, U, U, U, U, pauseMs = 400)
             keys("Lizenzen öffnen", OK, pauseMs = 600); Thread.sleep(1200); shot("lizenzen_1")
             assertTrue("Lizenzseite angezeigt", device.hasObject(androidx.test.uiautomator.By.textContains("full text")) || device.hasObject(androidx.test.uiautomator.By.textContains("Volltext")))
             keys("Lizenzen blättern", *IntArray(14) { D }, pauseMs = 250); Thread.sleep(600); shot("lizenzen_2")
