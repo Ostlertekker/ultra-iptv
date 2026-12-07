@@ -16,14 +16,24 @@ object WebStreams {
     /** Dienste, deren Videos nicht aus der Seite gelöst werden (Nutzungsbedingungen bzw. technische Sperren). */
     private val EXCLUDED = listOf("youtube.com", "googlevideo.com", "ytimg.com", "twitch.tv", "ttvnw.net", "jtvnw.net")
 
+    /** Manifest-Hinweise irgendwo in der Adresse (z. B. „…/master.m3u8/…“, „?format=m3u8“, „manifest(format=mpd-…)“). */
+    private val MANIFEST_ANYWHERE = Regex("""\.m3u8|\.mpd|format=m3u8|format=mpd|manifest\(format=""")
+
     /** Art des Abrufs: 2 = Manifest (HLS/DASH), 1 = MP4-Datei, 0 = kein Video. */
     fun kind(url: String, host: String): Int {
         if (EXCLUDED.any { host == it || host.endsWith(".$it") }) return 0
-        val path = url.substringBefore('?').substringBefore('#').lowercase()
+        val lower = url.lowercase()
+        val path = lower.substringBefore('?').substringBefore('#')
         return when {
-            MANIFEST.containsMatchIn(path) -> 2
+            MANIFEST.containsMatchIn(path) || MANIFEST_ANYWHERE.containsMatchIn(lower) -> 2
             PROGRESSIVE.containsMatchIn(path) -> 1
             else -> 0
         }
+    }
+
+    /** Sieht nach Video-Teilstück oder -Manifest aus (nur für die Anzeige in der Video-Info). */
+    fun looksLikeMedia(url: String): Boolean {
+        val p = url.lowercase().substringBefore('?')
+        return MANIFEST_ANYWHERE.containsMatchIn(url.lowercase()) || Regex("""\.(ts|m4s|m4v|mp4|aac|cmfv|cmfa|m4a)$""").containsMatchIn(p)
     }
 }
