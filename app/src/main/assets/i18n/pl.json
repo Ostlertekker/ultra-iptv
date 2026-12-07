@@ -1225,5 +1225,7 @@
 "kein passender Modus für {0} fps": "brak pasującego trybu dla {0} fps",
 "{0} Hz angefordert": "zażądano {0} Hz",
 "Mögliche Bildraten: {0}": "Dostępne częstotliwości: {0}",
-"Umschaltung: {0}": "Przełączanie: {0}"
+"Umschaltung: {0}": "Przełączanie: {0}",
+"keiner": "brak",
+"Abrufe der Seite gesehen: {0}": "Widziane żądania strony: {0}"
 }

@@ -1225,5 +1225,7 @@
 "kein passender Modus für {0} fps": "no matching mode for {0} fps",
 "{0} Hz angefordert": "{0} Hz requested",
 "Mögliche Bildraten: {0}": "Available refresh rates: {0}",
-"Umschaltung: {0}": "Switching: {0}"
+"Umschaltung: {0}": "Switching: {0}",
+"keiner": "none",
+"Abrufe der Seite gesehen: {0}": "Page requests seen: {0}"
 }

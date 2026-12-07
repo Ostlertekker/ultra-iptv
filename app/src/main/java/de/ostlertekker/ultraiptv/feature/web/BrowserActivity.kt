@@ -89,6 +89,14 @@ class BrowserActivity : ComponentActivity() {
   var sentSrc={};
   function streamOut(u){ if(!u||sentSrc[u]||!/^https?:/i.test(u)) return; var p=u.split('?')[0].split('#')[0].toLowerCase();
     if(/\.(m3u8|mpd|mp4|m4v|ts|m4s)$/.test(p)||/\.m3u8|\.mpd|format=m3u8|format=mpd|manifest\(format=/i.test(u)){ sentSrc[u]=1; try{UltraFps.stream(u);}catch(e){} } }
+  // fetch/XHR der Seite: Manifeste auch ohne Dateiendung am Inhaltstyp erkennen (application/vnd.apple.mpegurl, dash+xml)
+  function ctOut(u,ct){ try{ if(!u||sentSrc[u]) return; ct=(ct||'').toLowerCase(); streamOut(u);
+    if(!sentSrc[u]&&/mpegurl|dash\+xml/.test(ct)){ sentSrc[u]=1; UltraFps.stream2(u,ct); } }catch(e){} }
+  try{ if(window.fetch){ var of=window.fetch; window.fetch=function(i,o){ var u; try{ u=new URL(typeof i==='string'?i:(i&&i.url)||String(i), location.href).href; }catch(e){}
+    var pr=of.apply(this,arguments); try{ pr.then(function(r){ ctOut(r&&r.url||u, r&&r.headers&&r.headers.get('content-type')); },function(){}); }catch(e){} return pr; }; } }catch(e){}
+  try{ var xo=XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open=function(m,u){ try{ var x=this, a=new URL(u, location.href).href;
+    x.addEventListener('readystatechange',function(){ if(x.readyState===2){ try{ ctOut(x.responseURL||a, x.getResponseHeader('content-type')); }catch(e){} } }); }catch(e){}
+    return xo.apply(this,arguments); }; }catch(e){}
   // Ressourcenliste ist standardmäßig auf 250 Einträge begrenzt – auf großen Seiten kommt das Video sonst nie an
   try{ performance.setResourceTimingBufferSize(20000); }catch(e){}
   try{ new PerformanceObserver(function(l){ l.getEntries().forEach(function(e){ streamOut(e.name); }); }).observe({type:'resource', buffered:true}); }catch(e){}
@@ -290,7 +298,7 @@ class BrowserActivity : ComponentActivity() {
                 return false
             }
             override fun onPageStarted(view: WebView, u: String?, favicon: android.graphics.Bitmap?) {
-                streamUrl = null; streamKind = 0; pageDrm = false; streamHinted = false; lastMediaHint = null; updatePlayerButtons()
+                streamUrl = null; streamKind = 0; pageDrm = false; streamHinted = false; lastMediaHint = null; reqSeen = 0; updatePlayerButtons()
                 showUrl(u)
                 val host = runCatching { android.net.Uri.parse(u).host?.lowercase() }.getOrNull()
                 pageHost = host
@@ -672,8 +680,10 @@ class BrowserActivity : ComponentActivity() {
     override fun onPause() { super.onPause(); CookieManager.getInstance().flush(); web.onPause(); applyVideoFps(0f) }
 
     /** Videostream der Seite merken (HLS/DASH-Manifest bevorzugt, sonst MP4-Datei); Werbe-Server ausgenommen. */
+    @Volatile private var reqSeen = 0
     private fun detectStream(r: WebResourceRequest) {
         if (r.isForMainFrame) return
+        reqSeen++
         offerStream(r.url)
     }
 
@@ -741,6 +751,18 @@ class BrowserActivity : ComponentActivity() {
         @android.webkit.JavascriptInterface fun drm() = runOnUiThread {
             if (!pageDrm) toastOnce(tr("Dieses Video ist kopiergeschützt und läuft nur im Browser"))
             pageDrm = true; updatePlayerButtons(); updateInfo()
+        }
+        /** Manifest, das nur am Inhaltstyp erkannt wurde (Adresse ohne .m3u8/.mpd). */
+        @android.webkit.JavascriptInterface fun stream2(u: String, ct: String) {
+            val uri = runCatching { android.net.Uri.parse(u) }.getOrNull() ?: return
+            val host = uri.host?.lowercase() ?: return
+            if (de.ostlertekker.ultraiptv.core.player.WebStreams.kind(u, host) == 0 && !de.ostlertekker.ultraiptv.core.player.WebStreams.EXCLUDED.any { host == it || host.endsWith(".$it") }) {
+                lastMediaHint = host + "/…" + (uri.path ?: "").takeLast(40)
+                de.ostlertekker.ultraiptv.core.player.WebStreams.typeHints[u] = if (ct.contains("dash")) "dash" else "hls"
+                if (streamKind < 2 && !BrowserAdBlock.isAd(uri)) { streamUrl = u; streamKind = 2
+                    runOnUiThread { if (!pageDrm) { updatePlayerButtons()
+                        if (!streamHinted) { streamHinted = true; toastOnce(tr("Video erkannt – „▶ Im ULTRA-Player“ oben spielt es flüssiger ab")) } } } }
+            } else offerStream(uri)
         }
         @android.webkit.JavascriptInterface fun stream(u: String) {
             val uri = runCatching { android.net.Uri.parse(u) }.getOrNull() ?: return
@@ -813,7 +835,8 @@ class BrowserActivity : ComponentActivity() {
         if (fpsDecision.isNotBlank()) lines += trf("Umschaltung: {0}", fpsDecision)
         lines += trf("Stream für ULTRA-Player: {0} · Kopierschutz: {1}",
             when (streamKind) { 2 -> "HLS/DASH"; 1 -> "MP4"; else -> tr("nicht gefunden") }, if (pageDrm) tr("ja") else tr("nein"))
-        lastMediaHint?.let { lines += trf("Letzter Videoabruf: {0}", it) }
+        lines += trf("Letzter Videoabruf: {0}", lastMediaHint ?: tr("keiner"))
+        lines += trf("Abrufe der Seite gesehen: {0}", reqSeen)
         lines += trf("Vollbild: {0} · großes Video: {1} · Anpassung: {2}",
             if (fullView != null) tr("ja") else tr("nein"), if (bigVideo) tr("ja") else tr("nein"), if (matchFps) tr("an") else tr("aus"))
         t.text = lines.joinToString("\n")

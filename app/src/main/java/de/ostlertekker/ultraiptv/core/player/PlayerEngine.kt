@@ -658,7 +658,11 @@ class PlayerEngine @Inject constructor(
             path.endsWith(".m3u8") || path.contains("/hls/") -> MimeTypes.APPLICATION_M3U8
             path.endsWith(".mpd") -> MimeTypes.APPLICATION_MPD
             path.endsWith(".mp4") || path.endsWith(".m4v") -> MimeTypes.VIDEO_MP4
-            else -> null
+            else -> when (WebStreams.manifestType(url)) {
+                "hls" -> MimeTypes.APPLICATION_M3U8
+                "dash" -> MimeTypes.APPLICATION_MPD
+                else -> null
+            }
         }
     }
 

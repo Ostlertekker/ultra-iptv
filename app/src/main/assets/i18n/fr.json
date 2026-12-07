@@ -1225,5 +1225,7 @@
 "kein passender Modus für {0} fps": "aucun mode adapté pour {0} fps",
 "{0} Hz angefordert": "{0} Hz demandés",
 "Mögliche Bildraten: {0}": "Fréquences disponibles : {0}",
-"Umschaltung: {0}": "Basculement : {0}"
+"Umschaltung: {0}": "Basculement : {0}",
+"keiner": "aucun",
+"Abrufe der Seite gesehen: {0}": "Requêtes de la page vues : {0}"
 }
