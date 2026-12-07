@@ -1186,5 +1186,16 @@
 "anzeigen": "mostrar",
 "M-Lab: kein Messserver verfügbar": "M-Lab: no hay servidor de prueba disponible",
 "Sendergruppen": "Grupos de canales",
-"{0} Sender": "{0} canales"
+"{0} Sender": "{0} canales",
+"Rechtliches": "Legal",
+"Datenschutzerklärung": "Política de privacidad",
+"Welche Daten wohin gehen": "Qué datos van a dónde",
+"Open-Source-Lizenzen": "Licencias de código abierto",
+"Bibliotheken, Schriften, Filterlisten, Daten": "Bibliotecas, fuentes, listas de filtros, datos",
+"Lizenztexte": "Textos de licencia",
+"Schriften – Urheber": "Fuentes – autores",
+"Impressum": "Aviso legal",
+"Wird ergänzt.": "Próximamente.",
+"← Zurück zur Übersicht": "← Volver al resumen",
+"Volltext anzeigen": "Mostrar texto completo"
 }

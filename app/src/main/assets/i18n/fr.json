@@ -1186,5 +1186,16 @@
 "anzeigen": "afficher",
 "M-Lab: kein Messserver verfügbar": "M-Lab : aucun serveur de test disponible",
 "Sendergruppen": "Groupes de chaînes",
-"{0} Sender": "{0} chaînes"
+"{0} Sender": "{0} chaînes",
+"Rechtliches": "Mentions légales",
+"Datenschutzerklärung": "Politique de confidentialité",
+"Welche Daten wohin gehen": "Quelles données vont où",
+"Open-Source-Lizenzen": "Licences open source",
+"Bibliotheken, Schriften, Filterlisten, Daten": "Bibliothèques, polices, listes de filtres, données",
+"Lizenztexte": "Textes de licence",
+"Schriften – Urheber": "Polices – auteurs",
+"Impressum": "Mentions légales (éditeur)",
+"Wird ergänzt.": "Bientôt disponible.",
+"← Zurück zur Übersicht": "← Retour à l'aperçu",
+"Volltext anzeigen": "Afficher le texte complet"
 }

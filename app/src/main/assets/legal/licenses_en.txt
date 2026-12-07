@@ -1,0 +1,43 @@
+## Open source licenses
+
+ULTRA IPTV uses the following libraries, fonts and data by other authors. Thank you to everyone involved. The complete license texts can be opened individually at the bottom of this page.
+
+## Apache License 2.0
+
+AndroidX (Core, Activity, Lifecycle, Navigation, Compose UI/Foundation/Animation/Material 3, Material Icons, Room, DataStore, WorkManager, Security Crypto, WebKit, ProfileInstaller, Hilt Navigation, Annotation) – Copyright The Android Open Source Project
+
+AndroidX Media3 (ExoPlayer, HLS, DASH, UI, Session, Decoder, decoder_ffmpeg) – Copyright The Android Open Source Project
+
+Dagger / Hilt – Copyright The Dagger Authors
+
+Google Tink (via Security Crypto) – Copyright Google LLC
+
+Kotlin standard library, kotlinx.coroutines, kotlinx.serialization – Copyright JetBrains s.r.o. and Kotlin Programming Language contributors
+
+OkHttp and Okio – Copyright Square, Inc.
+
+Coil – Copyright Coil Contributors
+
+The Apache License 2.0 also permits use in commercial software. These libraries have not been modified; the FFmpeg binding included in the app (decoder_ffmpeg) matches the source code in the public project repository.
+
+## GNU Lesser General Public License 2.1 – FFmpeg
+
+FFmpeg (ffmpeg.org), audio decoders only, without GPL or "nonfree" components. The app contains FFmpeg as a separate library (libffmpegJNI.so) that can be replaced with a self-built version. The complete source code of the included version and the build script are attached to every release: github.com/Ostlertekker/ultra-iptv/releases (file FFmpeg-source-….tar.xz).
+
+## SIL Open Font License 1.1 – Fonts
+
+The bundled fonts (Audiowide, Bebas Neue, Comfortaa, Exo 2, Inter, Lexend, Manrope, Montserrat, Nunito, Orbitron, Oswald, Playfair Display, Poppins, Press Start 2P, Rajdhani, Righteous, Russo One, Space Grotesk, Teko, Titillium Web) are licensed under the SIL Open Font License 1.1. The copyright notice of each font is listed under "Fonts – authors" below.
+
+## Filter lists of the browser ad blocker
+
+EasyList, EasyPrivacy and EasyList Germany – Copyright The EasyList authors (easylist.to). License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0, creativecommons.org/licenses/by-sa/3.0/) or, at your option, GNU GPL 3. The lists are shipped unchanged and updated by the app from their original sources; the app only converts them internally into a faster lookup format.
+
+URLhaus filter (protection against malware sites) – malware-filter (gitlab.com/malware-filter), data from URLhaus (urlhaus.abuse.ch). License: CC0 1.0 (public domain). This project is not endorsed by abuse.ch.
+
+## Data
+
+Radio station directory: Radio Browser (radio-browser.info). The data is in the public domain. Radio streams, station names and logos belong to the respective broadcasters.
+
+## Trademarks
+
+Formats and services mentioned (e.g. Dolby, DTS, Jellyfin, Seerr, YouTube) are trademarks of their respective owners. They are named only to describe features and do not imply any partnership.
