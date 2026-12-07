@@ -756,18 +756,28 @@ class BrowserActivity : ComponentActivity() {
     }
 
     /** Anzeigemodus mit passender Bildwiederholrate wählen (nur bei exakt passendem Modus); 0 = ursprünglichen Modus wiederherstellen. */
+    /** Letzte Entscheidung der Bildraten-Anpassung (für die Video-Info). */
+    private var fpsDecision = ""
+
     private fun applyVideoFps(fps: Float) {
         runCatching {
             val attrs = window.attributes
-            val target = if (fps <= 1f || !matchFps) originalModeId else {
-                val display = window.decorView.display ?: return
+            val target = if (fps <= 1f || !matchFps) {
+                fpsDecision = if (!matchFps) tr("Anpassung in den Einstellungen aus") else tr("kein Video – Standardmodus")
+                originalModeId
+            } else {
+                val display = window.decorView.display ?: run { fpsDecision = tr("Anzeige nicht ermittelbar"); return }
                 val cur = display.mode
                 val modes = display.supportedModes.map { de.ostlertekker.ultraiptv.core.player.DisplayModeInfo(it.modeId, it.physicalWidth, it.physicalHeight, it.refreshRate) }
-                de.ostlertekker.ultraiptv.core.player.UltraQualityEngine.pickDisplayMode(modes,
-                    de.ostlertekker.ultraiptv.core.player.DisplayModeInfo(cur.modeId, cur.physicalWidth, cur.physicalHeight, cur.refreshRate), fps)?.id ?: return
+                val pick = de.ostlertekker.ultraiptv.core.player.UltraQualityEngine.pickDisplayMode(modes,
+                    de.ostlertekker.ultraiptv.core.player.DisplayModeInfo(cur.modeId, cur.physicalWidth, cur.physicalHeight, cur.refreshRate), fps)
+                if (pick == null) { fpsDecision = trf("kein passender Modus für {0} fps", "%.3f".format(fps)); return }
+                fpsDecision = trf("{0} Hz angefordert", "%.2f".format(pick.refreshRate))
+                pick.id
             }
             if (attrs.preferredDisplayModeId != target) { attrs.preferredDisplayModeId = target; window.attributes = attrs }
         }
+        updateInfo()
     }
     override fun onResume() { super.onResume(); web.onResume(); if (fullView != null || bigVideo) applyVideoFps(videoFps) }
 
@@ -797,6 +807,10 @@ class BrowserActivity : ComponentActivity() {
             if (total > 0) lines += trf("Verworfene Bilder: {0} von {1}", dropped, total)
         }
         lines += trf("Anzeige: {0}", mode?.let { "${it.physicalWidth}×${it.physicalHeight} @ ${"%.2f".format(it.refreshRate)} Hz" } ?: "?")
+        val rates = window.decorView.display?.let { d -> d.supportedModes.filter { m -> m.physicalWidth == d.mode.physicalWidth && m.physicalHeight == d.mode.physicalHeight }
+            .map { "%.2f".format(it.refreshRate) }.distinct() }.orEmpty()
+        lines += trf("Mögliche Bildraten: {0}", if (rates.isEmpty()) "?" else rates.joinToString(" / ") + " Hz")
+        if (fpsDecision.isNotBlank()) lines += trf("Umschaltung: {0}", fpsDecision)
         lines += trf("Stream für ULTRA-Player: {0} · Kopierschutz: {1}",
             when (streamKind) { 2 -> "HLS/DASH"; 1 -> "MP4"; else -> tr("nicht gefunden") }, if (pageDrm) tr("ja") else tr("nein"))
         lastMediaHint?.let { lines += trf("Letzter Videoabruf: {0}", it) }
