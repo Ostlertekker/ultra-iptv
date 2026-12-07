@@ -59,6 +59,11 @@ class BrowserActivity : ComponentActivity() {
     @Volatile private var matchFps = true
     private var originalModeId = 0
     private var videoFps = 0f
+    /** Ein Video füllt mindestens 80 % der Seite (Seiten-eigenes „Vollbild“ ohne echtes Vollbild). */
+    private var bigVideo = false
+    /** Video-Info (Menü-Taste): Auflösung, Bildrate, verworfene Bilder, Anzeigemodus. */
+    private var infoView: TextView? = null
+    private var lastStats: JSONObject? = null
     /** Host und Ausnahmen der gerade angezeigten Seite (für Drittanbieter-Erkennung und Seiten-Ausnahmen). */
     @Volatile private var pageHost: String? = null
     @Volatile private var pageFlags: de.ostlertekker.ultraiptv.feature.web.adblock.FilterEngine.PageFlags? = null
@@ -91,6 +96,15 @@ class BrowserActivity : ComponentActivity() {
   function idle(){ var vs=document.querySelectorAll('video'), any=false; for(var i=0;i<vs.length;i++){ if(!vs[i].paused&&!vs[i].ended) any=true; } if(!any) send(0); }
   document.addEventListener('pause', function(){ setTimeout(idle, 4000); }, true);
   document.addEventListener('ended', function(){ setTimeout(idle, 1000); }, true);
+  // Alle 2 s: Kennzahlen des größten laufenden Videos (für „großes Video“ und die Video-Info per Menü-Taste)
+  setInterval(function(){
+    var vs=document.querySelectorAll('video'), best=null, ba=0;
+    for(var i=0;i<vs.length;i++){ var v=vs[i]; if(v.paused||v.ended) continue; var r=v.getBoundingClientRect(), a=Math.max(0,r.width)*Math.max(0,r.height); if(a>ba){ba=a;best=v;} }
+    if(!best) return;
+    var q=best.getVideoPlaybackQuality?best.getVideoPlaybackQuality():null, vp=Math.max(1,innerWidth*innerHeight);
+    try{ UltraFps.stats(JSON.stringify({w:best.videoWidth,h:best.videoHeight,big:ba/vp>=0.8,fps:last,
+      dropped:q?q.droppedVideoFrames:-1,total:q?q.totalVideoFrames:-1,dpr:devicePixelRatio||1})); }catch(e){}
+  }, 2000);
 })();
 """.trimIndent()
         /** Dateiendungen von Video-/Audio-Teilstücken (HLS/DASH), die nicht gefiltert werden. */
@@ -569,6 +583,9 @@ class BrowserActivity : ComponentActivity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val code = event.keyCode
+        // Video-Info: Info-Taste immer, Menü-Taste während ein Video groß/im Vollbild läuft (sonst öffnet Menü die Adressleiste)
+        val infoKey = code == KeyEvent.KEYCODE_INFO || (code == KeyEvent.KEYCODE_MENU && (fullView != null || bigVideo || infoView != null))
+        if (infoKey) { if (event.action == KeyEvent.ACTION_UP) toggleInfo(); return true }
         // Zurück: kurz = Seite zurück / Vollbild verlassen, lang (≥ 0,7 s) = zurück zu ULTRA IPTV
         if (code == KeyEvent.KEYCODE_BACK) {
             if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) backDownAt = SystemClock.uptimeMillis()
@@ -616,7 +633,15 @@ class BrowserActivity : ComponentActivity() {
     private inner class FpsBridge {
         @android.webkit.JavascriptInterface fun report(fps: Float) = runOnUiThread {
             videoFps = fps
-            if (fullView != null) applyVideoFps(fps)
+            if (fps <= 1f) bigVideo = false
+            if (fullView != null || bigVideo || fps <= 1f) applyVideoFps(fps)
+        }
+        @android.webkit.JavascriptInterface fun stats(json: String) = runOnUiThread {
+            val o = runCatching { JSONObject(json) }.getOrNull() ?: return@runOnUiThread
+            lastStats = o
+            val big = o.optBoolean("big")
+            if (big != bigVideo) { bigVideo = big; if (fullView == null) applyVideoFps(if (big) videoFps else 0f) }
+            updateInfo()
         }
     }
 
@@ -634,7 +659,38 @@ class BrowserActivity : ComponentActivity() {
             if (attrs.preferredDisplayModeId != target) { attrs.preferredDisplayModeId = target; window.attributes = attrs }
         }
     }
-    override fun onResume() { super.onResume(); web.onResume(); if (fullView != null) applyVideoFps(videoFps) }
+    override fun onResume() { super.onResume(); web.onResume(); if (fullView != null || bigVideo) applyVideoFps(videoFps) }
+
+    /** Video-Info ein/aus (Menü-Taste): kleine Anzeige oben rechts, keine bildschirmfüllende Ebene. */
+    private fun toggleInfo() {
+        infoView?.let { root.removeView(it); infoView = null; return }
+        val t = TextView(this).apply {
+            setTextColor(Color.WHITE); textSize = 13f; setPadding((10 * dp).toInt(), (6 * dp).toInt(), (10 * dp).toInt(), (6 * dp).toInt())
+            background = GradientDrawable().apply { cornerRadius = 10 * dp; setColor(Color.argb(190, 0, 0, 0)) }
+        }
+        root.addView(t, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
+            .apply { setMargins(0, (60 * dp).toInt(), (16 * dp).toInt(), 0) })
+        infoView = t
+        updateInfo()
+    }
+
+    private fun updateInfo() {
+        val t = infoView ?: return
+        val o = lastStats
+        val mode = window.decorView.display?.mode
+        val lines = mutableListOf<String>()
+        if (o == null) lines += tr("Kein laufendes Video")
+        else {
+            lines += trf("Video: {0}×{1}", o.optInt("w"), o.optInt("h"))
+            lines += trf("Bildrate: {0}", if (videoFps > 1f) "%.3f fps".format(videoFps) else tr("wird gemessen …"))
+            val total = o.optInt("total", -1); val dropped = o.optInt("dropped", -1)
+            if (total > 0) lines += trf("Verworfene Bilder: {0} von {1}", dropped, total)
+        }
+        lines += trf("Anzeige: {0}", mode?.let { "${it.physicalWidth}×${it.physicalHeight} @ ${"%.2f".format(it.refreshRate)} Hz" } ?: "?")
+        lines += trf("Vollbild: {0} · großes Video: {1} · Anpassung: {2}",
+            if (fullView != null) tr("ja") else tr("nein"), if (bigVideo) tr("ja") else tr("nein"), if (matchFps) tr("an") else tr("aus"))
+        t.text = lines.joinToString("\n")
+    }
     override fun onDestroy() {
         runCatching { (web.parent as? ViewGroup)?.removeView(web); web.stopLoading(); web.destroy() }
         super.onDestroy()

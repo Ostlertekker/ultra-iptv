@@ -1198,5 +1198,16 @@
 "Wird ergänzt.": "Yakında eklenecek.",
 "← Zurück zur Übersicht": "← Genel bakışa dön",
 "Volltext anzeigen": "Tam metni göster",
-"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) ve diğer tüm lisanslar: Ayarlar › Yasal"
+"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) ve diğer tüm lisanslar: Ayarlar › Yasal",
+"Kein laufendes Video": "Oynatılan video yok",
+"Video: {0}×{1}": "Video: {0}×{1}",
+"Bildrate: {0}": "Kare hızı: {0}",
+"wird gemessen …": "ölçülüyor …",
+"Verworfene Bilder: {0} von {1}": "Atlanan kareler: {0} / {1}",
+"Anzeige: {0}": "Ekran: {0}",
+"Vollbild: {0} · großes Video: {1} · Anpassung: {2}": "Tam ekran: {0} · büyük video: {1} · uyarlama: {2}",
+"ja": "evet",
+"nein": "hayır",
+"an": "açık",
+"aus": "kapalı"
 }

@@ -1198,5 +1198,16 @@
 "Wird ergänzt.": "Bientôt disponible.",
 "← Zurück zur Übersicht": "← Retour à l'aperçu",
 "Volltext anzeigen": "Afficher le texte complet",
-"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) et toutes les autres licences : Paramètres › Mentions légales"
+"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) et toutes les autres licences : Paramètres › Mentions légales",
+"Kein laufendes Video": "Aucune vidéo en lecture",
+"Video: {0}×{1}": "Vidéo : {0}×{1}",
+"Bildrate: {0}": "Fréquence d'images : {0}",
+"wird gemessen …": "mesure en cours …",
+"Verworfene Bilder: {0} von {1}": "Images perdues : {0} sur {1}",
+"Anzeige: {0}": "Affichage : {0}",
+"Vollbild: {0} · großes Video: {1} · Anpassung: {2}": "Plein écran : {0} · grande vidéo : {1} · adaptation : {2}",
+"ja": "oui",
+"nein": "non",
+"an": "activé",
+"aus": "désactivé"
 }
