@@ -1198,5 +1198,16 @@
 "Wird ergänzt.": "Próximamente.",
 "← Zurück zur Übersicht": "← Volver al resumen",
 "Volltext anzeigen": "Mostrar texto completo",
-"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) y todas las demás licencias: Ajustes › Legal"
+"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) y todas las demás licencias: Ajustes › Legal",
+"Kein laufendes Video": "Ningún vídeo en reproducción",
+"Video: {0}×{1}": "Vídeo: {0}×{1}",
+"Bildrate: {0}": "Fotogramas: {0}",
+"wird gemessen …": "midiendo …",
+"Verworfene Bilder: {0} von {1}": "Fotogramas descartados: {0} de {1}",
+"Anzeige: {0}": "Pantalla: {0}",
+"Vollbild: {0} · großes Video: {1} · Anpassung: {2}": "Pantalla completa: {0} · vídeo grande: {1} · ajuste: {2}",
+"ja": "sí",
+"nein": "no",
+"an": "activado",
+"aus": "desactivado"
 }

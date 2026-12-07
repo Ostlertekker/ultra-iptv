@@ -1198,5 +1198,16 @@
 "Wird ergänzt.": "Coming soon.",
 "← Zurück zur Übersicht": "← Back to overview",
 "Volltext anzeigen": "Show full text",
-"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) and all other licenses: Settings › Legal"
+"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) and all other licenses: Settings › Legal",
+"Kein laufendes Video": "No video playing",
+"Video: {0}×{1}": "Video: {0}×{1}",
+"Bildrate: {0}": "Frame rate: {0}",
+"wird gemessen …": "measuring …",
+"Verworfene Bilder: {0} von {1}": "Dropped frames: {0} of {1}",
+"Anzeige: {0}": "Display: {0}",
+"Vollbild: {0} · großes Video: {1} · Anpassung: {2}": "Fullscreen: {0} · large video: {1} · matching: {2}",
+"ja": "yes",
+"nein": "no",
+"an": "on",
+"aus": "off"
 }

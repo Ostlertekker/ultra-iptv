@@ -1198,5 +1198,16 @@
 "Wird ergänzt.": "Wkrótce.",
 "← Zurück zur Übersicht": "← Powrót do przeglądu",
 "Volltext anzeigen": "Pokaż pełny tekst",
-"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) i wszystkie inne licencje: Ustawienia › Informacje prawne"
+"FFmpeg (LGPL 2.1) und alle weiteren Lizenzen: Einstellungen › Rechtliches": "FFmpeg (LGPL 2.1) i wszystkie inne licencje: Ustawienia › Informacje prawne",
+"Kein laufendes Video": "Brak odtwarzanego wideo",
+"Video: {0}×{1}": "Wideo: {0}×{1}",
+"Bildrate: {0}": "Liczba klatek: {0}",
+"wird gemessen …": "mierzenie …",
+"Verworfene Bilder: {0} von {1}": "Pominięte klatki: {0} z {1}",
+"Anzeige: {0}": "Ekran: {0}",
+"Vollbild: {0} · großes Video: {1} · Anpassung: {2}": "Pełny ekran: {0} · duże wideo: {1} · dopasowanie: {2}",
+"ja": "tak",
+"nein": "nie",
+"an": "wł.",
+"aus": "wył."
 }
