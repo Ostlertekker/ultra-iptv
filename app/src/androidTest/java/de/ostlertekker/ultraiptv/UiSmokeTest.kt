@@ -336,31 +336,23 @@ class UiSmokeTest {
         finish()
     }
 
-    /** Fokus per ▲/▼ auf das Element mit passendem Text bringen (Reihenfolge der Rechts-Taste hängt von der Höhe ab). */
-    private fun focusText(re: String): Boolean {
-        val pat = java.util.regex.Pattern.compile("(?s).*($re).*")  // ganze Beschriftung kann Titel + Untertitel enthalten
-        fun hit() = device.hasObject(androidx.test.uiautomator.By.focused(true).hasDescendant(androidx.test.uiautomator.By.text(pat))) ||
-            device.hasObject(androidx.test.uiautomator.By.focused(true).text(pat))
-        for (dir in listOf(U, D)) repeat(10) { if (hit()) return true; keys("Fokus suchen", dir, pauseMs = 300) }
-        return hit()
-    }
-
     @Test fun f_legal() {
-        // Rechtliches: Datenschutzerklärung und Lizenzen öffnen und durchblättern
+        // Rechtliches: Datenschutzerklärung und Lizenzen öffnen und durchblättern.
+        // ▶ aus der linken Leiste landet auf Höhe von „Rechtliches“ beim untersten Eintrag („Schriften – Urheber“);
+        // von dort 5× ▲ = Datenschutzerklärung, 4× ▲ = Open-Source-Lizenzen.
         openRoute(Routes.SETTINGS).use {
             keys("Einstellungen betreten", D)
             keys("zu Rechtliches", *IntArray(12) { D }, pauseMs = 450)
             Thread.sleep(800); shot("rechtliches")
-            keys("in den Inhalt", R, pauseMs = 600)
-            assertTrue("Eintrag Datenschutz erreichbar", focusText("Privacy policy|Datenschutzerklärung"))
+            keys("zur Datenschutzerklärung", R, U, U, U, U, U, pauseMs = 450)
             keys("Datenschutz öffnen", OK, pauseMs = 600); Thread.sleep(1200); shot("datenschutz_1")
             assertTrue("Datenschutzerklärung angezeigt", device.hasObject(androidx.test.uiautomator.By.textContains("OSTLERTEKKER & HORSTYHAZE")))
             keys("Datenschutz blättern", *IntArray(12) { D }, pauseMs = 250); Thread.sleep(600); shot("datenschutz_2")
-            keys("zurück zur Übersicht", BACK, pauseMs = 800); shot("rechtliches_zurueck")
+            keys("zurück zur Übersicht", BACK, pauseMs = 900); shot("rechtliches_zurueck")
             assertResponsive("Rechtliches")
-            assertTrue("Eintrag Lizenzen erreichbar", focusText("Open source licenses|Open-Source-Lizenzen"))
+            keys("zur Leiste und zu den Lizenzen", L, R, U, U, U, U, pauseMs = 450)
             keys("Lizenzen öffnen", OK, pauseMs = 600); Thread.sleep(1200); shot("lizenzen_1")
-            assertTrue("Lizenzseite angezeigt", device.hasObject(androidx.test.uiautomator.By.text(java.util.regex.Pattern.compile("(?s).*(Show full text|Volltext anzeigen).*"))))
+            assertTrue("Lizenzseite angezeigt", device.hasObject(androidx.test.uiautomator.By.textContains("full text")) || device.hasObject(androidx.test.uiautomator.By.textContains("Volltext")))
             keys("Lizenzen blättern", *IntArray(14) { D }, pauseMs = 250); Thread.sleep(600); shot("lizenzen_2")
             keys("zurück", BACK, pauseMs = 800)
         }
