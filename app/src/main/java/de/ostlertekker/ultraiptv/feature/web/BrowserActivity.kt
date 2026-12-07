@@ -82,8 +82,15 @@ class BrowserActivity : ComponentActivity() {
         private val FPS_SCRIPT = """
 (function(){ if (window.__ultraFps) return; window.__ultraFps = 1;
   // Kopierschutz (EME/DRM) erkennen: solche Videos werden nicht an den eigenen Player übergeben
-  try{ if(navigator.requestMediaKeySystemAccess){ var rk=navigator.requestMediaKeySystemAccess.bind(navigator);
-    navigator.requestMediaKeySystemAccess=function(){ try{UltraFps.drm();}catch(e){} return rk.apply(null,arguments); }; } }catch(e){}
+  // Nur eine echte Lizenzanfrage zählt – viele Player fragen EME bloß ab, ohne geschützte Inhalte zu spielen
+  try{ if(window.MediaKeySession&&MediaKeySession.prototype.generateRequest){ var gr=MediaKeySession.prototype.generateRequest;
+    MediaKeySession.prototype.generateRequest=function(){ try{UltraFps.drm();}catch(e){} return gr.apply(this,arguments); }; } }catch(e){}
+  // Rückfallebene zur Netzwerkerkennung: geladene Manifeste und direkte Videodateien aus der Ressourcenliste der Seite melden
+  var sentSrc={};
+  function streamOut(u){ if(!u||sentSrc[u]||!/^https?:/i.test(u)) return; var p=u.split('?')[0].split('#')[0].toLowerCase();
+    if(/\.(m3u8|mpd|mp4|m4v)$/.test(p)){ sentSrc[u]=1; try{UltraFps.stream(u);}catch(e){} } }
+  setInterval(function(){ try{ var es=performance.getEntriesByType('resource'); for(var i=0;i<es.length;i++) streamOut(es[i].name);
+    var vs=document.querySelectorAll('video'); for(var j=0;j<vs.length;j++) streamOut(vs[j].currentSrc); }catch(e){} }, 2500);
   var RATES=[23.976,24,25,29.97,30,48,50,59.94,60], last=-1, watching=new WeakSet();
   function snap(f){ var b=0,d=1e9; for(var i=0;i<RATES.length;i++){var x=Math.abs(RATES[i]-f)/RATES[i]; if(x<d){d=x;b=RATES[i];}} return d<0.03?b:0; }
   function send(f){ if(f!==last){ last=f; try{ UltraFps.report(f); }catch(e){} } }
@@ -178,6 +185,17 @@ class BrowserActivity : ComponentActivity() {
         originalModeId = window.attributes.preferredDisplayModeId
         lifecycleScope.launch { matchFps = runCatching { settingsRepo.current().matchFrameRate }.getOrDefault(true) }
         web.addJavascriptInterface(FpsBridge(), "UltraFps")
+        // Manche Seiten laden Videos über einen Service Worker – auch diese Abrufe auf Videostreams prüfen
+        runCatching {
+            if (androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.SERVICE_WORKER_BASIC_USAGE) &&
+                androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST))
+                androidx.webkit.ServiceWorkerControllerCompat.getInstance().setServiceWorkerClient(object : androidx.webkit.ServiceWorkerClientCompat() {
+                    override fun shouldInterceptRequest(request: WebResourceRequest): WebResourceResponse? {
+                        runCatching { offerStream(request.url) }
+                        return null
+                    }
+                })
+        }
         runCatching {
             if (androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.DOCUMENT_START_SCRIPT))
                 androidx.webkit.WebViewCompat.addDocumentStartJavaScript(web, FPS_SCRIPT, setOf("*"))
@@ -269,7 +287,7 @@ class BrowserActivity : ComponentActivity() {
                 return false
             }
             override fun onPageStarted(view: WebView, u: String?, favicon: android.graphics.Bitmap?) {
-                streamUrl = null; streamKind = 0; pageDrm = false; streamHinted = false; playerBtn.visibility = View.GONE
+                streamUrl = null; streamKind = 0; pageDrm = false; streamHinted = false; updatePlayerButtons()
                 showUrl(u)
                 val host = runCatching { android.net.Uri.parse(u).host?.lowercase() }.getOrNull()
                 pageHost = host
@@ -319,12 +337,14 @@ class BrowserActivity : ComponentActivity() {
                 bar.visibility = View.GONE
                 cursor.visibility = View.GONE   // erscheint wieder bei der nächsten Pfeiltaste
                 applyVideoFps(videoFps)
+                updatePlayerButtons()
             }
             override fun onHideCustomView() {
                 applyVideoFps(0f)
                 fullView?.let { root.removeView(it) }
                 fullView = null; fullCallback?.onCustomViewHidden(); fullCallback = null
                 bar.visibility = View.VISIBLE
+                updatePlayerButtons()
             }
             override fun onReceivedTitle(view: WebView, title: String?) {}
         }
@@ -651,7 +671,10 @@ class BrowserActivity : ComponentActivity() {
     /** Videostream der Seite merken (HLS/DASH-Manifest bevorzugt, sonst MP4-Datei); Werbe-Server ausgenommen. */
     private fun detectStream(r: WebResourceRequest) {
         if (r.isForMainFrame) return
-        val u = r.url
+        offerStream(r.url)
+    }
+
+    private fun offerStream(u: android.net.Uri) {
         if (u.scheme != "http" && u.scheme != "https") return
         val host = u.host?.lowercase() ?: return
         val k = de.ostlertekker.ultraiptv.core.player.WebStreams.kind(u.toString(), host)
@@ -661,9 +684,26 @@ class BrowserActivity : ComponentActivity() {
         streamUrl = u.toString(); streamKind = k
         runOnUiThread {
             if (pageDrm) return@runOnUiThread
-            playerBtn.visibility = View.VISIBLE
+            updatePlayerButtons()
             if (!streamHinted) { streamHinted = true; toastOnce(tr("Video erkannt – „▶ Im ULTRA-Player“ oben spielt es flüssiger ab")) }
         }
+    }
+
+    /** Knopf in der Leiste bzw. schwebend oben links im Video-Vollbild (dort ist die Leiste ausgeblendet). */
+    private var floatBtn: TextView? = null
+    private fun updatePlayerButtons() {
+        val show = streamUrl != null && !pageDrm
+        playerBtn.visibility = if (show && fullView == null) View.VISIBLE else View.GONE
+        if (show && fullView != null) {
+            if (floatBtn == null) {
+                val b = pill(tr("▶ Im ULTRA-Player")) { openInPlayer() }.apply {
+                    background = GradientDrawable().apply { cornerRadius = 50 * dp; setColor(Color.rgb(41, 121, 255)) }
+                }
+                root.addView(b, root.indexOfChild(cursor), FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, (44 * dp).toInt(), Gravity.TOP or Gravity.START)
+                    .apply { setMargins((20 * dp).toInt(), (20 * dp).toInt(), 0, 0) })
+                floatBtn = b
+            }
+        } else floatBtn?.let { root.removeView(it); floatBtn = null }
     }
 
     /** Erkanntes Video im eigenen Player öffnen (mit Referer/Cookie der Seite); das Seitenvideo wird angehalten. */
@@ -691,7 +731,11 @@ class BrowserActivity : ComponentActivity() {
             if (fps <= 1f) bigVideo = false
             if (fullView != null || bigVideo || fps <= 1f) applyVideoFps(fps)
         }
-        @android.webkit.JavascriptInterface fun drm() = runOnUiThread { pageDrm = true; playerBtn.visibility = View.GONE }
+        @android.webkit.JavascriptInterface fun drm() = runOnUiThread { pageDrm = true; updatePlayerButtons() }
+        @android.webkit.JavascriptInterface fun stream(u: String) {
+            val uri = runCatching { android.net.Uri.parse(u) }.getOrNull() ?: return
+            offerStream(uri)
+        }
         @android.webkit.JavascriptInterface fun stats(json: String) = runOnUiThread {
             val o = runCatching { JSONObject(json) }.getOrNull() ?: return@runOnUiThread
             lastStats = o
